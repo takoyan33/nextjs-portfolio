@@ -24,8 +24,7 @@
 ## 現状
 
 - `app/blog/page.tsx` と `app/(home)/_containers/home-blog/index.tsx` は `utils/zenn.ts` から Zenn API の記事のみ取得する。カードは Zenn 外部リンクへ遷移する。
-- `docs/backend/db/migrate/20241116135045_create_posts.rb` の `posts` は `title` だけを保持する。`Post` モデルに検証はなく、`PostsController` の strong parameters も `title` のみ。
-- Rails の `docs/backend/config/routes.rb` は posts の `index` のみ公開している。管理画面のブログ入稿 UI はない。
+- Rails 本体は `/Users/abeshmupeii/Desktop/01_engineer/03_Rails/next-portfolio-backend-posgre`。既存の `posts` は `title` だけを保持し、入稿 API はなかった。
 - Next.js の `/api/*` は Rails API へのプロキシ、管理画面の更新は Server Action と `auth_token` Cookie を使う構成。
 
 ## データ・API 契約（先に確定）
@@ -39,7 +38,7 @@
 | 管理一覧 | `GET /api/v1/admin/posts` | 下書きを含む一覧。認証必須 |
 | 管理作成 | `POST /api/v1/admin/posts` | 下書きとして作成。認証必須 |
 | 管理更新 | `PATCH /api/v1/admin/posts/:id` | 本文・メタ情報の編集。認証必須 |
-| 本文画像アップロード | `POST /api/v1/admin/posts/images` | 画像ファイルを保存し、埋め込みに使う URL を返す。認証必須 |
+| 本文画像アップロード | Next.js Server Action | 認証を確認して S3 互換ストレージへの署名付き PUT URL を返す |
 | 公開状態変更 | `PATCH /api/v1/admin/posts/:id` | `status` を `draft` / `published` に変更。認証必須 |
 
 記事の項目は `id`, `slug`, `title`, `summary`, `body_markdown`, `cover_image_url`, `status`, `published_at`, `created_at`, `updated_at`。公開一覧では本文全文を返さず、詳細のみ `body_markdown` を返す。API の JSON 形状は `{ data, meta }` に統一し、失敗時は適切な HTTP ステータスとエラー内容を返す。Zenn と統合するフロント側の表示型には `source: "own" | "zenn"`、遷移先、公開日時、タイトル、要約を持たせる。
@@ -50,8 +49,8 @@
 2. `Post` に title・slug・本文の長さ、slug 形式、一意性、公開時の必須項目を検証する。公開日時は初回公開時に設定し、再編集で不用意に変えない。本文や要約にはサイズ上限を設ける。
 3. `PostsController` の公開 index/show を実装し、下書きを除外する。ページング、安定したソート、404、JSON の出力項目を定義する。現行の create/update/destroy が routes にない状態も整理する。
 4. 管理用 posts controller と routes を追加し、既存 JWT 検証処理で全操作を認証する。公開 API に管理更新を混在させない。認証失敗は 401、入力不正は 422 を返す。
-5. 本文画像は複数枚アップロードできるようにする。Rails で画像の MIME type・サイズを検証し、永続オブジェクトストレージに保存して HTTPS URL を返す。Render の一時ファイル領域や Neon の `posts` カラムへ画像バイナリを保存しない。ストレージと公開 URL の方式、不要画像の削除タイミングは実装前に確定する。外部画像 URL を許可する場合も HTTPS と許可ドメイン等の条件を定める。
-6. `body_markdown` には画像参照を通常の Markdown として保存する。アップロード画像と記事の対応を管理し、記事更新や削除で参照中の画像を誤削除しない。画像アップロードは管理者だけに許可し、認証失敗・形式不正・サイズ超過で適切な HTTP ステータスを返す。
+5. 本文画像は複数枚アップロードできるようにする。署名付き URL は Next.js Server Action で発行し、画像本体はブラウザから永続オブジェクトストレージへ直接保存する。Render の一時ファイル領域や Neon の `posts` カラムへ画像バイナリを保存しない。ストレージと公開 URL の方式、不要画像の削除タイミングは実装前に確定する。
+6. `body_markdown` には画像参照を通常の Markdown として保存する。アップロード画像と記事の対応・未参照画像の削除は後続課題。画像アップロードは管理者だけに許可し、形式不正・サイズ超過を拒否する。
 7. request spec / model spec で下書き非公開、作成・更新・公開・再下書き化、slug 重複、認証、ページング、複数画像の保存・参照、不正 Markdown/URL、既存データ移行を確認する。Neon に migration を適用する前にバックアップとロールバック手順を用意する。
 
 ## FE（Next.js / Vercel）
@@ -72,3 +71,7 @@
 5. Neon migration 後に Render と Vercel をデプロイし、公開記事のみ外部から閲覧できること、既存 Zenn 記事が従来どおり開けることを確認。
 
 完了条件は、管理者が自由な Markdown 本文を入稿・編集・公開できること、閲覧者が公開記事をサイト内で読めること、下書きと危険な HTML/URL が公開されないこと、Zenn 記事とトップ欄が機能すること。
+
+## 実装時の構成メモ
+
+画像アップロード用の署名付き URL は Next.js Server Action で発行する。Vercel に `POST_IMAGE_REGION`、`POST_IMAGE_BUCKET`、`POST_IMAGE_PUBLIC_URL`、`POST_IMAGE_ACCESS_KEY_ID`、`POST_IMAGE_SECRET_ACCESS_KEY` を設定し、S3 互換ストレージなら `POST_IMAGE_ENDPOINT` も設定する。バケットには Production サイトからの `PUT` を許す CORS と、公開 URL からの `GET` を設定する。Rails の画像用 gem は追加せず、Rails API は Markdown 内の画像 URL を保存する。

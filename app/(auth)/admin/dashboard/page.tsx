@@ -5,6 +5,7 @@ import Link from "next/link"
 
 const AdminDashboard = async () => {
   const items = [
+    { title: "ブログ", path: "/admin/edit/blog" },
     { title: "ポートフォリオ", path: PATH.EDIT_PORTFOLIO },
     { title: "スキル", path: PATH.EDIT_SKILL },
     { title: "経歴", path: PATH.EDIT_HISTORY },

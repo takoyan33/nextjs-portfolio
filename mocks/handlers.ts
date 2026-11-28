@@ -1,6 +1,87 @@
 import { http, HttpResponse } from "msw"
 
+const mockPosts = [
+  {
+    id: 1,
+    slug: "sample-freeform-post",
+    title: "自由形式のサンプル記事",
+    summary: "見出しと画像を組み合わせた入稿例です。",
+    body_markdown:
+      "### 画面紹介\n\n![画面1](https://mock-blog-images.example.test/posts/scene-1.webp)\n\n![画面2](https://mock-blog-images.example.test/posts/scene-2.webp)\n\n本文も自由に続けられます。",
+    cover_image_url: null,
+    status: "published",
+    published_at: "2026-11-28T00:00:00.000Z",
+    created_at: "2026-11-28T00:00:00.000Z",
+    updated_at: "2026-11-28T00:00:00.000Z",
+  },
+  {
+    id: 2,
+    slug: "sample-draft-post",
+    title: "下書きのサンプル",
+    summary: "",
+    body_markdown: "### 下書き",
+    cover_image_url: null,
+    status: "draft",
+    published_at: null,
+    created_at: "2026-11-28T00:00:00.000Z",
+    updated_at: "2026-11-28T00:00:00.000Z",
+  },
+]
+
 export const handlers = [
+  http.get("*/api/v1/posts", () => {
+    const published = mockPosts.filter((post) => post.status === "published")
+    return HttpResponse.json({
+      data: published.map(({ body_markdown: _body_markdown, ...post }) => post),
+      meta: { total: published.length },
+    })
+  }),
+  http.get("*/api/v1/posts/:slug", ({ params }) => {
+    const post = mockPosts.find((item) => item.slug === params.slug && item.status === "published")
+    return post
+      ? HttpResponse.json({ data: post })
+      : HttpResponse.json({ error: "Not Found" }, { status: 404 })
+  }),
+  http.get("*/api/v1/admin/posts", () =>
+    HttpResponse.json({ data: mockPosts, meta: { total: mockPosts.length } }),
+  ),
+  http.get("*/api/v1/admin/posts/:id", ({ params }) => {
+    const post = mockPosts.find((item) => item.id === Number(params.id))
+    return post
+      ? HttpResponse.json({ data: post })
+      : HttpResponse.json({ error: "Not Found" }, { status: 404 })
+  }),
+  http.post("*/api/v1/admin/posts", async ({ request }) => {
+    const { post } = (await request.json()) as { post: (typeof mockPosts)[number] }
+    const created = {
+      ...post,
+      id: Math.max(...mockPosts.map((item) => item.id)) + 1,
+      created_at: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+      published_at: post.status === "published" ? new Date().toISOString() : null,
+    }
+    mockPosts.push(created)
+    return HttpResponse.json({ data: created }, { status: 201 })
+  }),
+  http.patch("*/api/v1/admin/posts/:id", async ({ params, request }) => {
+    const index = mockPosts.findIndex((item) => item.id === Number(params.id))
+    if (index < 0) return HttpResponse.json({ error: "Not Found" }, { status: 404 })
+    const { post } = (await request.json()) as { post: Partial<(typeof mockPosts)[number]> }
+    mockPosts[index] = {
+      ...mockPosts[index],
+      ...post,
+      updated_at: new Date().toISOString(),
+      published_at:
+        post.status === "published"
+          ? (mockPosts[index].published_at ?? new Date().toISOString())
+          : mockPosts[index].published_at,
+    }
+    return HttpResponse.json({ data: mockPosts[index] })
+  }),
+  http.put(
+    "https://mock-blog-images.example.test/upload/:key",
+    () => new HttpResponse(null, { status: 200 }),
+  ),
   // 資格データのモック
   http.get(`*/api/licenses`, () => {
     console.log("📡 Mock hit: GET /api/portfolios")

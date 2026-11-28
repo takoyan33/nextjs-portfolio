@@ -1,8 +1,16 @@
 import type { MetadataRoute } from "next"
 import { PATH } from "@/utils/path"
+import { getPublishedPosts } from "@/utils/blog-posts"
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const posts = await getPublishedPosts()
   return [
+    ...posts.map((post) => ({
+      url: `${PATH.PROD_URL}/blog/${post.slug}`,
+      lastModified: new Date(post.updated_at),
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    })),
     {
       url: PATH.PROD_URL,
       lastModified: new Date(),
