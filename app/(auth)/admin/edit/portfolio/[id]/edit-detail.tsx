@@ -1,15 +1,45 @@
 "use client"
 
-import { HistoryBackButton } from "@/components/ui/button/history-back-button"
-import { Breadcrumb, CommonLabel, LowerTitle } from "@/components/ui"
 import { useState } from "react"
-import { PortfolioType } from "@/types"
+
+import { editPortfolio, preparePortfolioImage } from "./actions"
+
+import { PortfolioMarkdownBody } from "@/components/portfolio/markdown-body"
+import { Breadcrumb, CommonLabel, LowerTitle } from "@/components/ui"
+import { HistoryBackButton } from "@/components/ui/button/history-back-button"
+import type { PortfolioType } from "@/types"
 import { PATH } from "@/utils/path"
-import { editPortfolio } from "./actions"
 
 const EditDetail = ({ portfolio }: { portfolio: PortfolioType }) => {
   const [loading, setLoading] = useState(false)
+  const [uploading, setUploading] = useState(false)
   const [error, setError] = useState("")
+  const [bodyMarkdown, setBodyMarkdown] = useState(portfolio.body_markdown ?? "")
+
+  const uploadImage = async (file: File) => {
+    setUploading(true)
+    setError("")
+    try {
+      const prepared = await preparePortfolioImage(file.type, file.size)
+      if ("error" in prepared) throw new Error(prepared.error)
+      if (prepared.upload_url) {
+        const response = await fetch(prepared.upload_url, {
+          method: "PUT",
+          headers: { "Content-Type": file.type },
+          body: file,
+        })
+        if (!response.ok) throw new Error("画像のアップロードに失敗しました")
+      }
+      const alt = file.name.replace(/\.[^.]+$/, "") || "画像"
+      setBodyMarkdown((current) => `${current.trimEnd()}\n\n![${alt}](${prepared.url})\n`)
+    } catch (uploadError) {
+      setError(
+        uploadError instanceof Error ? uploadError.message : "画像のアップロードに失敗しました",
+      )
+    } finally {
+      setUploading(false)
+    }
+  }
 
   const onSubmit = async (formData: FormData) => {
     setLoading(true)
@@ -111,25 +141,55 @@ const EditDetail = ({ portfolio }: { portfolio: PortfolioType }) => {
               <input type="text" name="portfolioColor" required defaultValue={portfolio?.color} />
             </div>
             <div className="form-box">
+              <CommonLabel text="自由形式本文 (Markdown)" id="body_markdown" />
+              <p>入力すると、下の「説明・機能・アピール」の代わりにこの本文が表示されます。</p>
+              <textarea
+                id="body_markdown"
+                name="body_markdown"
+                placeholder={"### タイトル\n\n本文\n\n![画像の説明](https://...)"}
+                value={bodyMarkdown}
+                onChange={(event) => setBodyMarkdown(event.target.value)}
+                rows={20}
+              />
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/gif"
+                disabled={uploading}
+                onChange={(event) => {
+                  const file = event.target.files?.[0]
+                  if (file) void uploadImage(file)
+                  event.target.value = ""
+                }}
+              />
+              <p>
+                {uploading
+                  ? "画像をアップロード中..."
+                  : "画像を選ぶと Markdown を本文に挿入します。"}
+              </p>
+              {bodyMarkdown.trim() && (
+                <div aria-label="Markdownプレビュー">
+                  <PortfolioMarkdownBody body={bodyMarkdown} />
+                </div>
+              )}
+            </div>
+            <div className="form-box">
               <CommonLabel text="ポートフォリオ説明画像" id="aboutImg" />
               <img src={portfolio?.aboutImg} alt="Current Feature" className="mb-2" />
             </div>
             <div className="form-box">
-              <CommonLabel text="ポートフォリオ説明" id="portfolioAbout" required />
+              <CommonLabel text="ポートフォリオ説明（旧形式）" id="portfolioAbout" />
               <textarea
                 name="portfolioAbout"
                 placeholder="ポートフォリオ説明"
-                required
                 defaultValue={portfolio?.about}
                 rows={6}
               />
             </div>
             <div className="form-box">
-              <CommonLabel text="ポートフォリオ機能" id="portfolioFunction" required />
+              <CommonLabel text="ポートフォリオ機能（旧形式）" id="portfolioFunction" />
               <textarea
                 name="portfolioFunction"
                 placeholder="ポートフォリオ機能"
-                required
                 defaultValue={portfolio?.function}
                 rows={6}
               />
@@ -139,11 +199,10 @@ const EditDetail = ({ portfolio }: { portfolio: PortfolioType }) => {
               <img src={portfolio?.functionImg} alt="Current Feature" className="mb-2" />
             </div>
             <div className="form-box">
-              <CommonLabel text="ポートフォリオアピール" id="portfolioAppeal" required />
+              <CommonLabel text="ポートフォリオアピール（旧形式）" id="portfolioAppeal" />
               <textarea
                 name="portfolioAppeal"
                 placeholder="ポートフォリオアピール"
-                required
                 defaultValue={portfolio?.appeal}
                 rows={6}
               />
@@ -192,7 +251,7 @@ const EditDetail = ({ portfolio }: { portfolio: PortfolioType }) => {
             </div>
             <div>
               <HistoryBackButton>キャンセル</HistoryBackButton>
-              <button type="submit" disabled={loading} className="flex-1">
+              <button type="submit" disabled={loading || uploading} className="flex-1">
                 {loading ? "認証中..." : "編集"}
               </button>
             </div>

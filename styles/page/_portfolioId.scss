@@ -147,6 +147,74 @@
       }
     }
   }
+  &__markdown {
+    margin: 50px 0;
+    color: #333;
+    text-align: left;
+    overflow-wrap: anywhere;
+
+    h1,
+    h2,
+    h3 {
+      padding-bottom: 10px;
+      margin: 38px 0 20px;
+      border-bottom: 2px solid $main-color;
+    }
+
+    h4,
+    h5,
+    h6 {
+      margin: 28px 0 14px;
+    }
+
+    p,
+    ul,
+    ol,
+    pre,
+    blockquote,
+    table {
+      margin: 16px 0;
+    }
+
+    ul,
+    ol {
+      padding-left: 1.5rem;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin: 24px auto;
+      border-radius: 8px;
+    }
+
+    pre {
+      padding: 16px;
+      overflow-x: auto;
+      background: #f4f4f4;
+      border-radius: 8px;
+    }
+
+    blockquote {
+      padding-left: 16px;
+      color: $grey;
+      border-left: 4px solid $main-color;
+    }
+
+    table {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+    }
+  }
   a {
     color: #2563eb;
     text-decoration: underline;
