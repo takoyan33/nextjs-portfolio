@@ -278,6 +278,8 @@ export const handlers = [
         functionImg: "/images/portfolio/portfolio_function3.png",
         appeal: `<p>意識した点は、1つはCSS設計を意識し、PC,SP共に綺麗にコーディングしている点です。<br>2つ目は、App Routerで実装し、読み込みを早めるため、Server Componentを利用しながら実装している点です。<br>3つ目にRuby on RailsでバックエンドのAPIを作っており、コスト削減のため、AWSではなく、Neon + Renderの構成で構築している点です。</p><br><a href="https://github.com/takoyan33/nextjs-portfolio/tree/main/docs/frontend">画面仕様書</a><br><a href="https://miro.com/app/board/uXjVHIkuQME=/?share_link_id=612941383020">画面遷移図、アーキテクチャ図</a><br><a href=" https://github.com/takoyan33/next-portfolio-backend-posgre/blob/main/docs/er_diagram.md">ER図</a><br><a href=" https://github.com/takoyan33/next-portfolio-backend-posgre/blob/main/docs/table.md">テーブル定義書 </a><br><a href=" https://github.com/takoyan33/nextjs-portfolio/blob/main/docs/api.md">API設計書 </a><br>`,
         appealImg: "/images/portfolio/portfolio_appeal3.png",
+        body_markdown:
+          "### ポートフォリオについて\n\nNext.js と Ruby on Rails で制作したポートフォリオです。\n\n![トップ画面](/images/portfolio/portfolio_top3.png)\n\n### 主な機能\n\n- ポートフォリオ紹介\n- Zenn 記事表示\n- 管理画面からの入稿",
         front_skill: ["React", "Next.js", "SCSS", "Biome"],
         back_skill: ["Ruby on Rails", "Ruby"],
         infra_skill: ["Vercel", "Render"],

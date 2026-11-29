@@ -5,6 +5,10 @@ import Image from "next/image"
 import Link from "next/link"
 import { type ReactNode, useState } from "react"
 
+import {
+  extractPortfolioMarkdownHeadings,
+  PortfolioMarkdownBody,
+} from "@/components/portfolio/markdown-body"
 import { Breadcrumb } from "@/components/ui"
 import { CommonModal } from "@/components/ui/common-modal"
 import { PostNavigation } from "@/components/ui/post-navigation"
@@ -42,6 +46,8 @@ const parseSanitizedHtml = (html: string): ReactNode =>
   })
 
 export const PortfolioDetail = ({ portfolio }: PortfolioDetailProps) => {
+  const hasMarkdownBody = Boolean(portfolio.body_markdown?.trim())
+  const markdownHeadings = extractPortfolioMarkdownHeadings(portfolio.body_markdown ?? "")
   //サムネイル
   const [isOpen, setIsOpen] = useState<boolean>(false)
   //About
@@ -88,33 +94,50 @@ export const PortfolioDetail = ({ portfolio }: PortfolioDetailProps) => {
           <div className="portfolioDetail__toc">
             <h3 className="portfolioDetail__toc-title">目次</h3>
             <ul className="portfolioDetail__toc-list">
-              <li>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("about")}
-                  className="portfolioDetail__toc-link"
-                >
-                  About
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("functions")}
-                  className="portfolioDetail__toc-link"
-                >
-                  機能一覧
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection("appeal")}
-                  className="portfolioDetail__toc-link"
-                >
-                  アピール
-                </button>
-              </li>
+              {!hasMarkdownBody && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection("about")}
+                    className="portfolioDetail__toc-link"
+                  >
+                    About
+                  </button>
+                </li>
+              )}
+              {!hasMarkdownBody && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection("functions")}
+                    className="portfolioDetail__toc-link"
+                  >
+                    機能一覧
+                  </button>
+                </li>
+              )}
+              {!hasMarkdownBody && (
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection("appeal")}
+                    className="portfolioDetail__toc-link"
+                  >
+                    アピール
+                  </button>
+                </li>
+              )}
+              {markdownHeadings.map((heading) => (
+                <li key={heading.id}>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection(heading.id)}
+                    className={`portfolioDetail__toc-link portfolioDetail__toc-link--level-${heading.level}`}
+                  >
+                    {heading.text}
+                  </button>
+                </li>
+              ))}
               <li>
                 <button
                   type="button"
@@ -155,79 +178,87 @@ export const PortfolioDetail = ({ portfolio }: PortfolioDetailProps) => {
             closeModal={() => CloseModal(setIsOpen)}
             img={portfolio.topImg}
           />
-          <h3 className="portfolioDetail__element-subtitle" id="about">
-            About
-          </h3>
-          <div className="portfolioDetail__element-img">
-            <button onClick={() => OpenModal(setIsOpen2)} type="button">
-              {portfolio.aboutImg && (
-                <Image
-                  src={portfolio.aboutImg}
-                  className="portfolioDetail__element-img"
-                  alt="ポートフォリオの概要画像"
-                  width={400}
-                  height={600}
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                />
-              )}
-            </button>
-          </div>
-          <CommonModal
-            isOpen={isOpen2}
-            closeModal={() => CloseModal(setIsOpen2)}
-            img={portfolio.aboutImg}
-          />
-          <div className="portfolioDetail__element-text">{parseSanitizedHtml(portfolio.about)}</div>
-          <h3 className="portfolioDetail__element-subtitle" id="functions">
-            機能一覧
-          </h3>
-          <div className="portfolioDetail__element-img">
-            <button onClick={() => OpenModal(setIsOpen3)} type="button">
-              {portfolio?.functionImg && (
-                <Image
-                  src={portfolio.functionImg}
-                  className="portfolioDetail__element-img"
-                  alt="ポートフォリオの機能一覧画像"
-                  width={400}
-                  height={600}
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                />
-              )}
-            </button>
-          </div>
-          <CommonModal
-            isOpen={isOpen3}
-            closeModal={() => CloseModal(setIsOpen3)}
-            img={portfolio.functionImg}
-          />
-          <div className="portfolioDetail__element-text">
-            {parseSanitizedHtml(portfolio.function)}
-          </div>
-          <h3 className="portfolioDetail__element-subtitle" id="appeal">
-            アピール
-          </h3>
-          <div className="portfolioDetail__element-img">
-            <button onClick={() => OpenModal(setIsOpen4)} type="button">
-              {portfolio?.appealImg && (
-                <Image
-                  src={portfolio.appealImg}
-                  className="portfolioDetail__element-img"
-                  alt="ポートフォリオのアピール画像"
-                  width={400}
-                  height={600}
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                />
-              )}
-            </button>
-          </div>
-          <CommonModal
-            isOpen={isOpen4}
-            closeModal={() => CloseModal(setIsOpen4)}
-            img={portfolio.appealImg}
-          />
-          <div className="portfolioDetail__element-text">
-            {parseSanitizedHtml(portfolio.appeal)}
-          </div>
+          {hasMarkdownBody ? (
+            <PortfolioMarkdownBody body={portfolio.body_markdown ?? ""} />
+          ) : (
+            <>
+              <h3 className="portfolioDetail__element-subtitle" id="about">
+                About
+              </h3>
+              <div className="portfolioDetail__element-img">
+                <button onClick={() => OpenModal(setIsOpen2)} type="button">
+                  {portfolio.aboutImg && (
+                    <Image
+                      src={portfolio.aboutImg}
+                      className="portfolioDetail__element-img"
+                      alt="ポートフォリオの概要画像"
+                      width={400}
+                      height={600}
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                    />
+                  )}
+                </button>
+              </div>
+              <CommonModal
+                isOpen={isOpen2}
+                closeModal={() => CloseModal(setIsOpen2)}
+                img={portfolio.aboutImg}
+              />
+              <div className="portfolioDetail__element-text">
+                {parseSanitizedHtml(portfolio.about)}
+              </div>
+              <h3 className="portfolioDetail__element-subtitle" id="functions">
+                機能一覧
+              </h3>
+              <div className="portfolioDetail__element-img">
+                <button onClick={() => OpenModal(setIsOpen3)} type="button">
+                  {portfolio?.functionImg && (
+                    <Image
+                      src={portfolio.functionImg}
+                      className="portfolioDetail__element-img"
+                      alt="ポートフォリオの機能一覧画像"
+                      width={400}
+                      height={600}
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                    />
+                  )}
+                </button>
+              </div>
+              <CommonModal
+                isOpen={isOpen3}
+                closeModal={() => CloseModal(setIsOpen3)}
+                img={portfolio.functionImg}
+              />
+              <div className="portfolioDetail__element-text">
+                {parseSanitizedHtml(portfolio.function)}
+              </div>
+              <h3 className="portfolioDetail__element-subtitle" id="appeal">
+                アピール
+              </h3>
+              <div className="portfolioDetail__element-img">
+                <button onClick={() => OpenModal(setIsOpen4)} type="button">
+                  {portfolio?.appealImg && (
+                    <Image
+                      src={portfolio.appealImg}
+                      className="portfolioDetail__element-img"
+                      alt="ポートフォリオのアピール画像"
+                      width={400}
+                      height={600}
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                    />
+                  )}
+                </button>
+              </div>
+              <CommonModal
+                isOpen={isOpen4}
+                closeModal={() => CloseModal(setIsOpen4)}
+                img={portfolio.appealImg}
+              />
+              <div className="portfolioDetail__element-text">
+                {parseSanitizedHtml(portfolio.appeal)}
+              </div>
+            </>
+          )}
 
           <div className="portfolioDetail__element-text" id="development">
             <h3 className="portfolioDetail__element-subtitle">制作期間</h3>

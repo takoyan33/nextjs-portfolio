@@ -1,6 +1,11 @@
 "use server"
 
+import { randomUUID } from "node:crypto"
+
+import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3"
+import { getSignedUrl } from "@aws-sdk/s3-request-presigner"
 import { revalidatePath } from "next/cache"
+import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
 
 export async function editPortfolio(
@@ -21,6 +26,7 @@ export async function editPortfolio(
   const about = (formData.get("portfolioAbout") as string) ?? ""
   const functionText = formData.get("portfolioFunction") as string
   const appeal = formData.get("portfolioAppeal") as string
+  const body_markdown = String(formData.get("body_markdown") ?? "")
   const front_skill = (formData.get("portfolioFront_skill") as string)
     ?.split(",")
     .map((v) => v.trim())
@@ -53,6 +59,7 @@ export async function editPortfolio(
       aboutImg,
       appeal,
       appealImg,
+      body_markdown,
       function: functionText,
       functionImg,
       front_skill,
@@ -70,4 +77,51 @@ export async function editPortfolio(
 
   // ✅ 成功時のみリダイレクト
   redirect("/admin/edit/portfolio")
+}
+
+export async function preparePortfolioImage(contentType: string, byteSize: number) {
+  const token = (await cookies()).get("auth_token")?.value
+  if (!token) return { error: "ログインが必要です" }
+
+  const extensions: Record<string, string> = {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp",
+    "image/gif": "gif",
+  }
+  if (!extensions[contentType] || byteSize <= 0 || byteSize > 5_000_000) {
+    return { error: "5MB 以下の JPEG / PNG / WebP / GIF を選択してください" }
+  }
+
+  if (process.env.NEXT_PUBLIC_USE_MOCK === "true") {
+    const key = randomUUID()
+    return { upload_url: "", url: `https://mock-images.example.test/portfolios/${key}` }
+  }
+
+  try {
+    const region = process.env.POST_IMAGE_REGION
+    const bucket = process.env.POST_IMAGE_BUCKET
+    const publicUrl = process.env.POST_IMAGE_PUBLIC_URL
+    const accessKeyId = process.env.POST_IMAGE_ACCESS_KEY_ID
+    const secretAccessKey = process.env.POST_IMAGE_SECRET_ACCESS_KEY
+    if (!region || !bucket || !publicUrl || !accessKeyId || !secretAccessKey) {
+      throw new Error("Image storage is not configured")
+    }
+
+    const client = new S3Client({
+      region,
+      endpoint: process.env.POST_IMAGE_ENDPOINT || undefined,
+      forcePathStyle: Boolean(process.env.POST_IMAGE_ENDPOINT),
+      credentials: { accessKeyId, secretAccessKey },
+    })
+    const key = `portfolios/${randomUUID()}.${extensions[contentType]}`
+    const upload_url = await getSignedUrl(
+      client,
+      new PutObjectCommand({ Bucket: bucket, Key: key, ContentType: contentType }),
+      { expiresIn: 300 },
+    )
+    return { upload_url, url: `${publicUrl.replace(/\/$/, "")}/${key}` }
+  } catch {
+    return { error: "画像アップロードの準備に失敗しました" }
+  }
 }

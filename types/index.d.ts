@@ -188,6 +188,7 @@ export interface PortfolioType {
   functionImg: string
   appeal: string
   appealImg: string
+  body_markdown?: string | null
   front_skill: string[]
   back_skill?: string[]
   infra_skill?: string[]

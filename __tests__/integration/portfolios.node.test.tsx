@@ -1,8 +1,9 @@
+import { render, screen } from "@testing-library/react"
+import { describe, expect, test, vi } from "vitest"
+
 import { PortfolioDetail } from "@/app/portfolios/[id]/portfolio-detail"
 import Portfolios from "@/app/portfolios/page"
 import type { PortfolioType } from "@/types"
-import { render, screen } from "@testing-library/react"
-import { describe, expect, test, vi } from "vitest"
 
 // --- next/navigation のモック ---
 vi.mock("next/navigation", () => ({
@@ -101,5 +102,44 @@ describe("PortfolioDetail 入稿データ", () => {
     for (const category of hidden) {
       expect(screen.queryByRole("heading", { level: 4, name: category })).not.toBeInTheDocument()
     }
+  })
+
+  test("Markdown本文がある場合は自由形式の本文を表示する", () => {
+    render(
+      <PortfolioDetail
+        portfolio={{
+          ...completePortfolio,
+          body_markdown:
+            "### 自由形式タイトル\n\nMarkdown の本文です。\n\n#### 詳細見出し\n\n![画面](/images/portfolio/portfolio_top3.png)\n\n```md\n### コード内の見出し\n```",
+        }}
+      />,
+    )
+
+    expect(screen.getByRole("heading", { level: 3, name: "自由形式タイトル" })).toBeVisible()
+    expect(screen.getByRole("heading", { level: 3, name: "自由形式タイトル" })).toHaveAttribute(
+      "id",
+      "markdown-自由形式タイトル",
+    )
+    expect(screen.getByRole("button", { name: "自由形式タイトル" })).toBeVisible()
+    expect(screen.getByRole("button", { name: "詳細見出し" })).toBeVisible()
+    expect(screen.queryByRole("button", { name: "コード内の見出し" })).not.toBeInTheDocument()
+    expect(screen.getByText("Markdown の本文です。")).toBeVisible()
+    expect(screen.getByRole("img", { name: "画面" })).toBeVisible()
+    expect(screen.queryByText("About の本文")).not.toBeInTheDocument()
+  })
+
+  test("Markdown内のHTMLと危険なURLを実行可能な要素として表示しない", () => {
+    render(
+      <PortfolioDetail
+        portfolio={{
+          ...completePortfolio,
+          body_markdown: '<script>alert("xss")</script>\n\n[危険なリンク](javascript:alert(1))',
+        }}
+      />,
+    )
+
+    expect(document.querySelector("script")).not.toBeInTheDocument()
+    expect(screen.queryByRole("link", { name: "危険なリンク" })).not.toBeInTheDocument()
+    expect(screen.getByText("危険なリンク")).toBeVisible()
   })
 })
