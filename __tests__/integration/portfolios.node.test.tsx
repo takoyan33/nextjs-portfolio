@@ -110,12 +110,19 @@ describe("PortfolioDetail 入稿データ", () => {
         portfolio={{
           ...completePortfolio,
           body_markdown:
-            "### 自由形式タイトル\n\nMarkdown の本文です。\n\n![画面](/images/portfolio/portfolio_top3.png)",
+            "### 自由形式タイトル\n\nMarkdown の本文です。\n\n#### 詳細見出し\n\n![画面](/images/portfolio/portfolio_top3.png)\n\n```md\n### コード内の見出し\n```",
         }}
       />,
     )
 
     expect(screen.getByRole("heading", { level: 3, name: "自由形式タイトル" })).toBeVisible()
+    expect(screen.getByRole("heading", { level: 3, name: "自由形式タイトル" })).toHaveAttribute(
+      "id",
+      "markdown-自由形式タイトル",
+    )
+    expect(screen.getByRole("button", { name: "自由形式タイトル" })).toBeVisible()
+    expect(screen.getByRole("button", { name: "詳細見出し" })).toBeVisible()
+    expect(screen.queryByRole("button", { name: "コード内の見出し" })).not.toBeInTheDocument()
     expect(screen.getByText("Markdown の本文です。")).toBeVisible()
     expect(screen.getByRole("img", { name: "画面" })).toBeVisible()
     expect(screen.queryByText("About の本文")).not.toBeInTheDocument()

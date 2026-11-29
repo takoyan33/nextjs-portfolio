@@ -145,6 +145,12 @@
         color: #2563eb;
         text-decoration: underline;
       }
+
+      @for $level from 2 through 6 {
+        &--level-#{$level} {
+          padding-left: #{($level - 1) * 12}px;
+        }
+      }
     }
   }
   &__markdown {

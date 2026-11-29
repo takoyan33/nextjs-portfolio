@@ -5,7 +5,10 @@ import Image from "next/image"
 import Link from "next/link"
 import { type ReactNode, useState } from "react"
 
-import { PortfolioMarkdownBody } from "@/components/portfolio/markdown-body"
+import {
+  extractPortfolioMarkdownHeadings,
+  PortfolioMarkdownBody,
+} from "@/components/portfolio/markdown-body"
 import { Breadcrumb } from "@/components/ui"
 import { CommonModal } from "@/components/ui/common-modal"
 import { PostNavigation } from "@/components/ui/post-navigation"
@@ -44,6 +47,7 @@ const parseSanitizedHtml = (html: string): ReactNode =>
 
 export const PortfolioDetail = ({ portfolio }: PortfolioDetailProps) => {
   const hasMarkdownBody = Boolean(portfolio.body_markdown?.trim())
+  const markdownHeadings = extractPortfolioMarkdownHeadings(portfolio.body_markdown ?? "")
   //サムネイル
   const [isOpen, setIsOpen] = useState<boolean>(false)
   //About
@@ -123,6 +127,17 @@ export const PortfolioDetail = ({ portfolio }: PortfolioDetailProps) => {
                   </button>
                 </li>
               )}
+              {markdownHeadings.map((heading) => (
+                <li key={heading.id}>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection(heading.id)}
+                    className={`portfolioDetail__toc-link portfolioDetail__toc-link--level-${heading.level}`}
+                  >
+                    {heading.text}
+                  </button>
+                </li>
+              ))}
               <li>
                 <button
                   type="button"
