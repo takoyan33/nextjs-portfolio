@@ -113,7 +113,19 @@
   "pnpm": {
     "overrides": {
       "@types/react": "19.2.14",
-      "fast-xml-parser": "4.3.6"
+      "fast-xml-parser": "4.3.6",
+      "@babel/core@<=7.29.0": "7.29.6",
+      "@opentelemetry/core@>=2.0.0 <2.8.0": "2.8.0",
+      "@vue/server-renderer@<3.5.42": "3.5.42",
+      "baseline-browser-mapping@>=2.0.0 <2.11.0": "2.11.0",
+      "browserslist@<=4.28.6": "4.28.7",
+      "esbuild@>=0.27.3 <0.28.1": "0.28.1",
+      "fflate@>=0.6.0 <0.6.11": "0.6.11",
+      "immutable@>=5.0.0-beta.1 <5.1.8": "5.1.8",
+      "js-yaml@>=4.0.0 <4.3.2": "4.3.2",
+      "source-map-js@>=1.0.0 <1.2.2": "1.2.2",
+      "vue@>=3.5.0 <3.5.42": "3.5.42",
+      "zod@>=4.0.0 <4.6.6": "4.6.6"
     }
   },
   "msw": {
