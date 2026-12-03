@@ -1,11 +1,21 @@
-import { ProfileSnsLinks } from "@/components/parts/profile/profile-sns-links"
-import { fetchProfile } from "@/hooks/fetch"
-import ScrollComponent from "@/hooks/use-fadeIn"
 import parse from "html-react-parser"
 import Image from "next/image"
 
+import { ProfileSnsLinks } from "@/components/parts/profile/profile-sns-links"
+import { fetchProfile } from "@/hooks/fetch"
+import ScrollComponent from "@/hooks/use-fadeIn"
+import profilesData from "@/public/mock/api/profiles/index.json"
+import { logger } from "@/utils/logger"
+
 export const HomeAboutSection = async () => {
-  const data = await fetchProfile()
+  let profile = profilesData[0]
+
+  try {
+    const data = await fetchProfile()
+    profile = data.data[0] ?? profile
+  } catch (error) {
+    logger.warn({ error }, "Profile API is unavailable; using static fallback data")
+  }
 
   return (
     <section className="about">
@@ -32,18 +42,18 @@ export const HomeAboutSection = async () => {
             <div className="aboutTop_container-item">
               <ScrollComponent>
                 <p className="about__name">阿部 舜平</p>
-                <p className="about__profile">{parse(data.data[0].content)}</p>
+                <p className="about__profile">{parse(profile.content)}</p>
                 <dl className="about__text">
                   <dt className="about__text">
                     <strong>趣味：</strong>
                   </dt>
-                  <dd>{data.data[0].hobby}</dd>
+                  <dd>{profile.hobby}</dd>
                 </dl>
                 <dl className="about__text">
                   <dt className="about__text">
                     <strong>資格：</strong>
                   </dt>
-                  <dd>{data.data[0].license}</dd>
+                  <dd>{profile.license}</dd>
                 </dl>
                 <ProfileSnsLinks />
               </ScrollComponent>

@@ -13,6 +13,7 @@ import ScrollComponent from "@/hooks/use-fadeIn"
 import { PATH } from "@/utils/path"
 
 export const dynamic = "force-static"
+export const revalidate = 3600
 
 export default function Home() {
   return (
