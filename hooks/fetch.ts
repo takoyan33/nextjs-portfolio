@@ -1,6 +1,8 @@
 "use server"
 import "server-only"
 
+import { cookies } from "next/headers"
+
 import type {
   ResponseHistory,
   ResponseHistoryDetail,
@@ -15,7 +17,6 @@ import type {
   ResponseSkills,
 } from "../types"
 
-import { cookies } from "next/headers"
 import { fetcher } from "./fetcher"
 
 /**
@@ -59,7 +60,8 @@ export const fetchPortfolios = async () => fetcher<ResponsePortfolios>("api/port
  * フロント用ポートフォリオ一覧取得
  * 必要なければ削除OK
  */
-export const fetchPortfoliosFront = async () => fetcher<ResponsePortfolios>("api/portfolios")
+export const fetchPortfoliosFront = async (options: RequestInit = {}) =>
+  fetcher<ResponsePortfolios>("api/portfolios", options)
 
 /**
  * ポートフォリオ詳細取得

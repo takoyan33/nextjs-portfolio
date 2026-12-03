@@ -6,15 +6,30 @@ import {
   fetchOtherSkills,
 } from "@/hooks/fetch"
 import ScrollComponent from "@/hooks/use-fadeIn"
-
+import backSkillsData from "@/public/mock/api/skills/back.json"
+import frontSkillsData from "@/public/mock/api/skills/front.json"
+import infraSkillsData from "@/public/mock/api/skills/infra.json"
+import otherSkillsData from "@/public/mock/api/skills/other.json"
 import { logger } from "@/utils/logger"
 
 const fetchSkillData = async () => {
   const [front, back, infra, other] = await Promise.all([
-    fetchFrontSkills(),
-    fetchBackSkills(),
-    fetchInfraSkills(),
-    fetchOtherSkills(),
+    fetchFrontSkills().catch((error) => {
+      logger.warn({ error }, "Frontend skills API is unavailable; using static fallback data")
+      return { status: "SUCCESS" as const, data: frontSkillsData }
+    }),
+    fetchBackSkills().catch((error) => {
+      logger.warn({ error }, "Backend skills API is unavailable; using static fallback data")
+      return { status: "SUCCESS" as const, data: backSkillsData }
+    }),
+    fetchInfraSkills().catch((error) => {
+      logger.warn({ error }, "Infrastructure skills API is unavailable; using static fallback data")
+      return { status: "SUCCESS" as const, data: infraSkillsData }
+    }),
+    fetchOtherSkills().catch((error) => {
+      logger.warn({ error }, "Other skills API is unavailable; using static fallback data")
+      return { status: "SUCCESS" as const, data: otherSkillsData }
+    }),
   ])
 
   logger.info(

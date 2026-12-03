@@ -74,6 +74,8 @@ export async function editPortfolio(
     return { ok: false, error: "更新に失敗しました。" }
   }
   revalidatePath("/admin/edit/portfolio")
+  revalidatePath("/portfolios")
+  revalidatePath(`/portfolios/${id}`)
 
   // ✅ 成功時のみリダイレクト
   redirect("/admin/edit/portfolio")
