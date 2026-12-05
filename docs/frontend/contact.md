@@ -14,8 +14,7 @@
 
 ### 画面構成図
 
-- PC: `drawio/contact.drawio`
-- SP: `drawio/contact.drawio`
+統合ビューア`画面仕様書一覧.html`のワイヤーフレームを参照する。
 
 ### 画面項目
 
@@ -121,5 +120,5 @@ mermaid/contact-flow.mmd
 
 ## 9. その他仕様
 
-- 実画面確認: `http://localhost:3000/contact`
+- 実画面確認: `http://localhost:3001/contact`
 - 主要コンポーネント: `Breadcrumb`, `LowerTitle`, `CommonLabel`, `ActionButton`, `ContactForm`

@@ -1,45 +1,50 @@
-## 📐 現在のログ設計ルール
+# ログ設計
 
-### 1. ロガーの利用場所
+## 現在の実装
 
-- ログ出力は `utils/logger.ts` の `logger` に統一する
-- クライアントコンポーネントで直接ログ出力しない（サーバー側で記録する）
-- `console.log` / `console.error` の常用は禁止し、検証用に限定する
+サーバー側の構造化ログには`utils/logger.ts`のPino loggerを使用する。
 
-### 2. 出力形式と環境別設定
+| 項目 | 現在の動作 |
+| --- | --- |
+| ログレベル | `LOG_LEVEL`。未指定時は`info` |
+| ローカル開発 | `pino-pretty`で整形。`pnpm dev`と`pnpm dev:mock`も標準出力を整形 |
+| Vercel / production | JSON形式で標準出力へ出力 |
+| ローカル判定 | `NODE_ENV !== "production"`かつ`VERCEL !== "1"` |
 
-- **開発環境**: `pino-pretty` による可読性重視の出力
-- **本番環境**: JSON形式の構造化ログを出力
-- ログレベルは `LOG_LEVEL` で制御し、未指定時は `info` を使用する
+現時点では全処理がPinoへ統一されておらず、`console.warn`、`console.error`、`console.log`も残っている。また、request IDの自動採番・伝播や共通コンテキストの自動付与は未実装である。
 
-### 3. ログレベル運用
+## 出力ルール
 
-- `debug`: 詳細なデバッグ情報（本番では最小化）
-- `info`: 正常系の開始・完了、業務イベント
-- `warn`: リトライ可能な失敗、想定内の異常入力
-- `error`: 処理失敗や例外発生（継続可能）
-- `fatal`: プロセス継続が難しい致命的障害
+- 文字列へ値を連結せず、検索対象をオブジェクトとして渡す。
+- 処理名は`action`、結果は`status`、処理時間は`durationMs`など、同じ意味のキーを統一する。
+- 例外はPinoがシリアライズできるよう`err`キーへ渡す。
+- パスワード、JWT、Cookie、認証ヘッダー、EmailJSキー、個人情報、リクエストボディ全体を出力しない。
+- Client ComponentからNew Relic向けのサーバーログを直接出さない。
 
-### 4. 構造化ログの必須項目
+```ts
+logger.info({ action: "fetchPortfolios", status: 200, durationMs }, "Portfolio list loaded")
+logger.error({ action: "fetchPortfolios", err }, "Portfolio list failed")
+```
 
-- 文字列連結ではなくオブジェクトで出力する
-- 追跡のために `action` / `status` / `userId` / `requestId` などのコンテキストを付与する
-- パフォーマンス計測時は `duration`（ms）を含める
+## ログレベル
 
-### 5. エラーログの方針
+| レベル | 用途 |
+| --- | --- |
+| `debug` | ローカル調査用の詳細情報 |
+| `info` | 正常完了、主要な運用イベント |
+| `warn` | 一時的なAPI障害、フォールバック、再試行可能な失敗 |
+| `error` | リクエストや処理の失敗 |
+| `fatal` | プロセス継続が困難な障害 |
 
-- 例外発生時は `error.message` と `error.stack` を記録する
-- 「どの処理で失敗したか」が分かる `context` を必ず付与する
-- 監視側で集計しやすいように、メッセージは短く一貫した文言にする
+## New Relicとの関係
 
-### 6. セキュリティとマスキング
+Vercel productionでは、New Relic Node.js agentが標準出力のログとAPM情報を関連付ける。導入条件と環境変数は[New Relic導入手順](./new-relic.md)を参照する。ローカルではagentを起動せず、Pinoの整形ログだけを確認する。
 
-- パスワード、トークン、Cookie、個人情報（PII）は出力しない
-- 必要な場合はマスク（例: メールアドレスの一部伏せ字）して記録する
-- リクエストボディ全体の生ログ保存は禁止する
+## 今後の改善項目
 
-### 7. 追跡性（トレーサビリティ）
+1. 残存する`console.*`をPinoへ段階的に移行する。
+2. Route Handler単位でrequest IDを採番し、Rails APIへ伝播する。
+3. `action`、`status`、`durationMs`、`requestId`の共通型を定義する。
+4. 認証情報と個人情報のredaction設定をloggerへ追加する。
 
-- APIリクエスト単位で `requestId` を採番・伝播する
-- 主要業務イベントには `action` と結果ステータスを付与し、時系列で追える形にする
-- フロントイベントを記録する場合も、サーバー側に集約して同じスキーマで扱う
+この節は将来方針であり、現在の実装済み機能を示すものではない。

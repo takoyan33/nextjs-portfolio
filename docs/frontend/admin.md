@@ -15,7 +15,7 @@
 
 ### 画面構成図
 
-- `drawio/admin.drawio`
+統合ビューア`画面仕様書一覧.html`のワイヤーフレームを参照する。
 
 ### 画面項目
 
@@ -50,7 +50,6 @@
 |------|------|
 | コンポーネント | `AdminForm` (`app/(auth)/admin/admin-form.tsx`) |
 | 入力要素 | ・メールアドレス：`input[type="email"]`（必須）<br/>・パスワード：`input[type="password"]`（必須） |
-| 認証状態表示 | 現在の Cookie 状態から `auth` があれば「認証済み」、なければ「未認証」を表示（クラス `is-auth` / `is-unauth` 切り替え） |
 | 送信ボタン | `type="submit"`。送信処理中（`loading = true`）はボタンを非活性化（disabled）にし、「認証中...」とテキストを変更 |
 | エラー表示 | 認証エラー発生時、フォーム下部に赤字でエラーメッセージを表示 |
 | 操作 | サブミット時にクライアント側の `onSubmit` を経由して Server Action `authenticate` を呼び出す |
@@ -68,9 +67,9 @@
 
 - **ログイン成功時**: 
   - APIからレスポンス { token: "eyJhbGci...", user: { ... } } を取得。
-  - レスポンスに含まれる JWTトークン文字列そのもの を Cookie auth_token に保存する。
+  - レスポンスのJWTを`auth_token` Cookie、ユーザー情報を`user` Cookieへ保存する。
   - httpOnly: true（JavaScriptからの不正読み取り防止）
-  - secure: true（HTTPS通信のみ送信）
+  - secure: `NODE_ENV === "production"`の場合のみtrue（本番ではHTTPS通信のみ送信）
   - sameSite: "lax"（CSRF対策）
   - maxAge: 60 * 60 * 24（24時間有効）
   - `/admin/dashboard` へのパス再検証（revalidatePath）を実行。
@@ -79,12 +78,10 @@
   - バックエンドから 401 Unauthorized 等が返却された場合、Cookieは設定せず、エラーオブジェクト `{ ok: false, error: "メールアドレスまたはパスワードが正しくありません" }` を返却。
   - クライアント側でローディングを解除し、エラーメッセージを表示。
 
-  proxy.js
-  - **初期アクセス**: 
-  - サーバーサイドで Cookie から auth_token を取得。
-  - トークンが存在する場合、バックエンドの GET /api/v1/auth/validate にリクエストしてトークンの有効性を検証。
-  - トークンがない/無効な場合: ログインフォームを表示。
-- ログイン後の各ページでも、同様に認証チェックを行い、認証されていない（トークンがない/無効）場合は /admin へリダイレクトする。
+- `proxy.js`は`auth_token` Cookieの有無を確認し、未ログインで`/admin/dashboard`または`/admin/edit`へアクセスした場合は`/admin`へリダイレクトする。
+- ログイン済みで`/admin`へアクセスした場合は`/admin/dashboard`へリダイレクトする。
+- ProxyではJWTの有効性をバックエンドへ問い合わせず、Cookieの存在だけを判定する。
+- `EDGE_CONFIG`が設定されている場合は`isMaintenance`を確認し、メンテナンス中は`/maintenance`へrewriteする。設定未完了や取得失敗時は通常表示を継続する。
 
 ## 4. 状態管理・ロジック
 
@@ -92,12 +89,12 @@
   - `loading`: サーバーでの認証処理実行中のローディング表示制御。
   - `error`: バックエンド認証失敗時のエラー文言保持。
 - **Cookieによるセッション管理**:
-  - Cookie名: auth_token
-  - 値: バックエンドが発行した JWTアクセストークン
+  - `auth_token`: バックエンドが発行したJWT。httpOnly
+  - `user`: バックエンドが返したユーザー情報のJSON。httpOnly
   - 有効期限: 24時間 (maxAge: 60 * 60 * 24)
   - セキュリティ設定:
     - httpOnly: true (XSS対策)
-    - secure: process.env.NODE_NODE_ENV === "production" (盗聴対策)
+    - secure: process.env.NODE_ENV === "production" (盗聴対策)
     - sameSite: "lax" (CSRF対策)
     - path: "/"
 
@@ -106,14 +103,14 @@
 - ログインページ: `/admin`
 - 成功時の遷移先: `/admin/dashboard`
 - Next.js Proxy (`proxy.js`):
-  - `/admin/dashboard` 以下のリクエストに対し、auth_token Cookieの存在を判定。
+  - `/admin/dashboard`および`/admin/edit`以下のリクエストに対し、`auth_token` Cookieの存在を判定。
   - トークンが存在しない場合は即座に /admin へリダイレクト。
 
 ## 6. イベント・アクション仕様
 
 | イベント | 発火条件 | 処理内容 | 結果 |
 |----------|----------|----------|------|
-| ページアクセス | `/admin` にアクセス | クッキーから `auth` の有無をチェック | `auth` の状態に応じて「認証済み/未認証」の表示を切り替えてフォームを描画 |
+| ページアクセス | `/admin` にアクセス | Proxyが`auth_token`の有無を確認 | 未ログインならフォームを表示し、ログイン済みならダッシュボードへ遷移 |
 | フォーム送信 | フォームの送信ボタンを押下 | `onSubmit` から Server Action `authenticate` を呼び出し | 認証中表示に変更し、API通信を行う |
 | 認証成功 | APIから `200 OK` が返却 | クッキーをセットし、キャッシュを再検証 | `/admin/dashboard` にリダイレクトする |
 | 認証失敗 | APIから非成功ステータスが返却 | クライアントへエラーメッセージを返却 | ローディング表示を解除し、エラーメッセージを画面に表示する |
@@ -132,6 +129,6 @@
 
 ## 9. その他仕様
 
-- 実画面確認: `http://localhost:3000/admin`
+- 実画面確認: `http://localhost:3001/admin`
 - 主要コンポーネント: `Breadcrumb`, `LowerTitle`, `CommonLabel`, `AdminForm`
 - 主要サーバーアクション: `authenticate` (`app/(auth)/admin/actions.ts`)

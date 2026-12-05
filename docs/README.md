@@ -1,6 +1,6 @@
 # ドキュメント構成
 
-- [`docs/guide.md`](./guide.md) : プロジェクト概要
+- [`docs/guide.md`](./guide.md) : コーディング規約・実装方針
 - [`docs/ai.md`](./ai.md) : AI関連
 - [`docs/api.md`](./api.md) : API関連
 - [`docs/design.md`](./design.md) : デザインシステム
@@ -11,4 +11,9 @@
 - [`docs/documentation-map.md`](./documentation-map.md) : 設計ドキュメント群へのリンク集
 - [`docs/deploy.md`](./deploy.md) : デプロイガイド
 - [`docs/analytics.md`](./analytics.md) : google analytics, Clarity設計概要
-- [`docs/backend/docs`](./backend/docs) : APIのドキュメント類を格納
+- [`docs/cache.md`](./cache.md) : キャッシュ・ISR・障害時フォールバック
+- [`docs/new-relic.md`](./new-relic.md) : New Relic導入・運用手順
+- [`docs/portfolio-markdown-implementation.md`](./portfolio-markdown-implementation.md) : Portfolio本文のMarkdown対応
+- [バックエンドリポジトリ](https://github.com/takoyan33/next-portfolio-backend-posgre) : Rails APIモードの実装とバックエンド固有資料
+
+`docs/backend`はバックエンドリポジトリのsubmoduleであり、フロントエンド側のドキュメント更新対象とは分けて管理します。

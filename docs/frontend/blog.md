@@ -132,10 +132,10 @@ mermaid/blog.mmd
 
 ## 8. エラーハンドリング
 
-- Zennからの記事データ取得に失敗した場合は、エラーログの出力及び取得関数のエラーバブリングにより、Next.jsの共通エラー境界に処理が委譲される。
+- Zennからの記事データ取得に失敗した場合はエラーを記録し、`fetchZennArticles`が空配列を返してページ自体の表示を維持する。
 - 取得できた記事が 0 件の場合は、空データ用の表示処理を行う。
 
 ## 9. その他仕様
 
-- 実画面確認: `http://localhost:3000/blog`
+- 実画面確認: `http://localhost:3001/blog`
 - 主要コンポーネント: `Breadcrumb`, `LowerTitle`, `LowerSubTitle`, `ZennArticleItem`, `ZennAsideArticleItem`, `BlogPagination`
