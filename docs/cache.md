@@ -1,129 +1,93 @@
 # キャッシュ戦略
 
-## 1. 前提：レンダリング形式
+## 1. 基本方針
 
-App Router では、ページのレンダリング形式とデータのキャッシュ設定を組み合わせて、パフォーマンスを最適化します。
+公開ページは静的配信とISRを基本とし、表示速度、API負荷、Render停止時の耐障害性を優先する。管理画面、外部記事一覧、Route Handlerはリクエスト時の処理を基本とする。
 
+共通fetcher（`hooks/fetcher.ts`）は、呼び出し側から指定がない場合に`cache: "force-cache"`を使用する。ページ側の`revalidate`、Zenn取得関数の`next.revalidate`、更新後の`revalidatePath()`を組み合わせる。
 
-| レンダリング形式          | タイミング     | Pages Routerとの比較 |
-| ----------------- | --------- | ---------------- |
-| Static Rendering  | ビルド時や再生成時 | SSG・ISR相当        |
-| Dynamic Rendering | リクエスト時    | SSR相当            |
+## 2. ページごとのレンダリング
 
+| 対象 | 実装 | 方針 |
+| --- | --- | --- |
+| `/` | `force-static`、`revalidate = 3600` | 1時間ごとのISR。API障害時は静的JSONへフォールバック |
+| `/about` | `force-static`、`revalidate = 3600` | 1時間ごとのISR。経歴・職歴・資格は障害時に静的JSONを使用 |
+| `/portfolios` | `force-static`、`revalidate = 3600` | 1時間ごとのISR。API障害時は一時エラー表示 |
+| `/portfolios/[id]` | `force-static`、`dynamicParams = true`、`revalidate = 3600` | ビルド時生成 + 未生成IDの初回アクセス生成 + ISR |
+| `/blog` | `force-dynamic`、`noStore()` | リクエストごとにZenn記事とおすすめ記事を生成 |
+| `/contact` | Dynamic Rendering | フォームをClient Componentで操作 |
+| `/privacy-policy` | `force-static` | 静的配信 |
+| `/maintenance` | `force-static` | 静的配信。Proxyからrewrite |
+| `/admin/**` | Dynamic Rendering | Cookie、認証、最新データをリクエスト時に扱う |
+| `/api/**` | Dynamic Route Handler | Rails APIへのBFF |
 
-- **Static Renderingを基本とする**：可能な限り静的に生成し、サーバー処理を減らすことで、パフォーマンスと耐障害性を高めます。
-- **Dynamic Renderingを使用するケース**：リクエストごとに最新の情報が必要なページや、ユーザーごとに異なる情報を扱うページなど。
+ビルド時の最終的な分類は`pnpm build`のRoute一覧で確認する。
 
-Dynamic Renderingになる主なケースは以下のとおりです。
+## 3. Portfolio詳細の生成
 
-- `cookies()` や `headers()` などの Dynamic APIs を使用する。
-- `fetch()` に `cache: "no-store"` を指定する。
-- `fetch()` に `next: { revalidate: 0 }` を指定する。
+`app/portfolios/[id]/page.tsx`は次の方式を採用する。
 
-※ レンダリングやキャッシュの動作は、Next.jsのバージョンや設定によって異なります。
+1. `generateStaticParams()`がPortfolio一覧を10秒タイムアウト付きで取得する。
+2. 取得できたIDはビルド時に事前生成する。
+3. Render停止などで取得できない場合は空配列を返し、Vercelビルドを継続する。
+4. `dynamicParams = true`により、未生成IDは初回アクセス時に生成する。
+5. 生成結果は1時間のISRキャッシュとして利用する。
 
-## 2. ページごとのキャッシュ戦略
+APIタイムアウトは共通fetcherで55秒、ページの`maxDuration`は60秒としている。
 
+## 4. Zenn記事
 
-| 対象ページ         | キャッシュ戦略    | 方針                               |
-| ------------- | ---------- | -------------------------------- |
-| `/`           | Data Cache | 更新頻度が低いため、`force-cache` を使用する    |
-| `/about`      | Data Cache | 更新頻度が低いため、`force-cache` を使用する    |
-| `/portfolios` | Data Cache | 更新頻度が低いため、`force-cache` を使用する    |
-| `/blog`       | ISR        | 約1か月ごとの更新を想定し、再検証間隔を設定する         |
-| `/admin`      | キャッシュ再検証   | データ更新後に `revalidatePath()` を呼び出す |
+`utils/zenn.ts`は呼び出し元によってキャッシュを切り替える。
 
+- トップページ: `next: { revalidate: 60 * 60 * 24 * 30 }`で約30日キャッシュ
+- Blogページ: `{ cache: "no-store" }`と`noStore()`で毎回取得
+- 取得失敗: エラーをログへ出力し、空配列を返す
 
-### Data Cache：`force-cache`
+Blogページを動的にしている理由は、リロードごとにおすすめ記事をランダム抽出するためである。
 
-`/`、`/about`、`/portfolios` では、更新頻度が低いため、キャッシュを優先してデータを取得します。
+## 5. API障害時の扱い
 
-- キャッシュが存在する場合は、キャッシュされたデータを利用する。
-- キャッシュが存在しない場合は、データを取得してキャッシュに保存する。
+共通fetcherはHTTPステータスとネットワーク障害を区別する。
 
-### ISR：`revalidate`
+| 状態 | 扱い |
+| --- | --- |
+| `404` | 対象データが存在しない。詳細ページで`notFound()`を実行 |
+| `500` | Rails APIが返したサーバーエラーを維持 |
+| `502` | JSONとして解釈できないレスポンス |
+| `503` | API URL未設定、接続失敗などの一時障害 |
+| `504` | Abortまたはタイムアウト |
 
-`/blog` では、約1か月ごとの更新を想定し、一定期間キャッシュを利用します。
+トップとAboutでは、プロフィール、経歴、職歴、資格、スキル、Portfolio一覧の一部に`public/mock/api`の静的JSONをフォールバックとして使用する。Portfolio一覧ページは空の一覧と一時エラーメッセージを表示し、詳細ページの一時障害は`error.tsx`へ委譲する。
 
-- 再検証間隔を設定し、キャッシュを再生成する。
-- 毎回データを取得する必要をなくし、表示速度を維持する。
+## 6. 更新後の再検証
 
-### キャッシュの再検証：`revalidatePath()`
+管理画面のServer Actionは更新成功後に`revalidatePath()`を実行する。
 
-`/admin` でデータを更新した場合は、`revalidatePath()` を使用して、対象パスに関連するキャッシュを再検証します。
+| 更新対象 | 現在再検証するパス |
+| --- | --- |
+| Portfolio | `/admin/edit/portfolio`、`/portfolios`、`/portfolios/[id]` |
+| History | `/admin/edit/history` |
+| Job | `/admin/edit/job` |
+| License | `/admin/edit/license` |
+| Skill | `/admin/edit/skill` |
 
-- データの更新後にキャッシュを再検証する。
-- 次回のアクセス時に、更新後のデータが反映されるようにする。
+Portfolio以外の更新処理は、現時点では公開ページ`/`と`/about`を直接再検証していない。公開側は最大1時間のISRで反映される。この遅延を許容できなくなった場合は、各更新Actionから公開パスも再検証する。
 
-## 3. レンダリング形式ごとのページ一覧
+## 7. 確認方法
 
-### 3.1. Dynamic Rendering（SSR相当）
+Render停止相当の状態は、到達不能なAPI URLを指定して再現できる。
 
-リクエスト時にサーバーで処理を行い、HTMLを生成する方式です。
+```bash
+NEXT_PUBLIC_API_URL=http://127.0.0.1:9/ \
+BASE_API_URL=http://127.0.0.1:9/ \
+pnpm build
+```
 
-**Page Routes**
+期待結果は、API取得エラーがログに記録されても静的ページ生成とビルドが完了することである。
 
-- `/not-found`
-- `/admin`
-- `/admin/dashboard`
-- `/admin/edit/history`
-- `/admin/edit/history/[id]`
-- `/admin/edit/job`
-- `/admin/edit/job/[id]`
-- `/admin/edit/license`
-- `/admin/edit/license/[id]`
-- `/admin/edit/portfolio`
-- `/admin/edit/portfolio/[id]`
-- `/admin/edit/skill`
-- `/admin/edit/skill/back/[id]`
-- `/admin/edit/skill/front/[id]`
-- `/admin/edit/skill/infra/[id]`
-- `/admin/edit/skill/other/[id]`
-- `/contact`
-- `/maintenance`
+## 8. 見直し条件
 
-※ `/blog` はISR、`/admin` はキャッシュ再検証の対象としても管理します。
-
-**API Routes**
-
-- `/api/histories`
-- `/api/histories/[id]`
-- `/api/jobs`
-- `/api/jobs/[id]`
-- `/api/licenses`
-- `/api/licenses/[id]`
-- `/api/portfolios`
-- `/api/portfolios/[id]`
-- `/api/profiles`
-- `/api/skills/back`
-- `/api/skills/back/[id]`
-- `/api/skills/front`
-- `/api/skills/front/[id]`
-- `/api/skills/infra`
-- `/api/skills/infra/[id]`
-- `/api/skills/other`
-- `/api/skills/other/[id]`
-
-### 3.2. Static Rendering（静的レンダリング）
-
-ビルド時などにHTMLを生成し、静的なコンテンツとして配信する方式です。
-
-- `/`
-- `/about`
-- `/maintenance`
-- `/portfolios`
-- `/privacy-policy`
-- `/robots.txt`
-- `/sitemap.xml`
-
-### 3.3. SSG：動的ルートの静的生成
-
-動的なURLを持つページを、ビルド時に静的生成する方式です。
-
-- `/portfolios/[id]`
-
-## 4. 今後の改善方針
-
-今後は、近年追加された `use cache` などのキャッシュ機能への移行を検討します。
-
-キャッシュの設定を整理し、ページの更新頻度やデータの特性に応じて、適切なキャッシュ戦略を採用します。
+- 更新の即時反映が必要になった場合は、`revalidatePath`またはTagベース再検証を拡張する。
+- アクセス数が増えた場合は、BFFとRails APIのキャッシュ境界を再評価する。
+- Renderのコールドスタートが継続的にUXへ影響する場合は、常時起動プランまたは別基盤を検討する。
+- Next.jsのキャッシュAPIを更新する場合は、`pnpm build`のRoute分類と障害時ビルドを再検証する。

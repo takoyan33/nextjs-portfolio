@@ -4,7 +4,7 @@
 
 - 開発者の経歴、職歴、および取得資格をユーザーに提示するページ。
 - タブ切り替えにより「経歴(History)」と「職歴(Career)」を動的に切り替えて表示する。
-- 静的生成（`export const dynamic = "force-static"`）されるが、タブ切り替えはクライアントサイトの状態管理（Zustand）で行われる。
+- `force-static`と`revalidate = 3600`により1時間単位のISRで配信し、タブ切り替えはクライアント側の状態管理（Zustand）で行う。
 
 ### meta
 - `title: "To You Design - About"`
@@ -63,7 +63,7 @@
 | 項目 | 内容 |
 |------|------|
 | コンポーネント | `CareerHistoryTimeline`（経歴）/ `JobTimeline`（職歴） |
-| データ取得 | 経歴: `fetchHistories()` → `/api/histories`、職歴: `fetchJobs()` → `/api/job` |
+| データ取得 | 経歴: `fetchHistories()` → `/api/histories`、職歴: `fetchJobs()` → `/api/jobs` |
 | 表示要素 | 日付（`dt`）、タイトル（`h2`）、本文（`html-react-parser` で HTML 描画） |
 | 条件分岐 | `activeTab === "history"` で経歴、`activeTab === "career"` で職歴を表示 |
 | ローディング | `Suspense` 境界で「読み込み中...」を表示 |
@@ -91,7 +91,8 @@
 
 ## 3. データフロー
 
-- MSW (Mock Service Worker) により、経歴、職歴、資格の各エンドポイントからデータを取得。
+- 通常はNext.js BFF経由でRails APIから取得し、`NEXT_PUBLIC_USE_MOCK=true`の開発時はMSWが各エンドポイントへ応答する。
+- API取得に失敗した場合、経歴・職歴・資格は`public/mock/api`の静的JSONへフォールバックする。
 - `Suspense` コンポーネントにより、データ取得中はローディング表示（「読み込み中...」）が行われる。
 
 mermaid/about.mmd
@@ -119,14 +120,15 @@ mermaid/about.mmd
 | エンドポイント | メソッド | 内容 |
 |----------------|----------|------|
 | `/api/histories` | GET | 経歴データ（大学卒業、個人開発開始など）を取得 |
-| `/api/job` | GET | 職歴データ（従事したプロジェクト情報など）を取得 |
+| `/api/jobs` | GET | 職歴データ（従事したプロジェクト情報など）を取得 |
 | `/api/licenses` | GET | 取得した資格一覧を取得 |
 
 ## 8. エラーハンドリング
 
-- データ取得失敗時は、基本的な `error.tsx` へのフォールバック、または `Suspense` の境界での処理が行われる。
+- 経歴・職歴・資格のAPI取得失敗時は静的JSONへフォールバックし、公開ページの表示を維持する。
 
 ## 9. その他仕様
 
 - SEO用メタデータ: `title: "To You Design - About"`
 - コンポーネント構成: RSC (ページ) + クライアントコンポーネント (タブ) のハイブリッド構成。
+- 実画面確認: `http://localhost:3001/about`

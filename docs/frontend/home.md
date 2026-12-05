@@ -3,7 +3,7 @@
 ## 1. ページ概要
 
 - サイトトップとして、ブランド、プロフィール概要、制作実績、経歴、スキル、ブログ、お問い合わせ導線を縦方向に提示するページ。
-- `app/(home)/page.tsx` で `export const dynamic = "force-static"` を指定し、静的生成を前提に構成する。
+- `app/(home)/page.tsx`で`dynamic = "force-static"`と`revalidate = 3600`を指定し、1時間単位のISRで配信する。
 - FV では Three.js の GLTF モデルを表示し、主要セクションはスクロール時のフェードイン演出を行う。
 
 ### meta
@@ -47,7 +47,7 @@
 |------|------|
 | コンポーネント | `HomeAboutSection`（Server Component） |
 | セクション見出し | `About`（`data-ja="To You Designについて"`） |
-| データ取得 | `fetchProfile()` → `/api/profiles` |
+| データ取得 | `fetchProfile()` → `/api/profiles`。失敗時は`public/mock/api/profiles/index.json`へフォールバック |
 | 表示要素 | プロフィール画像、氏名（阿部 舜平）、本文、趣味、資格、SNS リンク |
 | プロフィール画像 | `/images/myphoto.png`。SP では `sizes="100vw"` で全幅表示 |
 | 本文 | `html-react-parser` で HTML を描画 |
@@ -76,7 +76,7 @@
 |------|------|
 | コンポーネント | `CareerHistoryTimeline`（Server Component） |
 | セクション見出し | `History`（`data-ja="過去の経歴"`） |
-| データ取得 | `fetchHistories()` → `/api/histories` |
+| データ取得 | `fetchHistories()` → `/api/histories`。失敗時は静的JSONへフォールバック |
 | 表示要素 | 経歴タイムライン（日付、タイトル、本文）を `Timeline` コンポーネントで縦並び表示 |
 | CTA | `LinkButton`「経歴をさらに見る」→ `/about`。GTM: `home_history` / `click_more_history` |
 | SP レイアウト | タイムラインを 1 カラムで表示。CTA はセクション下部に配置 |
@@ -88,7 +88,7 @@
 |------|------|
 | コンポーネント | `HomeSkills`（Server Component） |
 | セクション見出し | `Skill`（`data-ja="スキルセット"`） |
-| データ取得 | `Promise.all` で 4 カテゴリを並列取得（`/api/skills/front`, `/back`, `/infra`, `/other`） |
+| データ取得 | 4カテゴリを並列取得（`/api/skills/front`, `/back`, `/infra`, `/other`）。カテゴリ単位で失敗時に静的JSONへフォールバック |
 | カテゴリ | Frontend / Backend / Infra / Other の 4 区分 |
 | 表示要素 | 各カテゴリ見出し（`h3.skill__title`）+ スキルカード（`SkillElement`：アイコン、スキル名） |
 | SP レイアウト | カテゴリごとに縦積み。スキルカードは 1 カラム中心配置 |
@@ -177,8 +177,9 @@ mermaid/home.mmd
 
 ## 8. エラーハンドリング
 
-- 共通 fetcher は `response.ok` が false の場合にエラーを投げ、呼び出し元または Next.js の `error.tsx` に委譲する。
+- 共通fetcherはHTTPステータスと通信エラーを区別した`ApiRequestError`を投げ、呼び出し元がフォールバックまたはエラー境界を選択する。
 - Portfolio スライダーは API 取得失敗または空配列時にモックデータへフォールバックする。
+- Profile、History、SkillはAPI取得失敗時に静的JSONへフォールバックする。
 - Zenn 記事取得は失敗時に空配列を返し、Blog 一覧を非表示にする。
 
 ## 9. その他仕様

@@ -271,7 +271,7 @@ JWT トークンの有効性を確認します。`Authorization` ヘッダーが
 | `GET` | `/api/v1/portfolios` | なし | `PortfolioListResponse` |
 | `POST` | `/api/v1/portfolios` | `PortfolioInput` | `PortfolioItemResponse` |
 | `GET` | `/api/v1/portfolios/{id}` | なし | `PortfolioItemResponse` |
-| `PATCH` | `/api/v1/portfolios/{id}` | `PortfolioInput` | `MessagePortfolioResponse` |
+| `PATCH` / `PUT` | `/api/v1/portfolios/{id}` | `PortfolioInput` | `MessagePortfolioResponse` |
 
 **`PortfolioInput`**
 
@@ -293,6 +293,7 @@ JWT トークンの有効性を確認します。`Authorization` ヘッダーが
     "functionImg": "string",
     "appeal": "string",
     "appealImg": "string",
+    "body_markdown": "## 見出し\n\nMarkdown本文",
     "front_skill": ["string"],
     "back_skill": ["string"],
     "infra_skill": ["string"],
@@ -325,6 +326,7 @@ JWT トークンの有効性を確認します。`Authorization` ヘッダーが
   "functionImg": "string",
   "appeal": "string",
   "appealImg": "string",
+  "body_markdown": "## 見出し\n\nMarkdown本文",
   "front_skill": ["string"],
   "back_skill": ["string"],
   "infra_skill": ["string"],
@@ -337,6 +339,8 @@ JWT トークンの有効性を確認します。`Authorization` ヘッダーが
   "updated_at": "2026-04-29T00:00:00Z"
 }
 ```
+
+`body_markdown`は任意で、値がある場合はフロントエンドの詳細画面が従来の`about`・`function`・`appeal`本文より優先して表示する。空文字または`null`の場合は従来フィールドを表示する。
 
 ### Skills
 

@@ -22,7 +22,7 @@ flowchart TB
   EDIT_LICENSE_LIST["資格一覧<br/>/admin/edit/license"]
   EDIT_LICENSE_DETAIL["資格編集<br/>/admin/edit/license/:id"]
 
-  ADMIN_LOGIN -->|"認証成功<br/>Cookie: auth=true"| DASHBOARD
+  ADMIN_LOGIN -->|"認証成功<br/>Cookie: auth_token / user"| DASHBOARD
   ADMIN_LOGIN -->|"認証失敗"| ADMIN_LOGIN
 
   DASHBOARD --> EDIT_PF_LIST
