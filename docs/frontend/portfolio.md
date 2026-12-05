@@ -14,8 +14,7 @@
 
 ### 画面構成図
 
-- PC: `drawio/pc/portfolio.drawio`
-- SP: `drawio/portfolio.drawio`
+- `drawio/portfolio.drawio`
 
 ### 画面項目（SP）
 
@@ -109,7 +108,7 @@ mermaid/portfolio.mmd
 
 ## 4. 状態管理・ロジック
 
-- **静的生成**: `export const dynamic = "force-static"` を指定する。
+- **静的生成 / ISR**: `export const dynamic = "force-static"`、`revalidate = 3600`を指定し、1時間単位で再検証する。
 - **メタデータ**: `metadata.title` に `To You Design - Portfolio` を設定する。
 - **URLクエリ管理**: `useSearchParams` で `order` を読み取り、`useRouter().replace()` と `usePathname()` でクエリを更新する。
 - **ローカル state**: `PortfolioList` の `order` state で現在の並び替え条件を保持する。
@@ -141,13 +140,13 @@ mermaid/portfolio.mmd
 
 ## 8. エラーハンドリング
 
-- `/api/portfolios` の取得に失敗した場合、共通 fetcher がエラーを投げ、Next.js のエラー境界に委譲する。
+- `/api/portfolios` の取得に失敗した場合は空配列で一覧を描画し、「ポートフォリオを一時的に読み込めません。時間をおいて再度お試しください。」を`role="status"`で表示する。
 - 取得結果が空の場合は一覧を描画せず、「制作物がありません」を表示する。
 - サムネイル画像の取得に失敗した場合は `/images/dummy-image.jpg` を表示する。
 
 ## 9. その他仕様
 
-- 実画面確認: `http://localhost:3000/portfolios`
+- 実画面確認: `http://localhost:3001/portfolios`
 - 確認時の表示: `title = "To You Design - Portfolio"`、`h1 = "Portfolio"`、`h2 = "全ての制作物3件"`、カード3件。
 - セレクト項目: 「並び替え」「新しい順」「古い順」。
 - 主要コンポーネント: `Breadcrumb`、`LowerTitle`、`PortfolioList`、`PortfolioItem`。

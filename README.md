@@ -52,18 +52,18 @@ flowchart LR
 - `BASE_API_URL`: サーバーから Rails API を呼ぶ URL
 - `NEXT_PUBLIC_USE_MOCK`: クライアント側モックの有効化
 
-詳細なデプロイ手順は [docs/deploy.md](./docs/deploy.md)、API 仕様は [docs/api.md](./docs/api.md) を参照してください。
+技術ごとの選定理由、比較した選択肢、トレードオフ、見直し条件は [技術選定理由](./docs/technology-decisions.md) にまとめています。詳細なデプロイ手順は [docs/deploy.md](./docs/deploy.md)、API 仕様は [docs/api.md](./docs/api.md)、設計資料全体は [設計ドキュメント目次](./docs/documentation-map.md) を参照してください。
 
 ## 技術スタック
 
 ### ランタイム
 
-- Node.js: v24.1.0
+- Node.js: 22 以上
 - pnpm: v10.0.0
 
 ### フロントエンド
 
-- [Next.js](https://nextjs.org/) 16.2.3（React Compiler / Turbopack）
+- [Next.js](https://nextjs.org/) 16.4.6（React Compiler / Turbopack）
 - [React](https://react.dev/) 19.2.4
 - [TypeScript](https://www.typescriptlang.org/) 5.9.x
 
@@ -71,6 +71,7 @@ flowchart LR
 
 このリポジトリはフロントエンドです。コンテンツ API は Rails API を Render で動かしています。
 
+- [バックエンドリポジトリ](https://github.com/takoyan33/next-portfolio-backend-posgre)
 - Ruby on Rails API `/api/v1`
 - PostgreSQL（Neon）
 

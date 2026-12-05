@@ -12,7 +12,7 @@ overrides:
   '@vue/server-renderer@<3.5.42': 3.5.42
   baseline-browser-mapping@>=2.0.0 <2.11.0: 2.11.0
   browserslist@<=4.28.6: 4.28.7
-  cross-spawn@>=7.0.0 <7.1.0: 7.1.0
+  cross-spawn@>=7.0.0 <7.1.1: 7.1.1
   esbuild@>=0.27.3 <0.28.1: 0.28.1
   fflate@>=0.6.0 <0.6.11: 0.6.11
   immutable@>=5.0.0-beta.1 <5.1.8: 5.1.8
@@ -4995,8 +4995,8 @@ packages:
   cross-fetch@3.2.0:
     resolution: {integrity: sha512-Q+xVJLoGOeIMXZmbUK4HYk+69cQH6LudR0Vu/pRm2YlU/hDV9CiS0gKUMaWY5f2NeUH9C1nV3bsTlCo0FsTV1Q==}
 
-  cross-spawn@7.1.0:
-    resolution: {integrity: sha512-/PHUIV1x/hZLpJN8KmyV2aYkT8pll4RjQ59TmhwkL/9B4HdOtlBQ2pos6iB2cfVRzpGHk3HXlRa8sdVYrPjIYw==}
+  cross-spawn@7.1.1:
+    resolution: {integrity: sha512-5C1f5EJPk6MZcJQRmWrfv8T5Vo+9H/OIZTOJdrTAZlmQDeMdmZxMQD6IHJMkvmF253SajbDvJ8UHJy3xjj9tyA==}
     engines: {node: '>= 8'}
 
   crossws@0.3.5:
@@ -14602,7 +14602,7 @@ snapshots:
       chokidar: 3.6.0
       ci-info: 4.4.0
       cli-table3: 0.6.5
-      cross-spawn: 7.1.0
+      cross-spawn: 7.1.1
       csv-parse: 4.16.3
       debug: 4.4.3(supports-color@8.1.1)
       dependency-tree: 11.5.0
@@ -15197,7 +15197,7 @@ snapshots:
 
   cross-env@7.0.3:
     dependencies:
-      cross-spawn: 7.1.0
+      cross-spawn: 7.1.1
 
   cross-fetch@3.2.0:
     dependencies:
@@ -15205,7 +15205,7 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  cross-spawn@7.1.0:
+  cross-spawn@7.1.1:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -15854,7 +15854,7 @@ snapshots:
       '@types/estree': 1.0.10
       ajv: 6.15.0
       chalk: 4.1.2
-      cross-spawn: 7.1.0
+      cross-spawn: 7.1.1
       debug: 4.4.3(supports-color@8.1.1)
       escape-string-regexp: 4.0.0
       eslint-scope: 8.4.0
@@ -15921,7 +15921,7 @@ snapshots:
 
   execa@8.0.1:
     dependencies:
-      cross-spawn: 7.1.0
+      cross-spawn: 7.1.1
       get-stream: 8.0.1
       human-signals: 5.0.0
       is-stream: 3.0.0

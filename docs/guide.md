@@ -1,109 +1,126 @@
 # Next.js コーディング規約
 
-## 📁 プロジェクト構成
+## 1. プロジェクト構成
 
-```
+```text
 .
-├── api             # APIのデータ
-├── app
-│   ├── components  # コンポーネントの記載
-│   ├── api         # APIの取得
-│   ├── about       # Aboutページ
-│   ├── contact     # お問い合わせページ
-│   ├── portfolio   # ポートフォリオページ
-│   ├── portfolios  # ポートフォリオ個別ページ
-│   ├── skills      # スキルページ
-├── public          # 画像
-├── stories         # Storybook
-├── styles          # CSSの設定
-├── hooks           # カスタムフック
-├── utils           # 共通関数
-├── types           # 型定義
+├── app/                  # App Router、Route Handler、Server Action
+│   ├── (home)/           # トップページ固有のContainer・Section
+│   ├── (auth)/admin/     # 認証が必要な管理画面
+│   ├── api/              # Rails APIへ中継するBFF
+│   └── portfolios/       # Portfolio一覧・詳細
+├── components/           # 複数画面で再利用するUI・Layout
+├── hooks/                # データ取得・カスタムHook
+├── stores/               # Zustand store
+├── styles/               # SCSS
+├── mocks/                # MSW handler/server
+├── public/mock/api/      # API障害時にも使う静的JSON
+├── types/                # 共有型定義
+├── utils/                # ログ、パス、メタデータ等
+└── __tests__/            # Unit、Integration、Browser、E2E
 ```
 
-## 🧾 ファイル命名規則
+ページ固有のUIは対象ルート配下の`_containers`または`sections`へ置き、複数画面で再利用するものは`components`へ置く。
 
-| 区分         | 命名ルール            | 例                                 |
-| ---------- | ---------------- | --------------------------------- |
-| ディレクトリ名    | `camelCase`      | `userProfile`, `blogPosts`        |
-| ファイル名（UI）  | `PascalCase.tsx` | `UserCard.tsx`                    |
-| ファイル名（非UI） | `camelCase.ts`   | `useFetchUser.ts`, `apiClient.ts` |
-| CSS/SCSS   | `kebab-case`     | `user-card.module.css`            |
+## 2. ファイル・識別子の命名
 
-## 🧩 コンポーネント設計
+| 対象 | ルール | 例 |
+| --- | --- | --- |
+| Componentファイル | kebab-case | `portfolio-list.tsx` |
+| Component | PascalCase | `PortfolioList` |
+| Hook | `use` + camelCase | `useTabStore`、`useFadeIn` |
+| 関数・変数 | camelCase | `fetchPortfolio` |
+| 型 | PascalCase | `PortfolioType` |
+| SCSS / CSS Module | kebab-case | `timeline.module.scss` |
+| Route Handler | `route.ts`または`route.tsx` | `app/api/jobs/route.tsx` |
 
-* `components/`: 再利用できる汎用UI（Button, Modalなど）
-* `export default` よりも `named export` を推奨
-* propsは `interface Props` で明示する
+既存ファイルには大文字を含む名前もある。リネームはimportとテストへの影響を確認し、機能変更と分けて行う。
 
-```tsx
-interface Props {
-  title: string;
-  onClick: () => void;
-}
+## 3. Server / Client Component
 
-export const CustomButton: React.FC<Props> = ({ title, onClick }) => (
-  <button onClick={onClick}>{title}</button>
-);
+- データ取得と初期HTML生成はServer Componentを基本とする。
+- `useState`、イベントハンドラー、ブラウザAPIが必要な境界だけ`"use client"`を付ける。
+- Client Componentへ渡すPropsはserializableな値にする。
+- `server-only`を使うモジュールをClient Componentからimportしない。
+- Cookie、秘密情報、`BASE_API_URL`はサーバー側だけで扱う。
+
+## 4. データ取得・エラー処理
+
+- 公開画面のRails API取得は`hooks/fetch.ts`と`hooks/fetcher.ts`へ集約する。
+- ブラウザからRails APIを直接呼ばず、原則として`app/api`のRoute Handlerを経由する。
+- `404`と一時障害（`500/503/504`）を同じ扱いにしない。
+- API障害時に静的JSONを使用する場合は、正常時のレスポンス型と表示内容を合わせる。
+- 認証が必要な更新はServer ActionでCookieの`auth_token`を扱う。
+
+## 5. TypeScript
+
+- `any`を新規に追加しない。外部入力は`unknown`から絞り込む。
+- Props、APIレスポンス、フォーム値に型を付ける。
+- 型だけをimportする場合は`import type`を使用する。
+- TypeScriptの型は実行時検証にならないため、フォームや外部入力はZod・HTTP判定等でも検証する。
+- 型確認は`pnpm typecheck`で行う。
+
+## 6. React
+
+- 配列の`key`には安定したIDを使用する。
+- 派生値は可能な限りrender中に計算し、同期のためだけの`useEffect`を増やさない。
+- `useEffect`へ直接`async`関数を渡さない。
+- アクセシビリティを考慮し、操作要素は`button`、遷移は`Link`を基本とする。
+- 画像には用途が分かる`alt`を指定する。装飾画像は空文字を検討する。
+
+## 7. スタイル
+
+- グローバルSCSSは`styles`、Component固有のCSS Moduleは対象Component付近へ置く。
+- 既存のBEMベースの命名規則を維持する。
+- 色や余白は既存変数・mixinを優先する。
+- PCだけでなくSP表示を確認する。
+- `pnpm lint:stylelint`でSCSSを検査する。
+
+## 8. ログ
+
+- サーバーログは`utils/logger.ts`のPino loggerを使用する。
+- パスワード、JWT、Cookie、個人情報を出力しない。
+- `console.log`は一時的な調査用途に限定し、恒常的なログはPinoへ寄せる。
+- エラーは処理名や対象パスなど、原因調査に必要な文脈をオブジェクトで付ける。
+
+現在の実装状況と今後の改善点は[ログ設計](./pino.md)を参照する。
+
+## 9. Lint・Format・依存関係
+
+```bash
+pnpm format:check
+pnpm lint
+pnpm lint:stylelint
+pnpm typecheck
+pnpm audit --prod --audit-level=high
 ```
 
-## 🎨 スタイル
+- JavaScript / TypeScript: OxLint
+- Format: Oxfmt
+- SCSS: Stylelint
+- Commit hook: Husky
+- Commit message: commitlint
 
-### CSS Module 使用時
+Prettierは使用していない。フォーマット設定はOxfmtを基準にする。
 
-* ファイル名は `ComponentName.module.css`
-* グローバルCSSは `globals.css` に限定
+## 10. テスト
 
-## 🧠 TypeScriptルール
+- 純粋関数・Hook・小さなUI: Unit test
+- 複数Componentやページの連携: Integration test
+- 実ブラウザのDOM・イベント: Vitest Browser
+- 主要な利用者導線: Playwright E2E
+- APIの成功・空・異常系: MSW
 
-* `any` は使用禁止
-* 関数には明示的な `return type` を付与
-* 型は `types/` ディレクトリに分離
+変更箇所に最も近いテストを実行し、共通処理やルーティング変更では範囲を広げる。
 
-```ts
-export interface User {
-  id: string;
-  name: string;
-}
+## 11. 最低限の確認
+
+```bash
+pnpm format:check
+pnpm lint
+pnpm typecheck
+pnpm test --project node
+pnpm build
 ```
 
-## 🔁 API通信ルール
-
-* 通信には `fetch` + `SWR` を推奨（または `axios`）
-
-
-```ts
-// lib/api/user.ts
-export const fetchUser = async (id: string) => {
-  const res = await fetch(`/api/users/${id}`);
-  if (!res.ok) throw new Error("Failed to fetch");
-  return res.json();
-};
-```
-
-## 🧹 Lint / 整形ルール
-
-### OxLint
-
-### Prettier
-
-```json
-{
-  "singleQuote": true,
-  "semi": false,
-  "printWidth": 100,
-  "tabWidth": 2
-}
-```
-
-## 🚫 禁止事項
-
-* `pages/api/` にロジックを書くのは最小限に
-* `any` の使用
-* `console.log` の残し（本番前に削除）
-* `useEffect` に直接 `async` を書かない
-
-## 📎 補足
-
-* App Router 使用時は `layout.tsx` などの構成に注意
-* サードパーティ導入時は型や更新頻度を確認
+画面、スタイル、ブラウザ動作を変更した場合は、必要に応じてStorybook、Vitest Browser、Playwrightも確認する。

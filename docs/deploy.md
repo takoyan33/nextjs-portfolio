@@ -36,7 +36,7 @@ PostgreSQL"]
 
 ## リポジトリ構成
 
-フロントエンドのリポジトリでは、Rails API を `docs/backend` の Git submodule として参照している。
+バックエンドの実体は [next-portfolio-backend-posgre](https://github.com/takoyan33/next-portfolio-backend-posgre) で管理し、フロントエンドのリポジトリからは `docs/backend` の Git submodule として参照している。
 
 ```text
 nextjs-portfolio/                 # フロントエンド（Vercel）
@@ -91,7 +91,7 @@ Neon Free は、個人開発・小規模なポートフォリオのデータ保�
 Rails API の実体は `docs/backend` submodule のリポジトリで管理している。Render には親のフロントエンドリポジトリではなく、このバックエンドリポジトリを接続する。
 
 1. Render Dashboard で **New > Web Service** を選ぶ。
-2. バックエンドリポジトリ `next-portfolio-backend-posgre` を接続する。
+2. バックエンドリポジトリ [next-portfolio-backend-posgre](https://github.com/takoyan33/next-portfolio-backend-posgre) を接続する。
 3. Runtime は Docker を選択する。
 4. Instance Type は **Free** を選択する。
 5. 以下の環境変数を Render に設定する。
@@ -171,7 +171,26 @@ Rails は [`docs/backend/config/initializers/cors.rb`](backend/config/initialize
 | `NEXT_PUBLIC_NODE_ENV` | ブラウザへ公開 | `production`。本プロジェクトでは GA、GTM、Clarity、Speed Insights の読み込み条件に利用する |
 | `NEXT_PUBLIC_GTM` | ブラウザへ公開 | Google Tag Manager のコンテナ ID（`GTM-` を除く値） |
 | `NEXT_PUBLIC_GATAG` | ブラウザへ公開 | GA4 の測定 ID（必要な場合） |
-| EmailJS 関連の `NEXT_PUBLIC_*` | ブラウザへ公開 | お問い合わせフォームで使用する値 |
+| `NEXT_PUBLIC_USER_ID` | ブラウザへ公開 | EmailJS public key |
+| `NEXT_PUBLIC_SERVICE_ID` | ブラウザへ公開 | EmailJS service ID |
+| `NEXT_PUBLIC_TEMPLATE_ID` | ブラウザへ公開 | EmailJS template ID |
+| `EDGE_CONFIG` | サーバーのみ | メンテナンスモードの`isMaintenance`を読むVercel Edge Config接続文字列 |
+| `LOG_LEVEL` | サーバーのみ | Pinoのログレベル。未指定時は`info` |
+| `NEW_RELIC_LICENSE_KEY` | サーバーのみ | New Relic ingest license key |
+| `NEW_RELIC_APP_NAME` | サーバーのみ | New Relic APMのサービス名 |
+
+Portfolio管理画面からMarkdown画像をアップロードする場合は、次のサーバー専用変数も設定する。
+
+| 変数 | 用途 |
+| --- | --- |
+| `POST_IMAGE_REGION` | S3またはS3互換ストレージのregion |
+| `POST_IMAGE_BUCKET` | 保存先bucket |
+| `POST_IMAGE_PUBLIC_URL` | 保存後にMarkdownへ挿入する公開URLの基点 |
+| `POST_IMAGE_ACCESS_KEY_ID` | ストレージのaccess key |
+| `POST_IMAGE_SECRET_ACCESS_KEY` | ストレージのsecret key |
+| `POST_IMAGE_ENDPOINT` | S3互換サービスのendpoint。AWS S3では省略可 |
+
+New Relicの詳細設定は[New Relic APM](./new-relic.md)、画像アップロードの仕様は[Portfolio Markdown実装計画](./portfolio-markdown-implementation.md)を参照する。
 
 > [!IMPORTANT]
 > Vercel が設定する `NODE_ENV=production` と、アプリが参照する `NEXT_PUBLIC_NODE_ENV` は別の変数である。後者が未設定だと、解析タグの条件が満たされず GA / GTM / Clarity / Speed Insights が読み込まれない。
@@ -227,6 +246,8 @@ Vercel Hobby は個人開発・非商用利用向けである。本ポートフ�
 - [ ] 15 分以上の未アクセス後、Render API の初回応答が遅くなる無料枠の挙動を許容できる。
 - [ ] Neon / Render / Vercel の使用量アラートと Dashboard を定期的に確認する。
 - [ ] `DATABASE_URL`、`RAILS_MASTER_KEY`、トークン類が Git に含まれていない。
+- [ ] Portfolio画像アップロードを使う場合、`POST_IMAGE_*`がProductionに設定されている。
+- [ ] New Relicを使う場合、Productionだけに`NEW_RELIC_LICENSE_KEY`と`NEW_RELIC_APP_NAME`が設定されている。
 
 ## 無料構成の限界と有料化の目安
 

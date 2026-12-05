@@ -14,7 +14,7 @@
 
 ### 画面構成図
 
-`drawio/portfolio-article.drawio`
+統合ビューア`画面仕様書一覧.html`のワイヤーフレームを参照する。
 
 ### 画面項目
 
@@ -54,7 +54,7 @@
 | 項目 | 内容 |
 |------|------|
 | コンポーネント | `PortfolioDetail` 内の目次ブロック |
-| 表示要素 | "目次" 見出しと各セクションリンク（About、機能一覧、アピール、制作期間・使用技術、リンク） |
+| 表示要素 | "目次" 見出し。`body_markdown`がある場合はMarkdown内の`##`・`###`見出しを自動抽出し、常設の「制作期間・使用技術」「リンク」と合わせて表示する。空の場合は従来のAbout・機能一覧・アピールも表示する |
 | 操作 | 各目次ボタンクリック時に `scrollToSection(id)` が走り、対象要素へスムーズスクロール（`scrollIntoView({ behavior: "smooth" })`） |
 | SP レイアウト | 縦並びのリンクボタン形式で表示 |
 
@@ -75,6 +75,8 @@
 | 表示要素 | "About" 見出し（`h3`）、`portfolio.aboutImg`、`portfolio.about` テキスト |
 | 画像モーダル | 画像クリック時に拡大モーダルを開く（`isOpen2` state） |
 | テキストパース | HTML記述に対応するため、`html-react-parser`（`parse`）を使用して描画し、サニタイズを行う |
+
+`body_markdown`が存在する場合、No6〜No8の従来セクションに代えて`PortfolioMarkdownBody`でMarkdown本文を表示する。GFM、見出し、リスト、リンク、コード、画像に対応し、危険な生HTMLは実行しない。
 
 #### No7: 機能一覧 セクション
 
@@ -136,16 +138,18 @@
 
 ## 3. データフロー
 
-- 静的生成時（ビルド時）、`app/portfolios/[id]/page.tsx` の `generateStaticParams()` が呼び出され、`fetchPortfoliosFront()` から全実績の ID を取得してルートを確定する。
+- 静的生成時（ビルド時）、`generateStaticParams()`が10秒のタイムアウト付きで全実績IDを取得する。APIが停止中の場合は`[]`を返し、ビルドを継続する。
+- ビルド時に未生成だったIDは初回アクセス時に生成し、その後1時間単位のISRキャッシュを利用する。
 - ページアクセス時、非同期関数 `fetchPortfolio(id)` で `/api/portfolios/[id]` または該当データストアから個別の制作実績データを取得する。
 - 取得したデータを `PortfolioDetail` コンポーネントに Props として引き渡し、画面描画を行う。
-- `html-react-parser` を用いて、リッチテキスト（HTMLタグ含む説明文）を安全に描画する。
+- `body_markdown`があれば`react-markdown`と`remark-gfm`で描画し、空の場合のみ従来のHTMLフィールドをサニタイズして描画する。
 
 mermaid/portfolio-article.mmd
 
 ## 4. 状態管理・ロジック
 
-- **静的生成設定**: `export const dynamic = "force-static"` および `export const dynamicParams = false` を指定し、定義されていないIDへのアクセスは自動的に404エラー（`notFound()`）とする。
+- **静的生成設定**: `dynamic = "force-static"`、`dynamicParams = true`、`revalidate = 3600`を指定する。未生成IDは初回アクセス時に生成する。
+- **実行時間**: Renderのコールドスタートを考慮し、ページの`maxDuration`は60秒、共通fetcherのタイムアウトは55秒とする。
 - **データ存在検証**: `portfolio.data` が存在しない、もしくはレスポンスステータスが `404` の場合は `notFound()` を呼び出す。
 - **モーダル表示管理**: 各セクションの画像（トップ、About、機能一覧、アピール）ごとに、独立した boolean state (`isOpen`〜`isOpen4`) を定義し、モーダルの開閉を制御する。
 - **スムーススクロール**: TOCから各見出しへの移動は `scrollIntoView` メソッドを用い、スムーズなアニメーションスクロールを行う。
@@ -153,7 +157,7 @@ mermaid/portfolio-article.mmd
 ## 5. ルーティング
 
 - パス: `/portfolios/[id]` (例: `/portfolios/1`)
-- 未定義ID: 404 ページにリダイレクト
+- 存在しないID（APIが404を返す場合）: Next.jsの404ページを表示
 
 ## 6. イベント・アクション仕様
 
@@ -173,10 +177,11 @@ mermaid/portfolio-article.mmd
 
 ## 8. エラーハンドリング
 
-- `fetchPortfolio(id)` で例外が発生、または返却データが空、ステータスが404の場合は `notFound()` が実行され、Next.js の 404 画面を表示する。
+- APIが404を返す場合、またはデータが存在しない場合のみ`notFound()`で404画面を表示する。
+- 500・502・503・504やタイムアウトは存在しない記事として扱わず、エラー境界へ送る。
 - ローカル画像や外部画像の読み込みに失敗した場合のフォールバック動作は、Next.js `Image` またはレイアウト側のエラー処理に準拠する。
 
 ## 9. その他仕様
 
-- **使用モジュール**: `html-react-parser`, `lucide-react` (SquareArrowOutUpRight)
+- **使用モジュール**: `react-markdown`, `remark-gfm`, `html-react-parser`, `lucide-react` (SquareArrowOutUpRight)
 - **主要コンポーネント**: `Breadcrumb`, `CommonModal`, `PostNavigation`
