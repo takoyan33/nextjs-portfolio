@@ -6,6 +6,14 @@
 
 ---
 
+## 0. システム全体
+
+| ドキュメント | 配置場所 |
+|---|---|
+| 技術選定理由 | [technology-decisions.md](./technology-decisions.md) |
+| デプロイ・インフラ設計 | [deploy.md](./deploy.md) |
+| キャッシュ戦略 | [cache.md](./cache.md) |
+
 ## 1. フロントエンド
 
 | ドキュメント | 配置場所 |
