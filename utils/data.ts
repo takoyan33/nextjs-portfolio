@@ -15,7 +15,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
     width: 30,
   },
   {
-    href: "https://qiita.com/harrier2070",
+    href: "https://qiita.com/shum03232",
     src: "/images/qiita-logo.png",
     alt: "Qiita",
     height: 30,

@@ -16,7 +16,7 @@ export const siteConfig = {
   ogImage: "/images/ogp.png",
   links: {
     github: "https://github.com/takoyan33",
-    qiita: "https://qiita.com/harrier2070",
+    qiita: "https://qiita.com/shum03232",
     zenn: "https://zenn.dev/643866",
   },
 } as const
