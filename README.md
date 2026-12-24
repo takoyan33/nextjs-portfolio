@@ -31,14 +31,7 @@
 
 ブラウザは公開ページを Vercel 上の Next.js から受け取ります。データ取得は Next.js の API Route が BFF になり、Render 上の Rails API（`/api/v1`）へ接続します。データベースは Neon の PostgreSQL です。開発時は `NEXT_PUBLIC_USE_MOCK=true` で MSW によるモック起動もできます。
 
-```mermaid
-flowchart LR
-  U["閲覧者のブラウザ"] --> V["Vercel<br/>Next.js App Router"]
-  V --> P["BFF<br/>app/api/*"]
-  P -->|"BASE_API_URL"| R["Render<br/>Rails API /api/v1"]
-  R -->|"DATABASE_URL"| N["Neon<br/>PostgreSQL"]
-  V -.->|"開発時 NEXT_PUBLIC_USE_MOCK"| M["MSW"]
-```
+![システムアーキテクチャ](./docs/architecture.png)
 
 | 層 | サービス | 役割 |
 | --- | --- | --- |
