@@ -31,7 +31,7 @@
 
 ブラウザは公開ページを Vercel 上の Next.js から受け取ります。データ取得は Next.js の API Route が BFF になり、Render 上の Rails API（`/api/v1`）へ接続します。データベースは Neon の PostgreSQL です。開発時は `NEXT_PUBLIC_USE_MOCK=true` で MSW によるモック起動もできます。
 
-![システムアーキテクチャ](./docs/architecture.png)
+![システムアーキテクチャ](./public/images/architecture.png)
 
 | 層 | サービス | 役割 |
 | --- | --- | --- |
