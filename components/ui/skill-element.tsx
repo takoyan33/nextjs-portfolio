@@ -13,10 +13,11 @@ interface SkillProps {
  * スキルの要素
  * @param name スキル名
  * @param rank スキルランク
+ * @param tag スキル経験年数
  * @param icon スキルアイコン
  * @param about スキルの説明
  */
-export const SkillElement = ({ name, rank, icon, about }: SkillProps) => {
+export const SkillElement = ({ name, rank, icon, about, tag }: SkillProps) => {
   return (
     <details className="skill__element-wrapper">
       <summary className="skill__element">
@@ -39,6 +40,7 @@ export const SkillElement = ({ name, rank, icon, about }: SkillProps) => {
       </summary>
       <div className="skill__accordion">
         <div className="skill__accordion-inner">
+          <p className="skill__about">{tag}</p>
           <p className="skill__about">{about}</p>
         </div>
       </div>
