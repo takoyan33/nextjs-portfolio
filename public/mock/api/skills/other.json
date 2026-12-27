@@ -4,8 +4,8 @@
     "name": "Figma",
     "rank": "★★★",
     "tag": "経験年数：2年",
-    "about": "デザイン設計やコーディングなどで使用",
-    "icon": "/images/skill/figma.svg"
+    "about": "デザイン設計やコーディングなどで個人開発や業務でも使用",
+    "icon": "/images/skill/other/figma.svg"
   },
   {
     "id": 2,
@@ -13,7 +13,7 @@
     "rank": "★★★",
     "tag": "経験年数：3年",
     "about": "個人開発や仕事でのソース管理で利用",
-    "icon": "/images/skill/github.svg"
+    "icon": "/images/skill/other/github.svg"
   },
   {
     "id": 3,
@@ -21,7 +21,7 @@
     "rank": "★★★",
     "tag": "経験年数：1年半",
     "about": "PhotoShop/Illustratorなどをデザイン制作などで使用",
-    "icon": "/images/skill/laptop.svg"
+    "icon": "/images/skill/other/adobe.svg"
   },
   {
     "id": 4,
@@ -29,14 +29,38 @@
     "rank": "★★",
     "tag": "経験年数：1年半",
     "about": "仕事でのGitを用いたバージョン管理で利用",
-    "icon": "/images/skill/bitbucket.svg"
+    "icon": "/images/skill/other/bitbucket.svg"
   },
   {
     "id": 5,
     "name": "Docker",
     "rank": "★★",
     "tag": "経験年数：2年",
-    "about": "コンテナ技術を活用した開発環境の構築を個人開発などで経験有り",
-    "icon": "/images/skill/bitbucket.svg"
+    "about": "コンテナ技術を活用した開発環境の構築を個人開発や業務などで経験有り",
+    "icon": "/images/skill/other/docker.svg"
+  },
+  {
+    "id": 6,
+    "name": "Cursor",
+    "rank": "★★★",
+    "tag": "経験年数：1年半",
+    "about": "個人開発のエディタとして利用",
+    "icon": "/images/skill/other/cursor.svg"
+  },
+  {
+    "id": 7,
+    "name": "Claude Code",
+    "rank": "★★",
+    "tag": "経験年数：2年",
+    "about": "業務で利用し、実装やレビューで活用している。",
+    "icon": "/images/skill/other/claude.svg"
+  },
+  {
+    "id": 8,
+    "name": "Codex",
+    "rank": "★★",
+    "tag": "",
+    "about": "個人開発で利用し、AIの実験や開発などを行う。",
+    "icon": "/images/skill/other/codex.svg"
   }
 ]

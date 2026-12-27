@@ -4,8 +4,8 @@
     "name": "AWS",
     "rank": "★★★★",
     "tag": "経験年数：3年",
-    "about": "S3でのファイルストレージ管理、CloudFrontを用いたCDN構築、Cognitoでの認証実装などで使用",
-    "icon": "/images/skill/aws.svg"
+    "about": "S3、CloudFrontを用いて、フロント側の公開やCognitoでの認証実装や\nECS, ECRでシステム環境構築を使用",
+    "icon": "/images/skill/infra/aws.svg"
   },
   {
     "id": 2,
@@ -13,7 +13,7 @@
     "rank": "★★★★",
     "tag": "経験年数：3年",
     "about": "ReactやVue.jsのデプロイで利用",
-    "icon": "/images/skill/server.svg"
+    "icon": "/images/skill/infra/vercel.svg"
   },
   {
     "id": 3,
@@ -21,6 +21,14 @@
     "rank": "★★★★",
     "tag": "経験年数：3年",
     "about": "Ruby on Railsのデプロイで利用",
-    "icon": "/images/skill/server.svg"
+    "icon": "/images/skill/infra/server.svg"
+  },
+  {
+    "id": 4,
+    "name": "Cloudflare",
+    "rank": "★★",
+    "tag": "経験年数：1ヶ月",
+    "about": "Next.js環境のデプロイで利用",
+    "icon": "/images/skill/infra/cloudflare.svg"
   }
 ]
