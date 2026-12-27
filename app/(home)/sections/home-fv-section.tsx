@@ -1,4 +1,4 @@
-import { ThreeModelLazy } from "@/components/parts/three-model-lazy"
+import ThreeModel from "@/components/parts/three-model"
 
 export const HomeFvSection = () => {
   return (
@@ -6,7 +6,7 @@ export const HomeFvSection = () => {
       <div>
         <h2 className="fv__title slide__in__right">To You Design</h2>
         <h3 className="fv__subtitle slide__in__right">Portfolio</h3>
-        <ThreeModelLazy />
+        <ThreeModel />
       </div>
     </section>
   )

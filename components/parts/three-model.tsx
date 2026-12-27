@@ -56,10 +56,6 @@ const Model = ({
 const ThreeModel = () => {
   // SP（$sp: 500px以下）ではRetinaでも粗く見えないようdprを上げ、PCは描画負荷を抑える
   const [isSp, setIsSp] = useState(false)
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
-  // 画面外では描画ループを止めてバッテリー・CPU消費を抑える
-  const [isInView, setIsInView] = useState(true)
-  const containerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(max-width: 500px)")
@@ -69,31 +65,9 @@ const ThreeModel = () => {
     return () => mediaQuery.removeEventListener("change", update)
   }, [])
 
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const update = () => setPrefersReducedMotion(mediaQuery.matches)
-    update()
-    mediaQuery.addEventListener("change", update)
-    return () => mediaQuery.removeEventListener("change", update)
-  }, [])
-
-  useEffect(() => {
-    const element = containerRef.current
-    if (!element) return
-    const observer = new IntersectionObserver(([entry]) => setIsInView(entry.isIntersecting), {
-      threshold: 0,
-    })
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [])
-
   return (
-    <div className="canvas" ref={containerRef}>
-      <Canvas
-        camera={{ position: [0, 0, 50], fov: 50 }}
-        dpr={isSp ? [1, 2] : 0.8}
-        frameloop={isInView && !prefersReducedMotion ? "always" : "demand"}
-      >
+    <div className="canvas">
+      <Canvas camera={{ position: [0, 0, 50], fov: 50 }} dpr={isSp ? [1, 2] : 0.8}>
         {/* 環境光 */}
         <ambientLight intensity={1.5} />
         {/* ポイントライト（強めの照明） */}
@@ -106,9 +80,8 @@ const ThreeModel = () => {
           rotation={[0, 0, Math.PI / 40]}
           color="#4485ff"
         />
-        {/* カメラ操作用のオービットコントロール（ズームは無効）。
-            SPではタッチ操作がページスクロールを奪うため無効化する */}
-        <OrbitControls enableZoom={false} enablePan={false} enabled={!isSp} />
+        {/* カメラ操作用のオービットコントロール（ズームは無効） */}
+        <OrbitControls enableZoom={false} />
       </Canvas>
     </div>
   )

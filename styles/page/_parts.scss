@@ -8,7 +8,7 @@
   &_title {
     position: relative;
     top: 120px;
-    font-family: var(--font-josefin-sans), "Josefin Sans", sans-serif;
+    font-family: futura-pt-bold, sans-serif;
     font-size: 70px;
     line-height: 90px;
     text-align: left;
@@ -31,7 +31,7 @@
     margin-inline: auto;
     li {
       margin-bottom: 25px;
-      font-family: var(--font-josefin-sans), "Josefin Sans", sans-serif;
+      font-family: "Josefin Sans", sans-serif;
       font-weight: 200;
       opacity: $opacity;
     }
@@ -211,7 +211,7 @@
       margin-inline: auto;
       li {
         margin-bottom: 25px;
-        font-family: var(--font-josefin-sans), "Josefin Sans", sans-serif;
+        font-family: "Josefin Sans", sans-serif;
         font-weight: 200;
         opacity: $opacity;
       }

@@ -1,7 +1,6 @@
 import { GoogleTagManager } from "@next/third-parties/google"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import type { Metadata } from "next"
-import { Josefin_Sans, Noto_Sans_JP } from "next/font/google"
 import { cookies } from "next/headers"
 import type React from "react"
 
@@ -12,23 +11,6 @@ import { MockProvider } from "@/components/msw/MockProvider"
 import "@/styles/globals.scss"
 import { Clarity } from "@/utils/clarity"
 import { siteConfig } from "@/utils/site"
-
-// futura-pt-bold（Adobe Fonts）はGoogle Fontsに無いため、幾何学サンセリフのJosefin Sansで代替する
-const josefinSans = Josefin_Sans({
-  subsets: ["latin"],
-  weight: ["200", "400", "600", "700"],
-  display: "swap",
-  variable: "--font-josefin-sans",
-})
-
-// 日本語フォントは容量が大きいため、必要なweightのみ・preloadなしで読み込む
-const notoSansJp = Noto_Sans_JP({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  display: "swap",
-  preload: false,
-  variable: "--font-noto-sans-jp",
-})
 
 export const metadata: Metadata = {
   title: siteConfig.name,
@@ -70,7 +52,7 @@ const RootLayout = async ({ children }: { children: React.ReactNode }) => {
   const cookieStore = cookies()
   const isAuth = (await cookieStore).get("auth_token")?.value !== undefined
   return (
-    <html lang="ja" className={`${josefinSans.variable} ${notoSansJp.variable}`}>
+    <html lang="ja">
       <head>
         <link rel="preconnect" href="https://y.clarity.ms" />
         <link rel="preconnect" href="https://www.clarity.ms" />
