@@ -10,7 +10,11 @@ import backSkillsData from "@/public/mock/api/skills/back.json"
 import frontSkillsData from "@/public/mock/api/skills/front.json"
 import infraSkillsData from "@/public/mock/api/skills/infra.json"
 import otherSkillsData from "@/public/mock/api/skills/other.json"
+import type { Skill } from "@/types"
 import { logger } from "@/utils/logger"
+
+const sortById = (skills: Skill[] | undefined) =>
+  skills ? [...skills].sort((a, b) => a.id - b.id) : skills
 
 const fetchSkillData = async () => {
   const [front, back, infra, other] = await Promise.all([
@@ -43,10 +47,10 @@ const fetchSkillData = async () => {
   )
 
   return {
-    Frontend: front.data,
-    Backend: back.data,
-    Infra: infra.data,
-    Other: other.data,
+    Frontend: sortById(front.data),
+    Backend: sortById(back.data),
+    Infra: sortById(infra.data),
+    Other: sortById(other.data),
   }
 }
 

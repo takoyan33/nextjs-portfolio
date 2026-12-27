@@ -34,7 +34,7 @@ const HomePortfolioSlideItem: React.FC<PortfolioItemProps> = ({
   portfolio_tag,
   portfolio_topImg,
 }) => (
-  <div>
+  <div className={styles.SlideItem}>
     <TransitionLink href={`portfolios/${portfolio_id}`}>
       <div className={styles.SlideItem__img}>
         <Image

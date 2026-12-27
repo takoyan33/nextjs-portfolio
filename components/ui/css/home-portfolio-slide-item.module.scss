@@ -94,6 +94,8 @@
 @include mixin.sp {
   // ポートフォリオ
   .SlideItem {
+    box-sizing: border-box;
+    padding-inline: 4px;
     background-color: $main-back-color;
 
     &__date {
@@ -114,10 +116,12 @@
     }
     &__img {
       position: relative;
-      width: 192px;
-      height: 108px;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
       margin-inline: auto;
-      object-fit: contain;
+      overflow: hidden;
+      object-fit: cover;
     }
 
     &Item {

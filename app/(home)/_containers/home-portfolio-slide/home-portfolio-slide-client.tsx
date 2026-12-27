@@ -1,7 +1,5 @@
 "use client"
 
-import HomePortfolioSlideItem from "@/app/(home)/_containers/home-portfolio-slide/home-portfolio-slide-item"
-import type { PortfolioType } from "@/types"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { useState } from "react"
 import "swiper/css"
@@ -11,26 +9,25 @@ import "swiper/css/scrollbar"
 import { A11y, Controller, Navigation, Pagination, Scrollbar } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
 
+import HomePortfolioSlideItem from "@/app/(home)/_containers/home-portfolio-slide/home-portfolio-slide-item"
+import type { PortfolioType } from "@/types"
+
 type Props = {
   portfolios: PortfolioType[]
 }
 
 export const HomePortfolioSlideClient = ({ portfolios }: Props) => {
   const BREAK_POINT = {
-    0: { slidesPerView: 1.5 },
-    768: { slidesPerView: 3.5 },
+    0: { slidesPerView: 1.25, spaceBetween: 24 },
+    501: { slidesPerView: 1.5, spaceBetween: 20 },
+    768: { slidesPerView: 3.5, spaceBetween: 30 },
   }
 
   const [isBeginning, setIsBeginning] = useState(true)
   const [isEnd, setIsEnd] = useState(false)
 
   return (
-    <div
-      className="portfolio-content"
-      style={{
-        gridTemplateColumns: portfolios.length <= 4 ? "1fr" : "1.875rem 1fr 1.875rem",
-      }}
-    >
+    <div className="portfolio-content">
       <div className="prev-button">{!isBeginning && <ChevronLeft />}</div>
 
       <Swiper
