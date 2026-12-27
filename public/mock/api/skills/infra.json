@@ -4,7 +4,7 @@
     "name": "AWS",
     "rank": "★★★★",
     "tag": "経験年数：3年",
-    "about": "S3、CloudFrontを用いて、フロント側の公開やCognitoでの認証実装や\nECS, ECRでシステム環境構築を使用",
+    "about": "S3・CloudFrontを利用したWebサイトの公開や、Cognitoによる認証機能の実装を経験。ECS・ECRを用いたコンテナ環境の構築や、Lambdaを利用したサーバーレスアプリケーションの実装など、AWSを活用したシステム開発を経験。",
     "icon": "/images/skill/infra/aws.svg"
   },
   {
@@ -12,7 +12,7 @@
     "name": "Vercel",
     "rank": "★★★★",
     "tag": "経験年数：3年",
-    "about": "ReactやVue.jsのデプロイで利用",
+    "about": "React・Next.js・Vue.jsを用いたWebアプリケーションのデプロイや公開環境の構築に使用。",
     "icon": "/images/skill/infra/vercel.svg"
   },
   {
@@ -20,15 +20,15 @@
     "name": "Render",
     "rank": "★★★★",
     "tag": "経験年数：3年",
-    "about": "Ruby on Railsのデプロイで利用",
+    "about": "Ruby on Railsを用いたWebアプリケーションのデプロイや、公開環境の構築に使用。",
     "icon": "/images/skill/infra/server.svg"
   },
   {
     "id": 4,
     "name": "Cloudflare",
     "rank": "★★",
-    "tag": "経験年数：1ヶ月",
-    "about": "Next.js環境のデプロイで利用",
+    "tag": "経験年数：1年",
+    "about": "Cloudflare Workersを利用したサーバーレスAPIの実装や、D1を用いたデータベース構築など、Next.jsを中心としたWebアプリケーションの開発・デプロイで使用。",
     "icon": "/images/skill/infra/cloudflare.svg"
   }
 ]

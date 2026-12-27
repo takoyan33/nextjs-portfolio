@@ -4,7 +4,7 @@
     "name": "HTML",
     "rank": "★★★★",
     "tag": "経験年数：4年",
-    "about": "ホームページ制作などで長年利用。セマンティックなマークアップを意識している。",
+    "about": "WebサイトやWebアプリケーションの開発で使用。セマンティックHTMLを意識し、アクセシビリティと保守性を考慮したマークアップを行う。",
     "icon": "/images/skill/front/html5.svg"
   },
   {
@@ -12,7 +12,7 @@
     "name": "CSS(SCSS)",
     "rank": "★★★★",
     "tag": "経験年数：4年",
-    "about": "ホームページ制作などで長年利用。BEMなどを意識して実装",
+    "about": "WebサイトやWebアプリケーションのスタイリングで使用。SCSSやBEMを活用し、再利用性と保守性を意識したCSS設計・実装を行う。",
     "icon": "/images/skill/front/css3.svg"
   },
   {
@@ -28,7 +28,7 @@
     "name": "TypeScript",
     "rank": "★★★★",
     "tag": "経験年数：3年",
-    "about": "主にシステム開発でReactやVue.jsなどで使用",
+    "about": "React・Next.js・Vue.jsを用いたWebシステム開発で使用。型定義を活用し、型安全性と保守性を意識した実装を行う。",
     "icon": "/images/skill/front/typescript.svg"
   },
   {
@@ -36,7 +36,7 @@
     "name": "React/Next.js",
     "rank": "★★★★",
     "tag": "経験年数：3年",
-    "about": "システム開発のフロント実装で利用。一番好きな技術で、App Routerで利用 v13~v16まで利用",
+    "about": "Webシステムのフロントエンド開発で使用。Next.jsではApp Routerを中心に、v13〜v16までの開発経験があり、コンポーネント設計やAPI連携などを実装。",
     "icon": "/images/skill/front/react.svg"
   },
   {
@@ -44,7 +44,7 @@
     "name": "Vue.js/Nuxt.js",
     "rank": "★★",
     "tag": "経験年数：2年",
-    "about": "システム開発のフロント実装で利用。Nuxt3を用いたwebサイトの実務経験有り",
+    "about": "WebシステムやWebサイトのフロントエンド開発で使用。Nuxt 3を用いたWebサイトの保守・改修などの実務経験あり。",
     "icon": "/images/skill/front/vuejs.svg"
   },
   {
@@ -52,15 +52,15 @@
     "name": "WordPress",
     "rank": "★★★",
     "tag": "経験年数：3年",
-    "about": "ホームページ制作などで使用。ブログ機能やACFやカスタムフィールドなども実装可能。WordPressAPIの実装経験有り",
+    "about": "企業サイトやWebサイトの構築・改修で使用。カスタム投稿タイプやACFを活用したCMS構築、カスタムフィールドの実装、WordPress REST APIとの連携経験あり。",
     "icon": "/images/skill/front/wordpress.svg"
   },
   {
     "id": 8,
     "name": "Void",
     "rank": "★★",
-    "tag": "",
-    "about": "ポートフォリオサイトで利用。",
-    "icon": "/images/skill/front/void.svg"
+    "tag": "経験年数：半年",
+    "about": "ポートフォリオ開発のFEで利用",
+    "icon": "/images/skill/front/voidzero.svg"
   }
 ]
