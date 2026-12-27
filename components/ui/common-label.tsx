@@ -1,5 +1,6 @@
-import styles from "@/components/ui/css/common-label.module.scss"
 import type React from "react"
+
+import styles from "@/components/ui/css/common-label.module.scss"
 
 interface CommonLabelProps {
   text: string

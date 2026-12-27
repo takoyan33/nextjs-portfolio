@@ -1,5 +1,6 @@
-import { formatDate } from "@/hooks/date"
 import Link from "next/link"
+
+import { formatDate } from "@/hooks/date"
 
 interface ZennArticleItemProps {
   id: number

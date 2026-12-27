@@ -1,6 +1,7 @@
 import "@/styles/page/_adminTable.scss"
-import { Job } from "@/types"
 import Link from "next/link"
+
+import { Job } from "@/types"
 
 interface Props {
   job: Job

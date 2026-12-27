@@ -1,8 +1,9 @@
+import type { Metadata } from "next"
+
 import { ContactForm } from "@/app/contact/_containers/contact-form"
 import { Breadcrumb, LowerTitle } from "@/components/ui"
 import "@/styles/page/_contact.scss"
 import { PATH } from "@/utils/path"
-import type { Metadata } from "next"
 
 export const metadata: Metadata = {
   title: "To You Design - Contact",

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next"
+
 import securityHeaders from "./headers"
 
 const config: NextConfig = {
@@ -12,7 +13,7 @@ const config: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     formats: ["image/webp"],
     qualities: [40, 60, 75],
-    minimumCacheTTL: 60,
+    minimumCacheTTL: 2678400, // 31日: 画像は差し替え時にURLが変わる前提で長めにキャッシュ
   },
 
   async headers() {

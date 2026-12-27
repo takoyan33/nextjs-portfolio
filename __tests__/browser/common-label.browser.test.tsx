@@ -1,10 +1,11 @@
 /**
  * commonLabelのビジュアルリグレッションテスト
  */
-import { CommonLabel } from "@/components/ui/common-label"
 import { expect, test } from "vitest"
-import { render } from "vitest-browser-react"
 import { page } from "vitest/browser"
+import { render } from "vitest-browser-react"
+
+import { CommonLabel } from "@/components/ui/common-label"
 
 test("CommonLabel - 単一アイテム リグレッションテスト", async () => {
   render(<CommonLabel text="名前" id="name" />)

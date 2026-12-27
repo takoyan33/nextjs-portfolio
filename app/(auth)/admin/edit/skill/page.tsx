@@ -1,3 +1,7 @@
+import { redirect } from "next/navigation"
+
+import SkillItem from "./SkillItem"
+
 import { Breadcrumb, LowerTitle } from "@/components/ui"
 import {
   fetchBackSkills,
@@ -8,8 +12,6 @@ import {
 } from "@/hooks/fetch"
 import { Skill } from "@/types"
 import { PATH } from "@/utils/path"
-import { redirect } from "next/navigation"
-import SkillItem from "./SkillItem"
 
 export const dynamic = "force-dynamic"
 

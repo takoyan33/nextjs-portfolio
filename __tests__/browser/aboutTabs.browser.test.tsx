@@ -2,13 +2,14 @@
  * AboutTabs のビジュアルリグレッションテスト
  */
 
-import { AboutTabs } from "@/app/about/_containers/about-tabs"
 import { expect, test } from "vitest"
-import { render } from "vitest-browser-react"
+import { vi } from "vitest"
 import { page } from "vitest/browser"
+import { render } from "vitest-browser-react"
 
 // storeモック（browser環境でも必要）
-import { vi } from "vitest"
+
+import { AboutTabs } from "@/app/about/_containers/about-tabs"
 
 vi.mock("@/stores/tabStore", () => {
   let activeTab = "history"

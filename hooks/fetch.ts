@@ -132,7 +132,6 @@ async function getAuthToken(): Promise<string | undefined> {
 export const validateToken = async () => {
   const token = await getAuthToken()
   if (!token) return { ok: false, error: "トークンが存在しません" }
-  console.log(token)
   try {
     const res = await fetch(`${process.env.BASE_API_URL}api/v1/auth/validate`, {
       headers: {

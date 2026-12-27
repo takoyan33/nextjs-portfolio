@@ -1,6 +1,6 @@
-import { messages } from "@/app/types/social"
 import { NextResponse } from "next/server"
 
+import { messages } from "@/app/types/social"
 import type { ResponsePortfolio } from "@/types"
 
 export const dynamic = "force-dynamic"
@@ -25,7 +25,7 @@ export async function GET() {
     }
 
     if (data.status !== "SUCCESS") {
-      console.log(messages[data.status] || "Unknown error occurred")
+      console.error(messages[data.status] || "Unknown error occurred")
     }
     return NextResponse.json(data, { status: response.status })
   } catch (error) {

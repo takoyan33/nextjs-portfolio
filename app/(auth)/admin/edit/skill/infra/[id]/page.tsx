@@ -1,6 +1,8 @@
-import { fetchInfraSkill } from "@/hooks/fetch"
 import { notFound } from "next/navigation"
+
 import EditDetail from "./edit-detail"
+
+import { fetchInfraSkill } from "@/hooks/fetch"
 
 export default async function Skill({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params

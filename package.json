@@ -8,7 +8,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "typecheck:tsgo": "tsgo --noEmit --skipLibCheck",
-    "lint": "oxlint .",
+    "lint": "oxlint --deny-warnings .",
     "lint:imports": "oxlint -c .oxlintrc.imports.json .",
     "lint:fix": "oxlint --fix .",
     "lint:stylelint": "stylelint '**/*.{scss,sass}'",

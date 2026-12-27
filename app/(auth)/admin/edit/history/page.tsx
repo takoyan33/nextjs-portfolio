@@ -1,9 +1,11 @@
-import type { History } from "@/types"
-import { Breadcrumb, LowerTitle } from "@/components/ui"
-import { PATH } from "@/utils/path"
-import HistoryItem from "./HistoryItem"
-import { validateToken } from "@/hooks/fetch"
 import { redirect } from "next/navigation"
+
+import HistoryItem from "./HistoryItem"
+
+import { Breadcrumb, LowerTitle } from "@/components/ui"
+import { validateToken } from "@/hooks/fetch"
+import type { History } from "@/types"
+import { PATH } from "@/utils/path"
 
 export const dynamic = "force-dynamic"
 

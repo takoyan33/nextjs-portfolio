@@ -1,13 +1,14 @@
 "use client"
-import { ContactSchema, PostContactSchema } from "@/app/contact/_containers/schema"
-import { CommonLabel } from "@/components/ui"
-import { ActionButton } from "@/components/ui/button/common-button"
-import { emailjsConfig } from "@/utils/emailjs"
 import { send } from "@emailjs/browser"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
+
+import { ContactSchema, PostContactSchema } from "@/app/contact/_containers/schema"
+import { CommonLabel } from "@/components/ui"
+import { ActionButton } from "@/components/ui/button/common-button"
+import { emailjsConfig } from "@/utils/emailjs"
 /**
  * お問い合わせフォーム
  */
@@ -56,7 +57,6 @@ export const ContactForm = () => {
     }
 
     setIsSubmitting(true)
-    console.log("emailjsConfig")
     if (emailjsConfig.serviceId !== undefined && emailjsConfig.templateId !== undefined) {
       const template_param = {
         to_name: name,

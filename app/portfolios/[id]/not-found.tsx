@@ -1,6 +1,7 @@
-import { PATH } from "@/utils/path"
-import { TransitionLink } from "@/components/ui"
 import type { Metadata } from "next"
+
+import { TransitionLink } from "@/components/ui"
+import { PATH } from "@/utils/path"
 
 export const metadata: Metadata = {
   title: "404",

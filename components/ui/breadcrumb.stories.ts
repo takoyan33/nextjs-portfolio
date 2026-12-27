@@ -1,5 +1,6 @@
-import { Breadcrumb } from "@/components/ui/breadcrumb"
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+
+import { Breadcrumb } from "@/components/ui/breadcrumb"
 
 const meta: Meta<typeof Breadcrumb> = {
   title: "UI/Breadcrumb",

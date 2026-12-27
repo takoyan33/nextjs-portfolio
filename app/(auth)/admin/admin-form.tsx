@@ -1,9 +1,11 @@
 "use client"
 
+import { useState } from "react"
+
+import { authenticate } from "./actions"
+
 import { Breadcrumb, CommonLabel, LowerTitle } from "@/components/ui"
 import { PATH } from "@/utils/path"
-import { useState } from "react"
-import { authenticate } from "./actions"
 
 const AdminForm = () => {
   const [loading, setLoading] = useState(false)

@@ -1,6 +1,8 @@
-import { fetchFrontSkill } from "@/hooks/fetch"
 import { notFound } from "next/navigation"
+
 import EditDetail from "./edit-detail"
+
+import { fetchFrontSkill } from "@/hooks/fetch"
 
 export default async function Skill({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params

@@ -1,9 +1,11 @@
+import { redirect } from "next/navigation"
+
+import HistoryItem from "./LicenseItem"
+
 import { License } from "@/app/types"
 import { Breadcrumb, LowerTitle } from "@/components/ui"
-import { PATH } from "@/utils/path"
-import HistoryItem from "./LicenseItem"
 import { validateToken } from "@/hooks/fetch"
-import { redirect } from "next/navigation"
+import { PATH } from "@/utils/path"
 
 export const dynamic = "force-dynamic"
 

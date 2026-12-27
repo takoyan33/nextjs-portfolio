@@ -1,10 +1,11 @@
-import type { PortfolioType } from "@/app/types"
-import { PortfolioList } from "@/app/portfolios/_containers/portfolio-list"
 import "@testing-library/jest-dom/vitest"
 import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { beforeEach, describe, expect, test, vi } from "vitest"
+
+import { PortfolioList } from "@/app/portfolios/_containers/portfolio-list"
+import type { PortfolioType } from "@/app/types"
 
 const portfolios: PortfolioType[] = [
   {
