@@ -1,6 +1,8 @@
-import { fetchPortfolio } from "@/hooks/fetch"
 import { notFound } from "next/navigation"
+
 import EditDetail from "./edit-detail"
+
+import { fetchPortfolio } from "@/hooks/fetch"
 
 export default async function Portfolio({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params

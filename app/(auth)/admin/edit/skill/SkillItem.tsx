@@ -1,8 +1,9 @@
 "use client"
 
 import "@/styles/page/_adminTable.scss"
-import { Skill } from "@/types"
 import Link from "next/link"
+
+import { Skill } from "@/types"
 
 interface Props {
   skill: Skill

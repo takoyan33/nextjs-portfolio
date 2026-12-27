@@ -1,11 +1,13 @@
 "use client"
 
-import { HistoryBackButton } from "@/components/ui/button/history-back-button"
-import { Breadcrumb, CommonLabel, LowerTitle } from "@/components/ui"
 import { useState } from "react"
+
+import { ediSkill } from "./actions"
+
+import { Breadcrumb, CommonLabel, LowerTitle } from "@/components/ui"
+import { HistoryBackButton } from "@/components/ui/button/history-back-button"
 import type { Skill } from "@/types"
 import { PATH } from "@/utils/path"
-import { ediSkill } from "./actions"
 
 type Props = {
   skill: Skill

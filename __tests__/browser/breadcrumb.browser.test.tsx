@@ -3,8 +3,8 @@
  */
 import type { ReactNode } from "react"
 import { expect, test, vi } from "vitest"
-import { render } from "vitest-browser-react"
 import { page } from "vitest/browser"
+import { render } from "vitest-browser-react"
 
 // Next.js の App Router コンテキストに依存する TransitionLink をモック
 vi.mock("@/components/ui/transition-link", () => ({

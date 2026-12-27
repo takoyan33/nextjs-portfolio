@@ -1,5 +1,6 @@
-import { CommonModal } from "@/components/ui/common-modal"
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+
+import { CommonModal } from "@/components/ui/common-modal"
 
 const meta: Meta<typeof CommonModal> = {
   title: "UI/CommonModal",

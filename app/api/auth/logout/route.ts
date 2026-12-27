@@ -1,5 +1,6 @@
 import { cookies } from "next/headers"
 import { NextResponse } from "next/server"
+
 import { PATH } from "@/utils/path"
 
 export async function GET(request: Request) {

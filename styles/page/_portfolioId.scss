@@ -72,9 +72,17 @@
     }
     &-text {
       text-align: left;
+      ul,
+      ol {
+        padding-left: 0;
+      }
       li {
         list-style: square;
         list-style-position: inside;
+      }
+      li > ul,
+      li > ol {
+        padding-left: 1.5rem;
       }
     }
     &-date {
@@ -182,8 +190,24 @@
       margin: 16px 0;
     }
 
+    // リスト項目の左端を段落の左端と揃える（マーカーは内側に表示）
     ul,
     ol {
+      padding-left: 0;
+      list-style-position: inside;
+    }
+
+    ul {
+      list-style-type: disc;
+    }
+
+    ol {
+      list-style-type: decimal;
+    }
+
+    // ネストしたリストはその分だけインデントする
+    li > ul,
+    li > ol {
       padding-left: 1.5rem;
     }
 
@@ -275,8 +299,17 @@
       }
       &-text {
         text-align: left;
+        ul,
+        ol {
+          padding-left: 0;
+        }
         li {
           list-style: square;
+          list-style-position: inside;
+        }
+        li > ul,
+        li > ol {
+          padding-left: 1.5rem;
         }
       }
       &-date {

@@ -1,7 +1,8 @@
-import { HomePortfolioSlide } from "@/app/(home)/_containers/home-portfolio-slide"
 import "@testing-library/jest-dom"
 import { render, screen } from "@testing-library/react"
 import { expect, test, vi } from "vitest"
+
+import { HomePortfolioSlide } from "@/app/(home)/_containers/home-portfolio-slide"
 
 const mockedHeaders = vi.hoisted(() => {
   return vi.fn()

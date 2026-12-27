@@ -1,6 +1,7 @@
-import { PortfolioList } from "@/app/portfolios/_containers/portfolio-list"
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
 import { http, HttpResponse } from "msw"
+
+import { PortfolioList } from "@/app/portfolios/_containers/portfolio-list"
 
 const meta: Meta<typeof PortfolioList> = {
   title: "UI/PortfolioList",

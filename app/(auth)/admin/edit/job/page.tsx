@@ -1,9 +1,11 @@
-import type { Job } from "@/types"
-import { Breadcrumb, LowerTitle } from "@/components/ui"
-import { PATH } from "@/utils/path"
-import JobItem from "./JobItem"
-import { validateToken } from "@/hooks/fetch"
 import { redirect } from "next/navigation"
+
+import JobItem from "./JobItem"
+
+import { Breadcrumb, LowerTitle } from "@/components/ui"
+import { validateToken } from "@/hooks/fetch"
+import type { Job } from "@/types"
+import { PATH } from "@/utils/path"
 
 export const dynamic = "force-dynamic"
 

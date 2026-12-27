@@ -1,3 +1,6 @@
+import type { Metadata } from "next"
+import { unstable_noStore as noStore } from "next/cache"
+
 import BlogPagination from "@/app/blog/_containers/blog-pagination"
 import ZennArticleItem from "@/app/blog/_containers/zenn-article-item"
 import ZennAsideArticleItem from "@/app/blog/_containers/zenn-aside-article-item"
@@ -7,8 +10,6 @@ import "@/styles/page/_blog.scss"
 import { logger } from "@/utils/logger"
 import { PATH } from "@/utils/path"
 import { fetchZennArticles, pickRandomArticles } from "@/utils/zenn"
-import type { Metadata } from "next"
-import { unstable_noStore as noStore } from "next/cache"
 
 export const metadata: Metadata = {
   title: "To You Design - Blog",

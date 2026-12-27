@@ -1,7 +1,7 @@
-import type { History } from "@/types"
+import Link from "next/link"
 
 import "@/styles/page/_adminTable.scss"
-import Link from "next/link"
+import type { History } from "@/types"
 
 interface Props {
   history: History

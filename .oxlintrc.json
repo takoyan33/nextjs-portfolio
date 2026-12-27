@@ -1,7 +1,12 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["unicorn", "typescript", "oxc", "react", "import"],
-  "jsPlugins": [{ "name": "import-js", "specifier": "eslint-plugin-import" }],
+  "jsPlugins": [
+    {
+      "name": "import-js",
+      "specifier": "eslint-plugin-import"
+    }
+  ],
   "ignorePatterns": [
     "**/node_modules/**",
     "**/public/**",
@@ -11,11 +16,20 @@
   ],
   "rules": {
     "no-unused-vars": "error",
+    "no-console": [
+      "error",
+      {
+        "allow": ["warn", "error"]
+      }
+    ],
     "react-hooks/rules-of-hooks": "off",
     "import-js/order": [
       "warn",
       {
-        "alphabetize": { "order": "asc", "caseInsensitive": true },
+        "alphabetize": {
+          "order": "asc",
+          "caseInsensitive": true
+        },
         "newlines-between": "always"
       }
     ],
@@ -25,5 +39,21 @@
     "no-var": "error",
     "react-hooks/exhaustive-deps": "warn",
     "@typescript-eslint/no-explicit-any": ["off"]
-  }
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/__tests__/**",
+        "**/mocks/**",
+        "**/.agents/**",
+        "**/.codex/**",
+        "**/.cursor/**",
+        "**/.gemini/**",
+        "unlighthouse.config.ts"
+      ],
+      "rules": {
+        "no-console": "off"
+      }
+    }
+  ]
 }

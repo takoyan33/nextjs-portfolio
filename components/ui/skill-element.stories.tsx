@@ -1,5 +1,6 @@
-import { SkillElement } from "@/components/ui/skill-element"
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+
+import { SkillElement } from "@/components/ui/skill-element"
 
 const meta: Meta<typeof SkillElement> = {
   title: "UI/SkillElement",

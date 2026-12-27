@@ -1,16 +1,16 @@
+import { GoogleTagManager } from "@next/third-parties/google"
+import { SpeedInsights } from "@vercel/speed-insights/next"
+import type { Metadata } from "next"
+import { cookies } from "next/headers"
+import type React from "react"
+
 import { Footer, Header } from "@/components/layout"
+import { AdminHeader } from "@/components/layout/AdminHeader"
 import { GoogleAnalytics } from "@/components/layout/GoogleAnalytics"
+import { MockProvider } from "@/components/msw/MockProvider"
 import "@/styles/globals.scss"
 import { Clarity } from "@/utils/clarity"
-import { GoogleTagManager } from "@next/third-parties/google"
-import type { Metadata } from "next"
-import type React from "react"
-// import { ReactScan } from "@/app/_components/ui/react-scan"
-import { AdminHeader } from "@/components/layout/AdminHeader"
-import { MockProvider } from "@/components/msw/MockProvider"
 import { siteConfig } from "@/utils/site"
-import { SpeedInsights } from "@vercel/speed-insights/next"
-import { cookies } from "next/headers"
 
 export const metadata: Metadata = {
   title: siteConfig.name,

@@ -1,7 +1,8 @@
-import { proxy } from "@/proxy"
 import { get } from "@vercel/edge-config"
 import { NextRequest } from "next/server"
 import { afterEach, beforeEach, expect, test, vitest } from "vitest"
+
+import { proxy } from "@/proxy"
 
 // @vercel/edge-config をモック
 vitest.mock("@vercel/edge-config", () => ({

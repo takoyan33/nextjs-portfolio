@@ -1,5 +1,6 @@
-import { PostNavigation } from "@/components/ui/post-navigation"
 import type { Meta, StoryObj } from "@storybook/nextjs-vite"
+
+import { PostNavigation } from "@/components/ui/post-navigation"
 
 const meta: Meta<typeof PostNavigation> = {
   title: "UI/PostNavigation",

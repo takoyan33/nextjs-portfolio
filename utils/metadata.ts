@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+
 import { PATH } from "@/utils/path"
 
 export const siteConfig = {

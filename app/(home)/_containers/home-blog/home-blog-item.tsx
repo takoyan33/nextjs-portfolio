@@ -1,6 +1,8 @@
-import { formatDate } from "@/hooks/date"
 import Link from "next/link"
+
 import styles from "./home-blog.module.scss"
+
+import { formatDate } from "@/hooks/date"
 
 interface HomeBlogItemProps {
   id: number

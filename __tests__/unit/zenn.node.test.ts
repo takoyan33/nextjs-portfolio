@@ -1,5 +1,6 @@
-import { pickRandomArticles } from "@/utils/zenn"
 import { describe, expect, it } from "vitest"
+
+import { pickRandomArticles } from "@/utils/zenn"
 
 describe("pickRandomArticles", () => {
   it("指定件数以下の場合は全件返す", () => {
