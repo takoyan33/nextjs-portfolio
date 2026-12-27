@@ -17,7 +17,7 @@ type Props = {
 
 export const HomePortfolioSlideClient = ({ portfolios }: Props) => {
   const BREAK_POINT = {
-    0: { slidesPerView: 1.25, spaceBetween: 32 },
+    0: { slidesPerView: 1.25, spaceBetween: 24 },
     501: { slidesPerView: 1.5, spaceBetween: 20 },
     768: { slidesPerView: 3.5, spaceBetween: 30 },
   }
