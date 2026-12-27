@@ -624,19 +624,22 @@ li {
 
 @include mixin.sp {
   .portfolio-content {
-    grid-template-columns: rem(15) 1fr rem(15);
+    grid-template-columns: rem(24) 1fr rem(24);
     margin-block: 20px;
-  }
-  .prev-button {
-    left: 0;
-    width: rem(30);
-    height: rem(30);
-  }
 
+    .swiper-horizontal {
+      width: 100%;
+    }
+  }
+  .prev-button,
   .next-button {
-    right: 0;
-    width: rem(30);
-    height: rem(30);
+    width: rem(24);
+    height: rem(24);
+
+    svg {
+      width: rem(20);
+      height: rem(20);
+    }
   }
 }
 

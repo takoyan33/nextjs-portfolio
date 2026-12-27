@@ -17,7 +17,7 @@ type Props = {
 
 export const HomePortfolioSlideClient = ({ portfolios }: Props) => {
   const BREAK_POINT = {
-    0: { slidesPerView: 1.25, spaceBetween: 24 },
+    0: { slidesPerView: 1.25, spaceBetween: 32 },
     501: { slidesPerView: 1.5, spaceBetween: 20 },
     768: { slidesPerView: 3.5, spaceBetween: 30 },
   }
@@ -26,12 +26,7 @@ export const HomePortfolioSlideClient = ({ portfolios }: Props) => {
   const [isEnd, setIsEnd] = useState(false)
 
   return (
-    <div
-      className="portfolio-content"
-      style={{
-        gridTemplateColumns: portfolios.length <= 4 ? "1fr" : "1.875rem 1fr 1.875rem",
-      }}
-    >
+    <div className="portfolio-content">
       <div className="prev-button">{!isBeginning && <ChevronLeft />}</div>
 
       <Swiper
