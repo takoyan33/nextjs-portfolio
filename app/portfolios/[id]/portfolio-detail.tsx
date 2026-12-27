@@ -164,9 +164,9 @@ export const PortfolioDetail = ({ portfolio }: PortfolioDetailProps) => {
               {portfolio.topImg && (
                 <Image
                   src={portfolio.topImg}
-                  width={400}
-                  height={600}
-                  sizes="(min-width: 768px) 50vw"
+                  width={1600}
+                  height={900}
+                  sizes="(max-width: 767px) 90vw, 50vw"
                   priority
                   alt="ポートフォリオのトップ画像"
                 />
@@ -192,9 +192,9 @@ export const PortfolioDetail = ({ portfolio }: PortfolioDetailProps) => {
                       src={portfolio.aboutImg}
                       className="portfolioDetail__element-img"
                       alt="ポートフォリオの概要画像"
-                      width={400}
-                      height={600}
-                      sizes="(min-width: 768px) 50vw, 100vw"
+                      width={1600}
+                      height={900}
+                      sizes="(max-width: 767px) 90vw, 50vw"
                     />
                   )}
                 </button>
@@ -217,9 +217,9 @@ export const PortfolioDetail = ({ portfolio }: PortfolioDetailProps) => {
                       src={portfolio.functionImg}
                       className="portfolioDetail__element-img"
                       alt="ポートフォリオの機能一覧画像"
-                      width={400}
-                      height={600}
-                      sizes="(min-width: 768px) 50vw, 100vw"
+                      width={1600}
+                      height={900}
+                      sizes="(max-width: 767px) 90vw, 50vw"
                     />
                   )}
                 </button>
@@ -242,9 +242,9 @@ export const PortfolioDetail = ({ portfolio }: PortfolioDetailProps) => {
                       src={portfolio.appealImg}
                       className="portfolioDetail__element-img"
                       alt="ポートフォリオのアピール画像"
-                      width={400}
-                      height={600}
-                      sizes="(min-width: 768px) 50vw, 100vw"
+                      width={1600}
+                      height={900}
+                      sizes="(max-width: 767px) 90vw, 50vw"
                     />
                   )}
                 </button>
