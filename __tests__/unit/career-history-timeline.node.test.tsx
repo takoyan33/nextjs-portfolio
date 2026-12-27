@@ -40,9 +40,13 @@ describe("CareerHistoryTimeline コンポーネント", () => {
     expect(screen.queryByText("IT企業入社")).toBeNull()
   })
 
-  test("異常系: fetch がエラーを投げると呼び出し側で例外になる", async () => {
+  test("異常系: fetch がエラーを投げた場合は静的フォールバックを表示する", async () => {
     vi.spyOn(global, "fetch").mockRejectedValueOnce(new Error("network error"))
 
-    await expect(CareerHistoryTimeline()).rejects.toThrow("network error")
+    const ui = await CareerHistoryTimeline()
+    render(ui)
+
+    // API失敗時は public/mock/api/histories/index.json の内容を表示する
+    expect(await screen.findByText("市立札幌大通高等学校 卒業")).toBeVisible()
   })
 })

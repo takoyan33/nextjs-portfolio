@@ -61,13 +61,17 @@ describe("HomeSkills コンポーネント", () => {
     expect(screen.queryByText("Figma")).toBeNull()
   })
 
-  test("異常系: fetchが例外を投げる場合は呼び出し側でエラーになる", async () => {
+  test("異常系: fetchが例外を投げる場合は静的フォールバックを表示する", async () => {
     vi.mocked(fetchFrontSkills).mockRejectedValueOnce(new Error("fetch failed"))
     // 他は成功しておく
     vi.mocked(fetchBackSkills).mockResolvedValue({ status: "SUCCESS", data: [] })
     vi.mocked(fetchInfraSkills).mockResolvedValue({ status: "SUCCESS", data: [] })
     vi.mocked(fetchOtherSkills).mockResolvedValue({ status: "SUCCESS", data: [] })
 
-    await expect(HomeSkills()).rejects.toThrow("fetch failed")
+    const ui = await HomeSkills()
+    render(ui)
+
+    // API失敗時は public/mock/api/skills/front.json の内容を表示する
+    expect(await screen.findByText("HTML")).toBeVisible()
   })
 })
