@@ -5,9 +5,11 @@
 .timeline {
   margin: 50px auto;
   dl {
+    display: flex;
+    flex-wrap: wrap;
     dt {
       position: relative;
-      width: 11.5em;
+      width: 7em;
       padding: 8px 16px 8px 8px;
       text-align: left;
       &::after {
@@ -20,7 +22,7 @@
       }
     }
     dd {
-      width: calc(100% - 8.5em);
+      width: calc(100% - 7em);
       padding: 8px 32px 48px;
       text-align: left;
       border-left: rem(2) solid #ccc;
@@ -43,7 +45,7 @@
     margin: 30px auto;
     dl {
       dd {
-        width: 100%;
+        width: calc(100% - 20px);
         padding: 0;
         padding-top: rem(10);
         padding-bottom: rem(20);
