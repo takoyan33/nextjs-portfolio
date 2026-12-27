@@ -4,23 +4,47 @@
     "name": "Firebase",
     "rank": "★★★★",
     "tag": "経験年数：3年",
-    "about": "NoSQLデータベースの設計・実装、認証(firebase authentication)やHostingでのデプロイの経験も有り",
-    "icon": "/images/skill/fire.svg"
+    "about": "NoSQLデータベースの設計・実装に使用。Firebase Authenticationによる認証機能の実装や、Firebase Hostingを利用したWebアプリケーションのデプロイ経験あり。",
+    "icon": "/images/skill/back/firebase.svg"
   },
   {
     "id": 2,
     "name": "Ruby",
     "rank": "★★★",
     "tag": "経験年数：2年",
-    "about": "Ruby on Railsを用いたRESTful API開発やRSpecでのテスト実装などを個人開発で利用",
-    "icon": "/images/skill/ruby.svg"
+    "about": "Ruby on Railsを用いたRESTful APIの開発や、RSpecによるテスト実装などを個人開発で経験。",
+    "icon": "/images/skill/back/ruby.svg"
   },
   {
     "id": 3,
     "name": "PHP",
     "rank": "★★",
     "tag": "経験年数：半年",
-    "about": "Laravelフレームワークを使用したRESTful API開発で利用",
-    "icon": "/images/skill/php.svg"
+    "about": "Laravelを用いたRESTful APIの開発を経験。APIの設計・実装を通じてバックエンド開発の基礎を習得。",
+    "icon": "/images/skill/back/php.svg"
+  },
+  {
+    "id": 4,
+    "name": "Hono",
+    "rank": "★★",
+    "tag": "経験年数: 半年",
+    "about": "個人開発で使用。Honoを用いたAPIの設計・実装を経験。",
+    "icon": "/images/skill/back/hono.svg"
+  },
+  {
+    "id": 5,
+    "name": "Prisma",
+    "rank": "★★★",
+    "tag": "経験年数：半年",
+    "about": "個人開発でORMとして使用。スキーマ定義やデータベース操作を通じて、データモデルの管理やデータアクセス層の実装を経験。",
+    "icon": "/images/skill/back/prisma.svg"
+  },
+  {
+    "id": 6,
+    "name": "Neon",
+    "rank": "★★★",
+    "tag": "経験年数：半年",
+    "about": "個人開発でPostgreSQLのマネージドデータベースとして使用。データベースの構築・接続設定やアプリケーションとの連携を経験。",
+    "icon": "/images/skill/back/neon.svg"
   }
 ]

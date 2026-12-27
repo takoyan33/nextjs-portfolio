@@ -3,56 +3,64 @@
     "id": 1,
     "name": "HTML",
     "rank": "★★★★",
-    "tag": "経験年数：3年",
-    "about": "ホームページ制作などで長年利用。セマンティックなマークアップを意識している。",
-    "icon": "/images/skill/html5.svg"
+    "tag": "経験年数：4年",
+    "about": "WebサイトやWebアプリケーションの開発で使用。セマンティックHTMLを意識し、アクセシビリティと保守性を考慮したマークアップを行う。",
+    "icon": "/images/skill/front/html5.svg"
   },
   {
     "id": 2,
     "name": "CSS(SCSS)",
     "rank": "★★★★",
-    "tag": "経験年数：3年",
-    "about": "ホームページ制作などで長年利用。BEMなどを意識して実装",
-    "icon": "/images/skill/css3.svg"
+    "tag": "経験年数：4年",
+    "about": "WebサイトやWebアプリケーションのスタイリングで使用。SCSSやBEMを活用し、再利用性と保守性を意識したCSS設計・実装を行う。",
+    "icon": "/images/skill/front/css3.svg"
   },
   {
     "id": 3,
     "name": "JavaScript",
     "rank": "★★★",
-    "tag": "経験年数：3年",
+    "tag": "経験年数：4年",
     "about": "ホームページでのアニメーション(jQuery)利用やReactなどで使用",
-    "icon": "/images/skill/js.svg"
+    "icon": "/images/skill/front/javascript.svg"
   },
   {
     "id": 4,
     "name": "TypeScript",
-    "rank": "★★★",
-    "tag": "経験年数：2年",
-    "about": "主にシステム開発でReactやVue.jsなどで使用",
-    "icon": "/images/skill/js.svg"
+    "rank": "★★★★",
+    "tag": "経験年数：3年",
+    "about": "React・Next.js・Vue.jsを用いたWebシステム開発で使用。型定義を活用し、型安全性と保守性を意識した実装を行う。",
+    "icon": "/images/skill/front/typescript.svg"
   },
   {
     "id": 5,
     "name": "React/Next.js",
-    "rank": "★★★",
+    "rank": "★★★★",
     "tag": "経験年数：3年",
-    "about": "システム開発のフロントを実装する際に利用。個人的に一番好きな技術",
-    "icon": "/images/skill/react.svg"
+    "about": "Webシステムのフロントエンド開発で使用。Next.jsではApp Routerを中心に、v13〜v16までの開発経験があり、コンポーネント設計やAPI連携などを実装。",
+    "icon": "/images/skill/front/react.svg"
   },
   {
     "id": 6,
     "name": "Vue.js/Nuxt.js",
     "rank": "★★",
     "tag": "経験年数：2年",
-    "about": "システム開発のフロントを実装する際に利用。Nuxt3を用いたwebサイトの実務経験有り",
-    "icon": "/images/skill/vuejs.svg"
+    "about": "WebシステムやWebサイトのフロントエンド開発で使用。Nuxt 3を用いたWebサイトの保守・改修などの実務経験あり。",
+    "icon": "/images/skill/front/vuejs.svg"
   },
   {
     "id": 7,
     "name": "WordPress",
     "rank": "★★★",
-    "tag": "経験年数：2年",
-    "about": "ホームページ制作などで使用。ブログ機能やACFやカスタムフィールドなども実装可能。WordPressAPIの実装経験有り",
-    "icon": "/images/skill/wordpress.svg"
+    "tag": "経験年数：3年",
+    "about": "企業サイトやWebサイトの構築・改修で使用。カスタム投稿タイプやACFを活用したCMS構築、カスタムフィールドの実装、WordPress REST APIとの連携経験あり。",
+    "icon": "/images/skill/front/wordpress.svg"
+  },
+  {
+    "id": 8,
+    "name": "Void",
+    "rank": "★★",
+    "tag": "経験年数：半年",
+    "about": "ポートフォリオ開発のFEで利用",
+    "icon": "/images/skill/front/voidzero.svg"
   }
 ]

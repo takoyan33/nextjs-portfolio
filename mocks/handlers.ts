@@ -1,5 +1,10 @@
 import { http, HttpResponse } from "msw"
 
+import backSkillsData from "@/public/mock/api/skills/back.json"
+import frontSkillsData from "@/public/mock/api/skills/front.json"
+import infraSkillsData from "@/public/mock/api/skills/infra.json"
+import otherSkillsData from "@/public/mock/api/skills/other.json"
+
 export const handlers = [
   // 資格データのモック
   http.get(`*/api/licenses`, () => {
@@ -64,61 +69,25 @@ export const handlers = [
   http.get(`*/api/skills/front`, () => {
     console.log("📡 Mock hit: GET /api/skills/front")
     return HttpResponse.json({
-      data: [
-        {
-          id: 1,
-          name: "HTML",
-          rank: "★★★★",
-          tag: "経験年数：3年",
-          about: "ホームページ制作などで長年利用。セマンティックなマークアップを意識している。",
-          icon: "/images/skill/front/html5.svg",
-        },
-      ],
+      data: frontSkillsData,
     })
   }),
   http.get(`*/api/skills/back`, () => {
     console.log("📡 Mock hit: GET /api/skills/back")
     return HttpResponse.json({
-      data: [
-        {
-          id: 1,
-          name: "PHP",
-          rank: "★★★★",
-          tag: "経験年数：3年",
-          about: "ホームページ制作などで長年利用。セマンティックなマークアップを意識している。",
-          icon: "/images/skill/back/php.svg",
-        },
-      ],
+      data: backSkillsData,
     })
   }),
   http.get(`*/api/skills/infra`, () => {
     console.log("📡 Mock hit: GET /api/skills/infra")
     return HttpResponse.json({
-      data: [
-        {
-          id: 1,
-          name: "AWS",
-          rank: "★★★★",
-          tag: "経験年数：3年",
-          about: "ホームページ制作などで長年利用。セマンティックなマークアップを意識している。",
-          icon: "/images/skill/infra/aws.svg",
-        },
-      ],
+      data: infraSkillsData,
     })
   }),
   http.get(`*/api/skills/other`, () => {
     console.log("📡 Mock hit: GET /api/skills/other")
     return HttpResponse.json({
-      data: [
-        {
-          id: 1,
-          name: "Figma",
-          rank: "★★★★",
-          tag: "経験年数：3年",
-          about: "ホームページ制作などで長年利用。セマンティックなマークアップを意識している。",
-          icon: "/images/skill/other/figma.svg",
-        },
-      ],
+      data: otherSkillsData,
     })
   }),
   http.get("https://zenn.dev/api/articles", ({ request }) => {
