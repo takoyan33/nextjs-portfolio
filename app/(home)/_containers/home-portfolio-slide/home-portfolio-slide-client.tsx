@@ -17,8 +17,8 @@ type Props = {
 
 export const HomePortfolioSlideClient = ({ portfolios }: Props) => {
   const BREAK_POINT = {
-    0: { slidesPerView: 1.5 },
-    768: { slidesPerView: 3.5 },
+    0: { slidesPerView: 1.5, spaceBetween: 16 },
+    768: { slidesPerView: 3.5, spaceBetween: 30 },
   }
 
   const [isBeginning, setIsBeginning] = useState(true)
