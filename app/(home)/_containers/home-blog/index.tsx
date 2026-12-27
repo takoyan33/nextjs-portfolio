@@ -25,6 +25,7 @@ export const HomeBlog = async () => {
           title={article.title}
           published_at={article.published_at}
           path={article.path}
+          liked_count={article.liked_count}
         />
       ))}
     </div>
