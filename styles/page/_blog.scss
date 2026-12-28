@@ -79,17 +79,17 @@
     color: $black;
 
     &:hover {
-      color: $main-color;
+      color: $main-color-text;
       background-color: $main-back-color;
-      border-color: $main-color;
+      border-color: $main-color-text;
     }
   }
 
   &__link--current {
     color: $main-white;
     cursor: default;
-    background-color: $main-color;
-    border-color: $main-color;
+    background-color: $main-color-text;
+    border-color: $main-color-text;
   }
 
   &__link--disabled {
@@ -234,5 +234,37 @@
     &__tag {
       border-radius: 20px;
     }
+  }
+}
+
+/* loading.tsx 用スケルトン */
+.blog-skeleton__title {
+  width: 160px;
+  height: 32px;
+  margin: 24px 0;
+  background-color: $main-back-color;
+  border-radius: 6px;
+}
+
+.blog-skeleton__card {
+  width: 30%;
+  height: 180px;
+  background-color: $main-back-color;
+  border-radius: 14px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@include mixin.sp {
+  .blog-skeleton__card {
+    width: 100%;
+    height: 140px;
   }
 }
