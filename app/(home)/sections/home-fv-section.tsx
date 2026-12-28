@@ -18,7 +18,6 @@ export const HomeFvSection = () => {
         <div className={styles.line} aria-hidden="true" />
         <p className={styles.name}>
           <strong>阿部 舜平</strong>
-          <span>React / Next.js / Vue / Nuxt.js</span>
         </p>
       </div>
       <div className={styles.model}>

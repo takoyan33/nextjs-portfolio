@@ -10,7 +10,7 @@ vi.mock("@/components/parts/three-model", () => ({
 }))
 
 describe("HomeFvSection（A案）", () => {
-  test("タイトル・サブタイトル・名前とスキルが表示される", () => {
+  test("タイトル・サブタイトル・名前が表示される", () => {
     render(<HomeFvSection />)
 
     expect(screen.getByText("FRONT-END ENGINEER")).toBeVisible()
@@ -18,7 +18,7 @@ describe("HomeFvSection（A案）", () => {
     expect(screen.getByRole("heading", { name: "To You Design" })).toBeVisible()
     expect(screen.getByRole("heading", { name: "Portfolio" })).toBeVisible()
     expect(screen.getByText("阿部 舜平")).toBeVisible()
-    expect(screen.getByText("React / Next.js / Vue / Nuxt.js")).toBeVisible()
+    expect(screen.queryByText("React / Next.js / Vue / Nuxt.js")).not.toBeInTheDocument()
     expect(screen.getByTestId("three-model")).toBeInTheDocument()
   })
 })
