@@ -26,7 +26,7 @@ export default defineConfig({
           name: "browser",
           setupFiles: "./setupTests.browser.ts",
           include: ["**/*.browser.test.tsx"],
-          environment: "jsdom",
+          environment: "happy-dom",
           browser: {
             enabled: true,
             headless: true,
@@ -60,7 +60,7 @@ export default defineConfig({
           name: "node",
           include: ["**/*.node.test.tsx"],
           setupFiles: "./setupTests.js",
-          environment: "jsdom",
+          environment: "happy-dom",
           // Server Componentのテスト用設定
           server: {
             deps: {

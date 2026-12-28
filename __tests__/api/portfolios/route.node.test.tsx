@@ -12,7 +12,7 @@ const mockFetch = vi.fn()
 
 beforeAll(() => {
   process.env.BASE_API_URL = mockEnv.BASE_API_URL
-  global.fetch = mockFetch
+  vi.stubGlobal("fetch", mockFetch)
 })
 
 afterEach(() => {

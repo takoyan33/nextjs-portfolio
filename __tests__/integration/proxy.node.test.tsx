@@ -36,6 +36,8 @@ test("ログイン済みで /admin/dashboard にアクセスすると /admin/das
   const request = new NextRequest("http://localhost:3001/admin/dashboard", {
     headers: { cookie: "auth_token=xxx" },
   })
+  // happy-dom 環境では NextRequest の cookie ヘッダ解析が効かないため明示的に設定する
+  request.cookies.set("auth_token", "xxx")
 
   const response = await proxy(request)
 
