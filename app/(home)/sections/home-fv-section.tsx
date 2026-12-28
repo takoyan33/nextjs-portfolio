@@ -16,9 +16,6 @@ export const HomeFvSection = () => {
         </h2>
         <h3 className={`${styles.subtitle} slide__in__right`}>Portfolio</h3>
         <div className={styles.line} aria-hidden="true" />
-        <p className={styles.name}>
-          <strong>阿部 舜平</strong>
-        </p>
       </div>
       <div className={styles.model}>
         <ThreeModel />

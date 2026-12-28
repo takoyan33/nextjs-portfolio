@@ -10,14 +10,14 @@ vi.mock("@/components/parts/three-model", () => ({
 }))
 
 describe("HomeFvSection（A案）", () => {
-  test("タイトル・サブタイトル・名前が表示される", () => {
+  test("タイトル・サブタイトルが表示される", () => {
     render(<HomeFvSection />)
 
     expect(screen.getByText("FRONT-END ENGINEER")).toBeVisible()
     // SPで1行に収めるため、タイトルは「To You Design」の1つの見出し
     expect(screen.getByRole("heading", { name: "To You Design" })).toBeVisible()
     expect(screen.getByRole("heading", { name: "Portfolio" })).toBeVisible()
-    expect(screen.getByText("阿部 舜平")).toBeVisible()
+    expect(screen.queryByText("阿部 舜平")).not.toBeInTheDocument()
     expect(screen.queryByText("React / Next.js / Vue / Nuxt.js")).not.toBeInTheDocument()
     expect(screen.getByTestId("three-model")).toBeInTheDocument()
   })

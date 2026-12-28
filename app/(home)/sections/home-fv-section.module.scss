@@ -54,18 +54,6 @@
   background-color: $main-color;
 }
 
-.name {
-  display: flex;
-  flex-wrap: wrap;
-  gap: rem(6) rem(16);
-  margin-top: rem(18);
-  font-size: rem(15);
-  color: $grey;
-
-  strong {
-    color: $black;
-  }
-}
 
 // 3Dモデルは右側に大きめに配置（モデル自体は現行のまま）
 .model {
