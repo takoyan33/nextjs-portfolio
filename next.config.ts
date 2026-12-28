@@ -37,7 +37,10 @@ const config: NextConfig = {
     "/*": ["./node_modules/newrelic/**/*"],
   },
 
-  serverExternalPackages: ["pino", "newrelic"],
+  // msw: MSW 3の msw/node をTurbopackのSSRチャンクにバンドルすると、
+  // モジュール評価時にpathへURLが渡りTypeErrorになる（dev:mockで発生）。
+  // 外部パッケージとしてNodeに直接読ませる。
+  serverExternalPackages: ["pino", "newrelic", "msw"],
 }
 
 export default config
