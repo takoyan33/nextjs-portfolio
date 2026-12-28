@@ -38,6 +38,7 @@ describe("GET /api/licenses", () => {
     // fetch をモック化
     mockFetch.mockResolvedValueOnce({
       ok: true,
+      status: 200,
       json: () => Promise.resolve(mockData),
     })
 
@@ -46,7 +47,10 @@ describe("GET /api/licenses", () => {
 
     expect(response.status).toBe(200)
     expect(data).toEqual(mockData)
-    expect(mockFetch).toHaveBeenCalledWith(`${process.env.BASE_API_URL}api/v1/licenses`)
+    expect(mockFetch).toHaveBeenCalledWith(
+      `${process.env.BASE_API_URL}api/v1/licenses`,
+      expect.objectContaining({ next: expect.objectContaining({ revalidate: 300 }) }),
+    )
   })
 
   test("APIエラー時に適切なエラーレスポンスを返すこと", async () => {
@@ -55,7 +59,7 @@ describe("GET /api/licenses", () => {
     const response = await GET()
     const data = await response.json()
 
-    expect(response.status).toBe(500)
-    expect(data).toEqual({ error: "Failed to fetch data" })
+    expect(response.status).toBe(502)
+    expect(data).toEqual({ status: "ERROR", error: "Failed to fetch data" })
   })
 })

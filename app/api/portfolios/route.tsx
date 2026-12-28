@@ -1,35 +1,9 @@
-import { NextResponse } from "next/server"
+import { proxyBffGet } from "@/utils/bff-proxy"
 
-import { messages } from "@/app/types/social"
-import type { ResponsePortfolio } from "@/types"
-
-export const dynamic = "force-dynamic"
+// 上流 fetch の revalidate（utils/bff-proxy）と揃えた ISR 間隔。
+// force-dynamic は付けない（付けると fetch キャッシュが無効化される）。
+export const revalidate = 300
 
 export async function GET() {
-  const url = `${process.env.BASE_API_URL}api/v1/portfolios`
-
-  try {
-    const response = await fetch(url)
-
-    if (!response.ok) {
-      return NextResponse.json(
-        { error: `API request failed with status ${response.status}` },
-        { status: response.status },
-      )
-    }
-
-    const data: ResponsePortfolio = await response.json()
-
-    if (!data) {
-      return NextResponse.json({ error: "No data found" }, { status: 404 })
-    }
-
-    if (data.status !== "SUCCESS") {
-      console.error(messages[data.status] || "Unknown error occurred")
-    }
-    return NextResponse.json(data, { status: response.status })
-  } catch (error) {
-    console.error("Error fetching data:", error)
-    return NextResponse.json({ error: "Failed to fetch data" }, { status: 500 })
-  }
+  return proxyBffGet("portfolios", "api/v1/portfolios")
 }

@@ -4,9 +4,10 @@ import { randomUUID } from "node:crypto"
 
 import { PutObjectCommand, S3Client } from "@aws-sdk/client-s3"
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner"
-import { revalidatePath } from "next/cache"
 import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
+
+import { putAdminResource, revalidateResource } from "@/utils/admin-api"
 
 export async function editPortfolio(
   formData: FormData,
@@ -42,40 +43,48 @@ export async function editPortfolio(
     return { ok: false, error: "Invalid ID" }
   }
 
-  const res = await fetch(`${process.env.BASE_API_URL}api/v1/portfolios/${id}`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      id,
-      name,
-      date,
-      tag,
-      front_url,
-      back_url,
-      front_github,
-      back_github,
-      color,
-      about,
-      aboutImg,
-      appeal,
-      appealImg,
-      body_markdown,
-      function: functionText,
-      functionImg,
-      front_skill,
-      back_skill,
-      infra_skill,
-      time,
-    }),
+  const result = await putAdminResource(`api/v1/portfolios/${id}`, {
+    id,
+    name,
+    date,
+    tag,
+    front_url,
+    back_url,
+    front_github,
+    back_github,
+    color,
+    about,
+    aboutImg,
+    appeal,
+    appealImg,
+    body_markdown,
+    function: functionText,
+    functionImg,
+    front_skill,
+    back_skill,
+    infra_skill,
+    time,
   })
 
   // ✅ エラーならデータを返す（redirectしない）
-  if (!res.ok) {
-    return { ok: false, error: "更新に失敗しました。" }
+  if (!result.ok) {
+    return {
+      ok: false,
+      error:
+        result.status === 401
+          ? "ログインの有効期限が切れました。再度ログインしてください。"
+          : "更新に失敗しました。",
+    }
   }
-  revalidatePath("/admin/edit/portfolio")
-  revalidatePath("/portfolios")
-  revalidatePath(`/portfolios/${id}`)
+  revalidateResource("portfolios", id, [
+    "/admin/edit/portfolio",
+    `/admin/edit/portfolio/${id}`,
+    "/",
+    "/portfolios",
+    `/portfolios/${id}`,
+    "/api/portfolios",
+    `/api/portfolios/${id}`,
+  ])
 
   // ✅ 成功時のみリダイレクト
   redirect("/admin/edit/portfolio")

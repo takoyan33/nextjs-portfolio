@@ -1,27 +1,13 @@
-import { NextRequest, NextResponse } from "next/server"
+import { invalidIdResponse, isValidResourceId, proxyBffGet } from "@/utils/bff-proxy"
 
-export async function GET(req: NextRequest) {
-  // URLオブジェクトを作る
-  const requestUrl = new URL(req.url)
+// 上流 fetch の revalidate（utils/bff-proxy）と揃えた ISR 間隔。
+// force-dynamic は付けない（付けると fetch キャッシュが無効化される）。
+export const revalidate = 300
 
-  // パスから id を取得
-  const segments = requestUrl.pathname.split("/")
-  const id = segments[segments.length - 1] // 最後の要素が [id]
-
-  if (!id) {
-    return NextResponse.json({ error: "Missing id" }, { status: 400 })
+export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
+  if (!isValidResourceId(id)) {
+    return invalidIdResponse()
   }
-
-  const apiUrl = `${process.env.BASE_API_URL}api/v1/portfolios/${id}/`
-
-  try {
-    const response = await fetch(apiUrl)
-
-    const data = await response.json()
-
-    return NextResponse.json(data, { status: response.status })
-  } catch (error) {
-    console.error(error)
-    return NextResponse.json({ error: "Failed to fetch data" })
-  }
+  return proxyBffGet("portfolios", `api/v1/portfolios/${id}/`, id)
 }

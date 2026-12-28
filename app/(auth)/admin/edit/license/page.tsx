@@ -4,16 +4,13 @@ import HistoryItem from "./LicenseItem"
 
 import { License } from "@/app/types"
 import { Breadcrumb, LowerTitle } from "@/components/ui"
-import { validateToken } from "@/hooks/fetch"
+import { fetchLicenses, validateToken } from "@/hooks/fetch"
 import { PATH } from "@/utils/path"
 
 export const dynamic = "force-dynamic"
 
 const Admin = async () => {
-  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}api/licenses`, {
-    next: { revalidate: 3600 },
-  })
-  const json = await response.json()
+  const json = await fetchLicenses()
   const licenses = Array.isArray(json?.data) ? json.data : []
 
   const token = await validateToken()

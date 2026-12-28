@@ -3,17 +3,14 @@ import { redirect } from "next/navigation"
 import JobItem from "./JobItem"
 
 import { Breadcrumb, LowerTitle } from "@/components/ui"
-import { validateToken } from "@/hooks/fetch"
+import { fetchJobs, validateToken } from "@/hooks/fetch"
 import type { Job } from "@/types"
 import { PATH } from "@/utils/path"
 
 export const dynamic = "force-dynamic"
 
 const Admin = async () => {
-  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}api/jobs`, {
-    next: { revalidate: 3600 },
-  })
-  const json = await response.json()
+  const json = await fetchJobs()
   const jobs = Array.isArray(json?.data) ? json.data : []
 
   const token = await validateToken()
