@@ -1,0 +1,164 @@
+@use "@/styles/common/variables" as *;
+@use "@/styles/common/mixin";
+
+// ファーストビュー A案（左テキスト・右3Dモデルの非対称レイアウト）
+.fv {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  min-height: rem(640);
+  overflow: hidden;
+}
+
+.text {
+  position: relative;
+  z-index: 2;
+  max-width: 52%;
+  padding-left: 7%;
+}
+
+.eyebrow {
+  font-size: rem(13);
+  font-weight: 700;
+  color: $main-color;
+  letter-spacing: 0.25em;
+}
+
+.title {
+  margin-top: rem(12);
+  font-family: futura-pt-bold, sans-serif;
+  font-size: clamp(rem(56), 7vw, rem(96));
+  line-height: 1.05;
+  color: $main-color;
+  letter-spacing: 2px;
+
+  // PCでは「To You」「Design」の2行表示
+  span {
+    display: block;
+  }
+}
+
+.subtitle {
+  margin-top: rem(14);
+  font-family: futura-pt-bold, sans-serif;
+  font-size: rem(26);
+  color: $black;
+  letter-spacing: 0.45em;
+}
+
+.line {
+  width: rem(64);
+  height: 3px;
+  margin-top: rem(26);
+  background-color: $main-color;
+}
+
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  gap: rem(6) rem(16);
+  margin-top: rem(18);
+  font-size: rem(15);
+  color: $grey;
+
+  strong {
+    color: $black;
+  }
+}
+
+// 3Dモデルは右側に大きめに配置（モデル自体は現行のまま）
+.model {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 55%;
+  height: 100%;
+
+  :global(.canvas) {
+    height: 100%;
+  }
+}
+
+.scroll {
+  position: absolute;
+  bottom: rem(24);
+  left: 50%;
+  z-index: 2;
+  font-size: rem(11);
+  color: $grey;
+  text-align: center;
+  letter-spacing: 0.3em;
+  transform: translateX(-50%);
+
+  &::after {
+    display: block;
+    width: 1px;
+    height: rem(44);
+    margin: rem(8) auto 0;
+    content: "";
+    background: linear-gradient($main-color, transparent);
+  }
+}
+
+@include mixin.tab {
+  .fv {
+    min-height: rem(560);
+  }
+
+  .text {
+    max-width: 58%;
+    padding-left: 6%;
+  }
+
+  .title {
+    font-size: clamp(rem(44), 8vw, rem(64));
+  }
+
+  .subtitle {
+    font-size: rem(20);
+  }
+
+  .model {
+    width: 58%;
+  }
+}
+
+@include mixin.sp {
+  .fv {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    min-height: rem(620);
+    padding-top: rem(96);
+  }
+
+  .text {
+    max-width: 100%;
+    padding: 0 8%;
+  }
+
+  // SPでは「To You Design」を改行させず1行に収める
+  .title {
+    font-size: clamp(rem(24), 9.5vw, rem(40));
+    letter-spacing: 1px;
+    white-space: nowrap;
+
+    span {
+      display: inline;
+    }
+  }
+
+  .subtitle {
+    font-size: rem(18);
+  }
+
+  .model {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-height: rem(300);
+    margin-top: rem(8);
+    padding-bottom: rem(72);
+  }
+}

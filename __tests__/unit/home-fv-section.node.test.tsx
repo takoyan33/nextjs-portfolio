@@ -1,0 +1,24 @@
+import "@testing-library/jest-dom/vitest"
+import { render, screen } from "@testing-library/react"
+import { describe, expect, test, vi } from "vitest"
+
+import { HomeFvSection } from "@/app/(home)/sections/home-fv-section"
+
+// 3Dモデルは描画せずプレースホルダーに差し替える
+vi.mock("@/components/parts/three-model", () => ({
+  default: () => <div data-testid="three-model" />,
+}))
+
+describe("HomeFvSection（A案）", () => {
+  test("タイトル・サブタイトル・名前とスキルが表示される", () => {
+    render(<HomeFvSection />)
+
+    expect(screen.getByText("FRONT-END ENGINEER")).toBeVisible()
+    // SPで1行に収めるため、タイトルは「To You Design」の1つの見出し
+    expect(screen.getByRole("heading", { name: "To You Design" })).toBeVisible()
+    expect(screen.getByRole("heading", { name: "Portfolio" })).toBeVisible()
+    expect(screen.getByText("阿部 舜平")).toBeVisible()
+    expect(screen.getByText("React / Next.js / Vue / Nuxt.js")).toBeVisible()
+    expect(screen.getByTestId("three-model")).toBeInTheDocument()
+  })
+})
