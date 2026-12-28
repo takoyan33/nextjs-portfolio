@@ -57,11 +57,38 @@ export default defineConfig({
       {
         extends: true,
         test: {
-          name: "node",
+          name: "dom",
           include: ["**/*.node.test.tsx"],
+          exclude: [
+            "**/node_modules/**",
+            "__tests__/api/**/*.node.test.tsx",
+            "__tests__/integration/proxy.node.test.tsx",
+            "__tests__/unit/fetcher.node.test.tsx",
+          ],
           setupFiles: "./setupTests.js",
           environment: "happy-dom",
+          pool: "threads",
           // Server Componentのテスト用設定
+          server: {
+            deps: {
+              inline: ["server-only"],
+            },
+          },
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: "node",
+          // DOM不要な純ロジック（APIルート・proxy・fetcher）はhappy-domを使わずnode環境で実行する
+          include: [
+            "__tests__/api/**/*.node.test.tsx",
+            "__tests__/integration/proxy.node.test.tsx",
+            "__tests__/unit/fetcher.node.test.tsx",
+          ],
+          environment: "node",
+          setupFiles: "./setupTests.node.ts",
+          pool: "threads",
           server: {
             deps: {
               inline: ["server-only"],
