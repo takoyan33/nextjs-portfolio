@@ -43,6 +43,28 @@ describe("HomeBlogItem", () => {
     expect(link).toHaveAttribute("target", "_blank")
   })
 
+  test("いいね数はタイトルの右に表示される", () => {
+    render(<HomeBlogItem {...baseProps} />)
+
+    const title = screen.getByText(baseProps.title)
+    const likes = screen.getByText("♡12")
+    expect(title.compareDocumentPosition(likes) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
+  test("liked_countがundefinedの場合は♡0と表示される", () => {
+    render(<HomeBlogItem {...baseProps} liked_count={undefined} />)
+
+    expect(screen.getByText("♡0")).toBeVisible()
+    expect(screen.getByLabelText("いいね 0件")).toBeInTheDocument()
+  })
+
+  test("liked_countがnullの場合は♡0と表示される", () => {
+    render(<HomeBlogItem {...baseProps} liked_count={null} />)
+
+    expect(screen.getByText("♡0")).toBeVisible()
+    expect(screen.getByLabelText("いいね 0件")).toBeInTheDocument()
+  })
+
   test("time要素にISO形式のdateTimeが付く", () => {
     render(<HomeBlogItem {...baseProps} />)
 

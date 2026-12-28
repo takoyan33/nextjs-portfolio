@@ -28,19 +28,19 @@
     }
   }
 
-  &__meta {
-    display: flex;
-    flex-shrink: 0;
-    gap: rem(12);
-    align-items: baseline;
-    width: rem(196);
-  }
-
   &__date {
     flex-shrink: 0;
+    width: rem(140);
     font-size: rem(14);
     color: $grey;
     white-space: nowrap;
+  }
+
+  &__titleRow {
+    display: flex;
+    gap: rem(8);
+    align-items: baseline;
+    min-width: 0;
   }
 
   &__likes {
@@ -67,7 +67,7 @@
       padding: rem(14) rem(4);
     }
 
-    &__meta {
+    &__date {
       width: auto;
     }
   }
