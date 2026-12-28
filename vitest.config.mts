@@ -58,7 +58,7 @@ export default defineConfig({
         extends: true,
         test: {
           name: "node",
-          include: ["**/*.node.test.tsx"],
+          include: ["**/*.node.test.{ts,tsx}"],
           setupFiles: "./setupTests.js",
           environment: "jsdom",
           // Server Componentのテスト用設定

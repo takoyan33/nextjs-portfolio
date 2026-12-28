@@ -23,7 +23,10 @@ export const fetchZennArticles = async (options?: { cache?: RequestCache }): Pro
     }
 
     const data = (await response.json()) as { articles: Zenn[] }
-    const articles = data.articles ?? []
+    const articles = (data.articles ?? []).map((article) => ({
+      ...article,
+      liked_count: article.liked_count ?? 0,
+    }))
 
     return articles.toSorted(
       (a, b) => new Date(b.published_at).getTime() - new Date(a.published_at).getTime(),

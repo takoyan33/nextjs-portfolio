@@ -45,10 +45,13 @@ describe("LicenseList", () => {
     //screen.debug()
   })
 
-  test("異常系: fetchLicensesがエラーを投げた場合", async () => {
+  test("異常系: fetchLicensesがエラーを投げた場合は静的フォールバックを表示する", async () => {
     vi.mocked(fetchLicenses).mockRejectedValueOnce(new Error("fetch failed"))
 
-    // 例外処理がない場合は try-catch で捕まえる
-    await expect(LicenseList()).rejects.toThrow("fetch failed")
+    const ui = await LicenseList()
+    render(ui)
+
+    // API失敗時は public/mock/api/licenses/index.json の内容を表示する
+    expect(await screen.findByText("基本情報技術者試験")).toBeVisible()
   })
 })

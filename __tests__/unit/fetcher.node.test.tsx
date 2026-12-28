@@ -65,4 +65,62 @@ describe("fetcher", () => {
       path: "api/portfolios",
     })
   })
+
+  test("API URLが未設定の場合は503として返す", async () => {
+    vi.stubEnv("NEXT_PUBLIC_API_URL", "")
+
+    await expect(fetcher("api/portfolios")).rejects.toMatchObject({
+      name: "ApiRequestError",
+      status: 503,
+      path: "api/portfolios",
+    })
+  })
+
+  test("JSONでない成功レスポンスは502として返す", async () => {
+    vi.stubEnv("NEXT_PUBLIC_API_URL", "https://example.test/")
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response("<html>not json</html>", {
+        status: 200,
+        headers: { "Content-Type": "text/html" },
+      }),
+    )
+
+    await expect(fetcher("api/portfolios")).rejects.toMatchObject({
+      name: "ApiRequestError",
+      status: 502,
+    })
+  })
+
+  test("AbortErrorは504として返す", async () => {
+    vi.stubEnv("NEXT_PUBLIC_API_URL", "https://example.test/")
+    vi.spyOn(globalThis, "fetch").mockRejectedValue(
+      new DOMException("The operation was aborted", "AbortError"),
+    )
+
+    await expect(fetcher("api/portfolios")).rejects.toMatchObject({ status: 504 })
+  })
+
+  test("エラー本文が長い場合はメッセージが切り詰められる", async () => {
+    vi.stubEnv("NEXT_PUBLIC_API_URL", "https://example.test/")
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(new Response("x".repeat(2000), { status: 500 }))
+
+    const error = await fetcher("api/portfolios").catch((e: unknown) => e)
+    expect(error).toBeInstanceOf(Error)
+    expect((error as Error).message.length).toBeLessThan(600)
+  })
+
+  test("optionsでcacheやsignalを上書きできる", async () => {
+    vi.stubEnv("NEXT_PUBLIC_API_URL", "https://example.test/")
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response(JSON.stringify({}), { status: 200 }))
+    const controller = new AbortController()
+
+    await fetcher("api/portfolios", { cache: "no-store", signal: controller.signal })
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://example.test/api/portfolios",
+      expect.objectContaining({ cache: "no-store", signal: controller.signal }),
+    )
+  })
 })
