@@ -37,12 +37,12 @@
     &-btn {
       padding: 5px 20px;
       color: white;
-      background-color: $main-color-text;
+      background-color: $main-color;
       border: 0px solid;
       border-radius: 10px;
 
       &:hover {
-        background-color: $main-color-text;
+        background-color: $main-color;
       }
     }
 
@@ -83,11 +83,11 @@
         padding: 5px 20px;
         font-size: 18px;
         color: white;
-        background-color: $main-color-text;
+        background-color: $main-color;
         border: 0px solid;
         border-radius: 10px;
         &:hover {
-          background-color: $main-color-text;
+          background-color: $main-color;
         }
       }
       &-error {
@@ -120,7 +120,7 @@
 .confirm-lead {
   margin-bottom: 40px;
   font-size: 0.95rem;
-  color: #595959;
+  color: #777;
   text-align: center;
 }
 

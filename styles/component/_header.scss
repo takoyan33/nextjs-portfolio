@@ -40,7 +40,7 @@
     a {
       transition: color 0.3s;
       &:hover {
-        color: $main-color-text;
+        color: $main-color;
       }
     }
     @include body-text;
@@ -51,7 +51,7 @@
     padding: 5px 10px;
     color: white;
     cursor: pointer;
-    background-color: $main-color-text;
+    background-color: $main-color;
     border-radius: 20px;
     transition: color 0.3s;
     &:hover {
