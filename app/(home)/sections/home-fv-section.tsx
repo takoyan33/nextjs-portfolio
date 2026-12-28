@@ -1,6 +1,6 @@
-import ThreeModel from "@/components/parts/three-model"
-
 import styles from "./home-fv-section.module.scss"
+
+import ThreeModel from "@/components/parts/three-model"
 
 /**
  * ファーストビュー（A案: 左テキスト・右3Dモデルの非対称レイアウト）
