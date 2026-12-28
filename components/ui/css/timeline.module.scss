@@ -37,9 +37,14 @@
     }
   }
 
-  // 経歴は職歴より本文が短いため、マーカー同士の間隔を詰める
+  // 経歴は青丸マーカーを表示せず、職歴より本文が短いため項目同士の間隔を詰める
   &.historyTimeline {
     dl {
+      dt {
+        &::after {
+          content: none;
+        }
+      }
       dd {
         padding-bottom: 24px;
       }
