@@ -1,7 +1,8 @@
 @use "sass:math";
 
 // 色の定義
-$main-color: oklch(65% 50% 261.57); //#4485ff
+$main-color: oklch(65% 50% 261.57); //#4485ff（装飾・背景用）
+$main-color-text: #1859c4; // 白背景で約6.43:1、タグ背景 #d2e3ff でも約4.95:1、WCAG AA 4.5:1以上を満たすテキスト用
 $main-color-disabled: oklch(55% 50% 261.57); //#090061
 $main-white: oklch(100% 0 0); // #ffffff
 $grey: oklch(54% 0 0); // grey

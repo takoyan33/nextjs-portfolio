@@ -123,13 +123,13 @@ li {
 
 .size {
   margin-top: 40px;
-  color: $main-color;
+  color: $main-color-text;
 }
 
 @include mixin.sp {
   .size {
     margin-top: rem(20);
-    color: $main-color;
+    color: $main-color-text;
   }
 }
 
@@ -161,7 +161,7 @@ li {
   &__title {
     margin: 0;
     font-size: rem(60);
-    color: $main-color;
+    color: $main-color-text;
     text-align: left;
 
     &::after {
@@ -170,7 +170,7 @@ li {
       margin-bottom: rem(40);
       font-size: rem(20);
       line-height: 1.5;
-      color: $main-color;
+      color: $main-color-text;
       text-align: left;
       content: attr(data-ja);
     }
@@ -211,7 +211,7 @@ li {
     &__subtitle {
       margin: 0;
       font-size: rem(18);
-      color: $main-color;
+      color: $main-color-text;
       text-align: left;
       &-white {
         margin: 0;
@@ -250,7 +250,7 @@ li {
   margin: 0 auto;
   overflow: hidden;
   font-size: 14px;
-  color: $main-color;
+  color: $main-color-text;
   background-color: #fff;
   border: 1.5px solid $main-color;
   border-radius: 8px;
@@ -268,7 +268,7 @@ li {
 
   &:hover {
     color: white;
-    background-color: $main-color;
+    background-color: $main-color-text;
 
     &::after {
       border-top: 2px solid white;
@@ -277,7 +277,7 @@ li {
   }
 
   &.slide {
-    color: $main-color;
+    color: $main-color-text;
     background: #fff;
 
     &::before {
@@ -354,7 +354,7 @@ li {
     margin: rem(10) auto;
     font-family: futura-pt-bold, sans-serif;
     font-size: rem(120);
-    color: $main-color;
+    color: $main-color-text;
     text-align: left;
     letter-spacing: 4px;
     background-color: white;
@@ -368,7 +368,7 @@ li {
     margin-top: rem(120);
     font-family: futura-pt-bold, sans-serif;
     font-size: rem(80);
-    color: $main-color;
+    color: $main-color-text;
     text-align: left;
     letter-spacing: 4px;
     background-color: white;
@@ -845,7 +845,7 @@ li {
     padding: 10px 20px;
     font-weight: bold;
     color: white;
-    background-color: $main-color;
+    background-color: $main-color-text;
     border-radius: 10px;
     &:hover {
       opacity: $opacity;
