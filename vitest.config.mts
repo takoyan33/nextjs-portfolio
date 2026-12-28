@@ -71,6 +71,11 @@ export default defineConfig({
           ],
           setupFiles: "./setupTests.js",
           environment: "happy-dom",
+          environmentOptions: {
+            // APIモック（http://localhost:3001）と同一オリジンにし、happy-domのfetchが
+            // CORSプリフライト（OPTIONS）を送らないようにする（MSW 3は自動応答しない）
+            happyDOM: { url: "http://localhost:3001/" },
+          },
           pool: "threads",
           // Server Componentのテスト用設定
           server: {

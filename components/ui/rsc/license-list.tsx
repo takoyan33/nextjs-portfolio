@@ -16,27 +16,36 @@ export const LicenseList = async () => {
     logger.warn({ error }, "Licenses API is unavailable; using static fallback data")
   }
 
-  return (
-    <table className="license__table">
-      <tbody>
-        <tr>
-          <th className="license__table-th">日付</th>
-          <th className="license__table-th">資格名</th>
-        </tr>
-        {licenses.length === 0 && (
-          <tr>
-            <td className="license__table-td" colSpan={2}>
-              データはありません
-            </td>
-          </tr>
-        )}
-        {licenses.map((license) => (
-          <tr key={license.id} className="license__table-tr">
-            <td className="license__table-td">{license.date}</td>
-            <td className="license__table-td">{license.title}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+  // 左側（上）が最新になるよう、日付の新しい順に並べる
+  const sortedLicenses = [...licenses].sort(
+    (a, b) => parseLicenseDate(b.date) - parseLicenseDate(a.date),
   )
+
+  if (sortedLicenses.length === 0) {
+    return <p className="license__empty">データはありません</p>
+  }
+
+  return (
+    <ul className="license__list">
+      {sortedLicenses.map((license) => (
+        <li key={license.id} className="license__item">
+          <span className="license__date">{license.date}</span>
+          <span className="license__title">{license.title}</span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** "2026年11月" / "2023-01-01" 形式の日付を比較用の数値にする */
+const parseLicenseDate = (date: string): number => {
+  const japanese = date.match(/(\d{4})年(\d{1,2})月/)
+  if (japanese) {
+    return Number(japanese[1]) * 100 + Number(japanese[2])
+  }
+  const iso = date.match(/(\d{4})-(\d{1,2})/)
+  if (iso) {
+    return Number(iso[1]) * 100 + Number(iso[2])
+  }
+  return 0
 }

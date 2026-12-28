@@ -8,6 +8,13 @@ const config: NextConfig = {
   },
   reactStrictMode: true,
   reactCompiler: true,
+  turbopack: {
+    resolveAlias: {
+      // MSW 3の msw/browser は node 条件が null のため、SSR側の解決で失敗する。
+      // 実体ファイルへ直接向けて解決だけ通す（実行はクライアントの動的importのみ）。
+      "msw/browser": "./node_modules/msw/lib/browser/index.js",
+    },
+  },
   images: {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
@@ -30,7 +37,10 @@ const config: NextConfig = {
     "/*": ["./node_modules/newrelic/**/*"],
   },
 
-  serverExternalPackages: ["pino", "newrelic"],
+  // msw: MSW 3の msw/node をTurbopackのSSRチャンクにバンドルすると、
+  // モジュール評価時にpathへURLが渡りTypeErrorになる（dev:mockで発生）。
+  // 外部パッケージとしてNodeに直接読ませる。
+  serverExternalPackages: ["pino", "newrelic", "msw"],
 }
 
 export default config

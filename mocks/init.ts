@@ -4,7 +4,7 @@ import { worker } from "./browser"
 if (typeof window !== "undefined" || process.env.NEXT_PUBLIC_API_MOCKING === "true") {
   worker
     .start({
-      onUnhandledRequest: "bypass",
+      onUnhandledFrame: "bypass",
     })
     .then(() => {
       console.log("🚀 MSW (Mock Service Worker) が起動しました")

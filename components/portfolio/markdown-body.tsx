@@ -27,6 +27,50 @@ const createHeadingIdFactory = () => {
   }
 }
 
+/**
+ * Neon登録時などに改行が失われ、Markdownが1行に潰れた本文を復元する。
+ *
+ * 改行が空白に潰れた本文では、段落の区切りが空白2つ以上、見出しや
+ * リスト項目の区切りが空白1つになっていることが多い。その形を検出した
+ * ときだけブロック境界に改行を戻す。通常の改行入りMarkdownはそのまま
+ * 返し、正規化済みの本文に再適用しても変わらない（冪等）。
+ */
+export const normalizePortfolioMarkdown = (body: string): string => {
+  const hasCollapsedBlockMarker =
+    /(?:^|\s)#{1,6}\s+\S/.test(body) ||
+    /(?:^|\s)-\s+\S/.test(body) ||
+    /!\[[^\]]*\]\([^)]*\)/.test(body)
+  const lineCount = body.split(/\r?\n/).filter((line) => line.trim()).length
+  const looksCollapsed =
+    hasCollapsedBlockMarker &&
+    lineCount <= 3 &&
+    (!body.includes("\n") || /\S {2,}#{1,6}\s/.test(body) || /\S {2,}-\s/.test(body))
+
+  if (!looksCollapsed) return body
+
+  return (
+    body
+      .replace(/\r\n?/g, "\n")
+      // 段落の区切り（空白2つ以上）を段落改行に戻す
+      .replace(/[ \t　]{2,}/g, "\n\n")
+      // 行中に埋もれた見出しの前で改行する
+      .replace(/([^\n])[ \t]+(#{1,6}[ \t]+)/g, "$1\n\n$2")
+      // 見出しの直後に続く本文・リストを次の行へ送る
+      .replace(/^(#{1,6}[ \t]+[^\n]*?)[ \t]+(?=-\s|!\[[^\]]*\]\()/gm, "$1\n\n")
+      // 画像の前後で段落を分ける
+      .replace(/([^\n])[ \t]+(!\[[^\]]*\]\([^)]*\))/g, "$1\n\n$2")
+      .replace(/(!\[[^\]]*\]\([^)]*\))[ \t]+(?=[^\n])/g, "$1\n\n")
+      // 文末に続くリストの開始位置で改行する
+      .replace(/([。：:])[ \t]+-[ \t]+(?=\S)/g, "$1\n\n- ")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim()
+      .split("\n")
+      // 1行に並んだリスト項目を1項目1行に戻す
+      .map((line) => (/^[ \t]*-[ \t]+/.test(line) ? line.replace(/[ \t]+-[ \t]+/g, "\n- ") : line))
+      .join("\n")
+  )
+}
+
 const removeInlineMarkdown = (text: string) =>
   text
     .replace(/!\[([^\]]*)\]\([^)]*\)/g, "$1")
@@ -38,7 +82,7 @@ export const extractPortfolioMarkdownHeadings = (body: string): PortfolioMarkdow
   const headings: PortfolioMarkdownHeading[] = []
   const nextHeadingId = createHeadingIdFactory()
   let fenceCharacter: "`" | "~" | null = null
-  const lines = body.split(/\r?\n/)
+  const lines = normalizePortfolioMarkdown(body).split(/\r?\n/)
 
   for (let index = 0; index < lines.length; index += 1) {
     const line = lines[index]
@@ -83,7 +127,8 @@ const isSafeUrl = (url: unknown): url is string =>
   (url.startsWith("https://") || url.startsWith("/") || url.startsWith("#"))
 
 export const PortfolioMarkdownBody = ({ body }: { body: string }) => {
-  const headings = extractPortfolioMarkdownHeadings(body)
+  const normalizedBody = normalizePortfolioMarkdown(body)
+  const headings = extractPortfolioMarkdownHeadings(normalizedBody)
   const nextFallbackHeadingId = createHeadingIdFactory()
   let headingIndex = 0
   const createHeading = (Tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6") =>
@@ -126,7 +171,7 @@ export const PortfolioMarkdownBody = ({ body }: { body: string }) => {
             ) : null,
         }}
       >
-        {body}
+        {normalizedBody}
       </ReactMarkdown>
     </div>
   )
