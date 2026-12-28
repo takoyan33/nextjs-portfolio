@@ -5,6 +5,8 @@ import React from "react"
 import { TransitionLink } from "@/components/ui/transition-link"
 import { formatDate } from "@/hooks/date"
 
+const MAX_VISIBLE_TAGS = 3
+
 interface PortfolioItemProps {
   portfolio_id: number
   portfolio_name: string
@@ -32,6 +34,9 @@ const PortfolioItem = ({
     e.currentTarget.src = "/images/dummy-image.jpg"
   }
 
+  const visibleTags = portfolio_tag.slice(0, MAX_VISIBLE_TAGS)
+  const hiddenTagCount = portfolio_tag.length - visibleTags.length
+
   return (
     <article className="portfolio__List-item portfolioItem">
       <TransitionLink
@@ -56,12 +61,20 @@ const PortfolioItem = ({
             {formatDate(portfolio_date)}
           </time>
           <h3 className="portfolioItem__title">{parse(portfolio_name)}</h3>
-          <ul className="portfolioItem__container">
-            {portfolio_tag.map((tag) => (
-              <li className="portfolioItem__tag" key={tag}>
+          <ul className="portfolioItem__container" title={portfolio_tag.join(" / ")}>
+            {visibleTags.map((tag, index) => (
+              <li className="portfolioItem__tag" key={`${tag}-${index}`}>
                 #{tag}
               </li>
             ))}
+            {hiddenTagCount > 0 && (
+              <li
+                className="portfolioItem__tag portfolioItem__tag--ellipsis"
+                aria-label={`他${hiddenTagCount}件のタグ`}
+              >
+                ...
+              </li>
+            )}
           </ul>
         </div>
       </TransitionLink>

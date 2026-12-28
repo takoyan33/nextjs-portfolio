@@ -57,7 +57,6 @@
   justify-content: space-between;
   width: 100%;
   margin: rem(10) auto;
-  -webkit-box-pack: center;
   -ms-flex-pack: center;
   &-item {
     width: 50%;
@@ -233,7 +232,6 @@
     gap: rem(10) 0;
     width: 100%;
     margin: rem(10) auto;
-    -webkit-box-pack: center;
     -ms-flex-pack: center;
     &-item {
       width: 100%;

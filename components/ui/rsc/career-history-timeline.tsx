@@ -19,7 +19,7 @@ export const CareerHistoryTimeline = async () => {
   }
 
   return (
-    <div className={styles.timeline}>
+    <div className={`${styles.timeline} ${styles.historyTimeline}`}>
       <dl>
         {histories.map((history) => (
           <Timeline

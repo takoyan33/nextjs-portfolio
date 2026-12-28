@@ -26,6 +26,22 @@ Object.defineProperty(window, "IntersectionObserver", {
   value: IntersectionObserverMock,
 })
 
+// matchMedia のモック（jsdomに無いため。Swiper 14がブレークポイント判定で使用）
+Object.defineProperty(window, "matchMedia", {
+  writable: true,
+  configurable: true,
+  value: vi.fn((query) => ({
+    matches: false,
+    media: query,
+    onchange: null,
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    dispatchEvent: vi.fn(),
+  })),
+})
+
 // next/navigation のモック
 vi.mock("next/navigation", () => ({
   useRouter: vi.fn(() => ({

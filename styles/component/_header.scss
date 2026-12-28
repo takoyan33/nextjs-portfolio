@@ -131,10 +131,10 @@
     font-family: futura-pt-bold, sans-serif;
     font-size: 16px;
     background-color: #333333;
-    -webkit-transition: all 0.3s;
-    transition: all 0.3s;
     -webkit-transform: translateX(100vw);
     transform: translateX(100vw);
+    -webkit-transition: all 0.3s;
+    transition: all 0.3s;
   }
 
   .hamburger-btn {
@@ -158,10 +158,7 @@
     padding: 0;
     background-color: $main-white;
     -webkit-box-orient: vertical;
-    -webkit-box-direction: normal;
-    -webkit-box-pack: center;
     -ms-flex-pack: center;
-    -webkit-box-align: center;
     -ms-flex-align: center;
   }
 

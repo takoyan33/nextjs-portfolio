@@ -21,8 +21,10 @@ describe("CareerHistoryTimeline コンポーネント", () => {
     } as unknown as Response)
 
     const ui = await CareerHistoryTimeline()
-    render(ui)
+    const { container } = render(ui)
 
+    // 経歴専用の間隔調整クラスが付くこと（職歴には影響させない）
+    expect(container.firstElementChild?.className).toContain("historyTimeline")
     expect(await screen.findByText("大学卒業")).toBeVisible()
     expect(await screen.findByText("IT企業入社")).toBeVisible()
   })

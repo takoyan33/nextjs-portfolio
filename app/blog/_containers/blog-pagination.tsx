@@ -14,6 +14,7 @@ interface BlogPaginationProps {
 /**
  * ブログ一覧のページネーション（サーバーコンポーネント）
  * 前へ/次へボタンとページ番号リンクを表示する
+ * ページ切り替え時に先頭へスクロールしないよう scroll={false} を指定する
  */
 export default function BlogPagination({ currentPage, totalPages, basePath }: BlogPaginationProps) {
   if (totalPages <= 1) {
@@ -32,7 +33,11 @@ export default function BlogPagination({ currentPage, totalPages, basePath }: Bl
           {currentPage <= 1 ? (
             <span className={`${BLOG_PAGINATION_CLASS}__link--disabled`}>前へ</span>
           ) : (
-            <Link href={getPageHref(currentPage - 1)} className={`${BLOG_PAGINATION_CLASS}__link`}>
+            <Link
+              href={getPageHref(currentPage - 1)}
+              scroll={false}
+              className={`${BLOG_PAGINATION_CLASS}__link`}
+            >
               前へ
             </Link>
           )}
@@ -45,7 +50,11 @@ export default function BlogPagination({ currentPage, totalPages, basePath }: Bl
                 {page}
               </span>
             ) : (
-              <Link href={getPageHref(page)} className={`${BLOG_PAGINATION_CLASS}__link`}>
+              <Link
+                href={getPageHref(page)}
+                scroll={false}
+                className={`${BLOG_PAGINATION_CLASS}__link`}
+              >
                 {page}
               </Link>
             )}
@@ -56,7 +65,11 @@ export default function BlogPagination({ currentPage, totalPages, basePath }: Bl
           {currentPage >= totalPages ? (
             <span className={`${BLOG_PAGINATION_CLASS}__link--disabled`}>次へ</span>
           ) : (
-            <Link href={getPageHref(currentPage + 1)} className={`${BLOG_PAGINATION_CLASS}__link`}>
+            <Link
+              href={getPageHref(currentPage + 1)}
+              scroll={false}
+              className={`${BLOG_PAGINATION_CLASS}__link`}
+            >
               次へ
             </Link>
           )}

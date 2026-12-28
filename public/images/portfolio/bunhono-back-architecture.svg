@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" font-family="'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif">
+<rect width="1920" height="1080" fill="#ffffff"/>
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker>
+<marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+</defs>
+<text x="60" y="96" font-size="54" font-weight="700" fill="#111827">システムアーキテクチャ</text>
+<text x="62" y="138" font-size="26" fill="#4b5563">ECサイト向けREST API（bunhono-back / my-hono-api）</text>
+<line x1="1330" y1="72" x2="1395" y2="72" stroke="#1d4ed8" stroke-width="6"/>
+<text x="1410" y="80" font-size="24" fill="#111827">APIリクエスト</text>
+<line x1="1630" y1="72" x2="1695" y2="72" stroke="#c2410c" stroke-width="6"/>
+<text x="1710" y="80" font-size="24" fill="#111827">DBアクセス</text>
+
+<rect x="60" y="180" width="300" height="800" rx="18" fill="#f9fafb" stroke="#374151" stroke-width="3"/>
+<text x="210" y="558" font-size="36" font-weight="700" fill="#111827" text-anchor="middle">APIクライアント</text>
+<text x="210" y="603" font-size="25" fill="#4b5563" text-anchor="middle">ブラウザ / curl</text>
+<text x="210" y="643" font-size="23" fill="#4b5563" text-anchor="middle">商品閲覧・カート操作</text>
+
+<rect x="680" y="180" width="500" height="250" rx="18" fill="#eff6ff" stroke="#1d4ed8" stroke-width="3"/>
+<text x="930" y="263" font-size="38" font-weight="700" fill="#111827" text-anchor="middle">Cloudflare Workers</text>
+<text x="930" y="312" font-size="27" fill="#4b5563" text-anchor="middle">Hono + TypeScript</text>
+<text x="930" y="355" font-size="25" fill="#4b5563" text-anchor="middle">src/index.ts が入口</text>
+<text x="930" y="393" font-size="25" fill="#4b5563" text-anchor="middle">api/app.ts にルートを集約</text>
+
+<rect x="680" y="520" width="500" height="280" rx="18" fill="#fff7ed" stroke="#c2410c" stroke-width="3"/>
+<text x="930" y="598" font-size="36" font-weight="700" fill="#111827" text-anchor="middle">ルート（routes/**）</text>
+<text x="930" y="649" font-size="27" fill="#4b5563" text-anchor="middle">users / products</text>
+<text x="930" y="687" font-size="25" fill="#4b5563" text-anchor="middle">addresses / carts / healthcheck</text>
+<text x="930" y="737" font-size="25" fill="#4b5563" text-anchor="middle">入力検証・JSONレスポンス</text>
+
+<rect x="1330" y="180" width="530" height="620" rx="18" fill="#f0fdf4" stroke="#047857" stroke-width="3" stroke-dasharray="14 10"/>
+<text x="1595" y="242" font-size="30" font-weight="700" fill="#047857" text-anchor="middle">Cloudflare D1</text>
+<rect x="1375" y="275" width="440" height="295" rx="16" fill="#ffffff" stroke="#047857" stroke-width="3"/>
+<text x="1595" y="366" font-size="36" font-weight="700" fill="#111827" text-anchor="middle">D1（SQLite互換）</text>
+<text x="1595" y="422" font-size="27" fill="#4b5563" text-anchor="middle">env.DB バインディング</text>
+<text x="1595" y="465" font-size="25" fill="#4b5563" text-anchor="middle">SQLで読み書き</text>
+<text x="1595" y="518" font-size="23" fill="#4b5563" text-anchor="middle">DATABASE_URLは使わない</text>
+<text x="1595" y="634" font-size="24" fill="#4b5563" text-anchor="middle">users・addresses・products</text>
+<text x="1595" y="674" font-size="24" fill="#4b5563" text-anchor="middle">carts・cart_items ほか</text>
+<text x="1595" y="734" font-size="24" fill="#047857" text-anchor="middle">migrations/ でスキーマ管理</text>
+
+<rect x="680" y="860" width="1180" height="120" rx="16" fill="#f9fafb" stroke="#6b7280" stroke-width="3" stroke-dasharray="14 10"/>
+<text x="1270" y="910" font-size="28" font-weight="700" fill="#111827" text-anchor="middle">開発・デプロイ：Bun + Wrangler</text>
+<text x="1270" y="951" font-size="23" fill="#4b5563" text-anchor="middle">wrangler dev（ローカルD1）／ wrangler deploy ／ D1 migrations apply</text>
+
+<line x1="364" y1="305" x2="672" y2="305" stroke="#1d4ed8" stroke-width="4" marker-start="url(#ab)" marker-end="url(#ab)"/>
+<text x="518" y="277" font-size="25" font-weight="700" fill="#1d4ed8" text-anchor="middle">HTTPS</text>
+<text x="518" y="345" font-size="23" font-weight="700" fill="#1d4ed8" text-anchor="middle">REST・JSON</text>
+<line x1="930" y1="430" x2="930" y2="512" stroke="#c2410c" stroke-width="4" marker-end="url(#ao)"/>
+<text x="950" y="482" font-size="24" font-weight="700" fill="#c2410c">ルーティング</text>
+<line x1="1180" y1="660" x2="1322" y2="660" stroke="#c2410c" stroke-width="4" marker-end="url(#ao)"/>
+<text x="1253" y="623" font-size="23" font-weight="700" fill="#c2410c" text-anchor="middle">c.env.DB</text>
+<text x="1253" y="701" font-size="23" font-weight="700" fill="#c2410c" text-anchor="middle">SQL</text>
+
+<text x="960" y="1035" font-size="23" fill="#4b5563" text-anchor="middle">リクエストはCloudflareのエッジでWorkerに到達し、Honoのルートから env.DB 経由でD1にアクセスします。</text>
+</svg>
