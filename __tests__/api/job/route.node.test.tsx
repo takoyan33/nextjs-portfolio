@@ -50,7 +50,7 @@ describe("GET /api/jobs", () => {
     expect(data).toEqual(mockData)
     expect(mockFetch).toHaveBeenCalledWith(
       `${process.env.BASE_API_URL}api/v1/jobs`,
-      expect.objectContaining({ next: expect.objectContaining({ revalidate: 300 }) }),
+      expect.objectContaining({ next: expect.objectContaining({ revalidate: 43200 }) }),
     )
   })
 

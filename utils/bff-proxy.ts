@@ -20,7 +20,7 @@ const errorResponse = (status: number, body: Record<string, unknown>) =>
 /**
  * BFF GET の共通プロキシ。
  *
- * - 上流（Rails）への fetch を next.revalidate（300秒）+ タグでキャッシュし、
+ * - 上流（Rails）への fetch を next.revalidate（12時間=43200秒）+ タグでキャッシュし、
  *   毎回約1秒かかっていた往復を避ける。管理画面更新時はタグ失効で即時反映。
  * - 成功時は CDN 向け Cache-Control（s-maxage）を付ける。
  * - バックエンドのエラーはステータスを保持して返し、本文が

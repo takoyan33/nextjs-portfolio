@@ -160,7 +160,7 @@ describe("fetcher", () => {
     expect(fetchMock).toHaveBeenCalledWith(
       "https://example.test/api/skills/front/2",
       expect.objectContaining({
-        next: { revalidate: 300, tags: ["api:skills/front", "api:skills/front:2"] },
+        next: { revalidate: 43200, tags: ["api:skills/front", "api:skills/front:2"] },
       }),
     )
   })

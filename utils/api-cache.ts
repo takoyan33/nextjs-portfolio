@@ -3,10 +3,10 @@
  * バックエンドAPIのエラー形式判定。
  *
  * コンテンツの更新頻度は低いため、BFF の上流 fetch と
- * サーバーコンポーネントからの BFF 呼び出しの両方を 300 秒キャッシュし、
+ * サーバーコンポーネントからの BFF 呼び出しの両方を 12 時間（43200 秒）キャッシュし、
  * 管理画面での更新時にタグ（updateTag）+ パス（revalidatePath）で即時失効させる。
  */
-export const BFF_REVALIDATE_SECONDS = 300
+export const BFF_REVALIDATE_SECONDS = 43200
 
 /** BFF GET 成功レスポンスの Cache-Control（CDN向け。ブラウザは都度再検証） */
 export const BFF_CACHE_CONTROL = `public, max-age=0, s-maxage=${BFF_REVALIDATE_SECONDS}, stale-while-revalidate=${BFF_REVALIDATE_SECONDS}`

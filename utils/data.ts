@@ -33,7 +33,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
 /**
  * BFF 経由の GET キャッシュ設定。
  * 以前は force-cache（無期限）で編集が反映されなかったため、
- * 300 秒の revalidate + 管理画面更新時のタグ失効（utils/api-cache）に変更。
+ * 12 時間（43200 秒）の revalidate + 管理画面更新時のタグ失効（utils/api-cache）に変更。
  * タグは fetcher がパスから付与する。
  */
-export const CACHE_OPTIONS = { next: { revalidate: 300 } } as const
+export const CACHE_OPTIONS = { next: { revalidate: 43200 } } as const

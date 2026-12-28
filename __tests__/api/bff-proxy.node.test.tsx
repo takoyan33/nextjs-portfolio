@@ -32,7 +32,7 @@ describe("BFF GET プロキシ", () => {
     expect(mockFetch).toHaveBeenCalledWith(
       "http://localhost:3000/api/v1/histories",
       expect.objectContaining({
-        next: { revalidate: 300, tags: ["api:histories"] },
+        next: { revalidate: 43200, tags: ["api:histories"] },
       }),
     )
   })
@@ -48,7 +48,7 @@ describe("BFF GET プロキシ", () => {
     expect(mockFetch).toHaveBeenCalledWith(
       "http://localhost:3000/api/v1/histories/3/",
       expect.objectContaining({
-        next: { revalidate: 300, tags: ["api:histories", "api:histories:3"] },
+        next: { revalidate: 43200, tags: ["api:histories", "api:histories:3"] },
       }),
     )
   })
@@ -126,9 +126,9 @@ describe("全BFFルートのキャッシュ設定", () => {
     "@/app/api/skills/other/[id]/route",
   ]
 
-  test.each(routeModules)("%s は revalidate=300 で force-dynamic でない", async (path) => {
+  test.each(routeModules)("%s は revalidate=43200 で force-dynamic でない", async (path) => {
     const mod = (await import(/* @vite-ignore */ path)) as Record<string, unknown>
-    expect(mod.revalidate).toBe(300)
+    expect(mod.revalidate).toBe(43200)
     expect(mod.dynamic).toBeUndefined()
   })
 })

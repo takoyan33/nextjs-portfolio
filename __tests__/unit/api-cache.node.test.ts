@@ -10,9 +10,8 @@ import {
 } from "@/utils/api-cache"
 
 describe("api-cache", () => {
-  test("revalidate は 60〜300 秒の範囲", () => {
-    expect(BFF_REVALIDATE_SECONDS).toBeGreaterThanOrEqual(60)
-    expect(BFF_REVALIDATE_SECONDS).toBeLessThanOrEqual(300)
+  test("revalidate は 12 時間（43200 秒）", () => {
+    expect(BFF_REVALIDATE_SECONDS).toBe(43200)
     expect(BFF_CACHE_CONTROL).toContain(`s-maxage=${BFF_REVALIDATE_SECONDS}`)
   })
 
