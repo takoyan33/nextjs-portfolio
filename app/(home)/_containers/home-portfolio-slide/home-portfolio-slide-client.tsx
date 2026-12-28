@@ -26,6 +26,30 @@ export const HomePortfolioSlideClient = ({ portfolios }: Props) => {
   const [isBeginning, setIsBeginning] = useState(true)
   const [isEnd, setIsEnd] = useState(false)
 
+  const renderItem = (portfolio: PortfolioType) => (
+    <HomePortfolioSlideItem
+      portfolio_id={portfolio.id}
+      portfolio_name={portfolio.name}
+      portfolio_date={portfolio.date}
+      portfolio_tag={portfolio.tag}
+      portfolio_topImg={portfolio.topImg}
+    />
+  )
+
+  // PCのslidesPerView（3.5）以下の件数ではSwiperの幅計算でカードが
+  // 細く切れて表示されるため、スライドではなく中央寄せで並べる
+  if (portfolios.length <= 3) {
+    return (
+      <div className="portfolio-content-static">
+        {portfolios.map((portfolio) => (
+          <div className="portfolio-content-static__item" key={portfolio.id + portfolio.name}>
+            {renderItem(portfolio)}
+          </div>
+        ))}
+      </div>
+    )
+  }
+
   return (
     <div className="portfolio-content">
       <div className="prev-button">{!isBeginning && <ChevronLeft />}</div>
@@ -51,15 +75,7 @@ export const HomePortfolioSlideClient = ({ portfolios }: Props) => {
         }}
       >
         {portfolios.map((portfolio) => (
-          <SwiperSlide key={portfolio.id + portfolio.name}>
-            <HomePortfolioSlideItem
-              portfolio_id={portfolio.id}
-              portfolio_name={portfolio.name}
-              portfolio_date={portfolio.date}
-              portfolio_tag={portfolio.tag}
-              portfolio_topImg={portfolio.topImg}
-            />
-          </SwiperSlide>
+          <SwiperSlide key={portfolio.id + portfolio.name}>{renderItem(portfolio)}</SwiperSlide>
         ))}
       </Swiper>
 
