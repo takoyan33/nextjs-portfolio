@@ -26,4 +26,19 @@ describe("ContactFormの表示とバリデーション", () => {
     expect(screen.getByText("正しいメールアドレスを入力してください")).toBeVisible()
     expect(screen.getByText("問い合わせ内容は5文字以上必要です")).toBeVisible()
   })
+
+  test("エラーがaria属性とrole=alertで支援技術に伝わる", async () => {
+    render(<ContactForm />)
+    await userEvent.click(screen.getByRole("button", { name: "確認画面へ" }))
+
+    const nameInput = screen.getByLabelText(/名前/)
+    expect(nameInput).toHaveAttribute("aria-invalid", "true")
+    expect(nameInput).toHaveAttribute("aria-describedby", "name-error")
+    expect(nameInput).toHaveAttribute("autocomplete", "name")
+    expect(screen.getByText("名前は入力必須です")).toHaveAttribute("role", "alert")
+
+    const emailInput = screen.getByLabelText(/メールアドレス/)
+    expect(emailInput).toHaveAttribute("aria-invalid", "true")
+    expect(emailInput).toHaveAttribute("autocomplete", "email")
+  })
 })
