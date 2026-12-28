@@ -57,9 +57,12 @@ describe("JobTimeline", () => {
   })
 })
 
-test("異常系: fetchLicensesがエラーを投げた場合", async () => {
+test("異常系: fetchJobsがエラーを投げた場合は静的フォールバックを表示する", async () => {
   vi.mocked(fetchJobs).mockRejectedValueOnce(new Error("fetch failed"))
 
-  // 例外処理がない場合は try-catch で捕まえる
-  await expect(JobTimeline()).rejects.toThrow("fetch failed")
+  const ui = await JobTimeline()
+  render(ui)
+
+  // API失敗時は public/mock/api/jobs/index.json の内容を表示する
+  expect(await screen.findByText("JBA日本ビジネスアート株式会社 長期インターン")).toBeVisible()
 })

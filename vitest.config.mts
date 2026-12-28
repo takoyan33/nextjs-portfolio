@@ -58,12 +58,16 @@ export default defineConfig({
         extends: true,
         test: {
           name: "dom",
-          include: ["**/*.node.test.tsx"],
+          include: ["**/*.node.test.{ts,tsx}"],
           exclude: [
             "**/node_modules/**",
             "__tests__/api/**/*.node.test.tsx",
             "__tests__/integration/proxy.node.test.tsx",
             "__tests__/unit/fetcher.node.test.tsx",
+            "__tests__/unit/date.node.test.ts",
+            "__tests__/unit/site-config.node.test.ts",
+            "__tests__/unit/zenn.node.test.ts",
+            "__tests__/hooks/cookie-action.node.test.ts",
           ],
           setupFiles: "./setupTests.js",
           environment: "happy-dom",
@@ -80,11 +84,15 @@ export default defineConfig({
         extends: true,
         test: {
           name: "node",
-          // DOM不要な純ロジック（APIルート・proxy・fetcher）はhappy-domを使わずnode環境で実行する
+          // DOM不要な純ロジック（APIルート・proxy・fetcher・日付・設定・Zenn取得・cookie）はhappy-domを使わずnode環境で実行する
           include: [
             "__tests__/api/**/*.node.test.tsx",
             "__tests__/integration/proxy.node.test.tsx",
             "__tests__/unit/fetcher.node.test.tsx",
+            "__tests__/unit/date.node.test.ts",
+            "__tests__/unit/site-config.node.test.ts",
+            "__tests__/unit/zenn.node.test.ts",
+            "__tests__/hooks/cookie-action.node.test.ts",
           ],
           environment: "node",
           setupFiles: "./setupTests.node.ts",

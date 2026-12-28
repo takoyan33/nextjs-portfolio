@@ -605,6 +605,20 @@ li {
   margin: 50px 0;
 }
 
+// 件数が少ないとき（3件以下）の静的表示
+.portfolio-content-static {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+  margin: 50px 0;
+
+  &__item {
+    flex: 0 1 280px;
+    min-width: 0;
+  }
+}
+
 .prev-button {
   left: rem(-30);
 }
@@ -629,6 +643,14 @@ li {
 
     .swiper-horizontal {
       width: 100%;
+    }
+  }
+  .portfolio-content-static {
+    gap: 20px;
+    margin-block: 20px;
+
+    &__item {
+      flex-basis: min(320px, 100%);
     }
   }
   .prev-button,
