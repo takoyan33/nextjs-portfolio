@@ -38,13 +38,14 @@ yarn-error.log*
 node_modules/
 /test-results/
 /playwright-report/
-/blob-report/
-/playwright/.cache/
-/playwright/.auth/
+blob-report/
+playwright/.cache/
+playwright/.auth/
 
 storybook-static
 .playwright-mcp/
 next-env.d.ts
 ai-output/
 .vitest/
+.vitest-attachments/
 dev_server.log
