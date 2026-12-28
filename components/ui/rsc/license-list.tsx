@@ -16,27 +16,19 @@ export const LicenseList = async () => {
     logger.warn({ error }, "Licenses API is unavailable; using static fallback data")
   }
 
+  if (licenses.length === 0) {
+    return <p className="license__empty">データはありません</p>
+  }
+
   return (
-    <table className="license__table">
-      <tbody>
-        <tr>
-          <th className="license__table-th">日付</th>
-          <th className="license__table-th">資格名</th>
-        </tr>
-        {licenses.length === 0 && (
-          <tr>
-            <td className="license__table-td" colSpan={2}>
-              データはありません
-            </td>
-          </tr>
-        )}
-        {licenses.map((license) => (
-          <tr key={license.id} className="license__table-tr">
-            <td className="license__table-td">{license.date}</td>
-            <td className="license__table-td">{license.title}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <ul className="license__list">
+      {licenses.map((license) => (
+        <li key={license.id} className="license__item">
+          <span className="license__date">{license.date}</span>
+          <span className="license__title">{license.title}</span>
+          {license.title.includes("AWS") && <span className="license__badge">AWS</span>}
+        </li>
+      ))}
+    </ul>
   )
 }

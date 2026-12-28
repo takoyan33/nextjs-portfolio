@@ -27,6 +27,9 @@ describe("LicenseList", () => {
 
     expect(await screen.findByText("AWS認定デベロッパー")).toBeVisible()
     expect(await screen.findByText("AWS認定SysOpsアドミニストレーター")).toBeVisible()
+    expect(screen.getByText("2023-01-01")).toBeVisible()
+    // AWS系資格にはバッジが付く
+    expect(screen.getAllByText("AWS")).toHaveLength(2)
   })
 
   test("異常系: データが空の場合は資格が表示されない", async () => {

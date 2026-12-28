@@ -51,37 +51,114 @@
 
 // Aboutページ 資格
 .license {
-  ul {
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: rem(16);
+    padding: 0;
+    margin-top: rem(24);
     text-align: left;
+    list-style: none;
   }
-  &__table {
-    margin-top: rem(20);
-    font-size: rem(18);
 
-    &-td {
-      padding: rem(10);
-      text-align: left;
-      @include body-text;
+  &__item {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: rem(8) rem(12);
+    align-items: center;
+    padding: rem(18) rem(20) rem(18) rem(24);
+    overflow: hidden;
+    background-color: $main-white;
+    border: 1px solid #e6ebf2;
+    border-radius: rem(12);
+    box-shadow: 0 rem(2) rem(10) rgb(39 39 39 / 4%);
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease,
+      border-color 0.25s ease;
+
+    // 左端のアクセントライン
+    &::before {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: rem(4);
+      content: "";
+      background: linear-gradient(180deg, $main-color, #9cc2ff);
+    }
+
+    &:hover {
+      border-color: #c9dcff;
+      box-shadow: 0 rem(8) rem(24) rgb(68 133 255 / 14%);
+      transform: translateY(rem(-3));
+    }
+  }
+
+  &__date {
+    flex-shrink: 0;
+    padding: rem(3) rem(12);
+    font-size: rem(13);
+    font-weight: 700;
+    color: $main-color;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    background-color: #eef4ff;
+    border-radius: rem(999);
+  }
+
+  &__title {
+    font-size: rem(16);
+    font-weight: 700;
+    line-height: 1.5;
+    color: $black;
+    letter-spacing: 0.04em;
+  }
+
+  &__badge {
+    flex-shrink: 0;
+    padding: rem(2) rem(8);
+    font-size: rem(11);
+    font-weight: 700;
+    color: #b25e09;
+    letter-spacing: 0.08em;
+    background-color: #fff3e0;
+    border: 1px solid #ffd9a8;
+    border-radius: rem(999);
+  }
+
+  &__empty {
+    margin-top: rem(20);
+    text-align: left;
+    @include body-text;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .license__item {
+    transition: none;
+
+    &:hover {
+      transform: none;
     }
   }
 }
 
 /* モバイル対応 */
-@media (max-width: 500px) {
+@media (max-width: 768px) {
   .license {
-    ul {
-      text-align: left;
+    &__list {
+      grid-template-columns: 1fr;
+      gap: rem(12);
     }
-    &__table {
-      margin-top: rem(20);
-      font-size: rem(18);
 
-      &-td {
-        padding: rem(10);
-        padding-left: 0;
-        text-align: left;
-        @include body-text;
-      }
+    &__item {
+      padding: rem(14) rem(16) rem(14) rem(20);
+    }
+
+    &__title {
+      font-size: rem(15);
     }
   }
 }
