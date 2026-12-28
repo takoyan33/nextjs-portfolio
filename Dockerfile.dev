@@ -1,5 +1,5 @@
 # Node.js 公式イメージをベースに使用
-FROM node:20-alpine
+FROM node:24-alpine
 
 # アプリケーション用ディレクトリを作成
 WORKDIR /usr/src/app

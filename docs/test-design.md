@@ -72,7 +72,7 @@ playwright.config.ts  # E2E設定
 | TypeScript                                   | ^5.9.3（PR #240で7へ）      | 型チェック。`strict: true`（PR #238で有効化）                            |
 | oxlint / oxfmt                               | ^1.46.0 / ^0.33.0           | Lint（警告0を強制）とフォーマット                                        |
 | stylelint                                    | ^16.8.2（PR #240で18へ）    | SCSSのLint                                                               |
-| Node.js                                      | 24.x（CI）/ engines >=22    | 実行環境。Vitest 5 の要件（^22.12 \|\| ^24 \|\| >=26）を満たす           |
+| Node.js                                      | 24.x（CI / engines / .nvmrc）    | 実行環境。Vitest 5 の要件（^22.12 \|\| ^24 \|\| >=26）を満たす           |
 | pnpm                                         | 10.0.0                      | パッケージマネージャ                                                     |
 
 補足:
