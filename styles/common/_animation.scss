@@ -11,8 +11,8 @@
 
 .title span {
   display: block;
-  transition: transform cubic-bezier(0.215, 0.61, 0.355, 1) 0.5s;
   transform: translate(0, 105%);
+  transition: transform cubic-bezier(0.215, 0.61, 0.355, 1) 0.5s;
 }
 
 .title.-visible span {
@@ -169,7 +169,7 @@ body {
 
 .page-transition {
   background-color: #ffffff;
-  filter: blur(12px);
   opacity: 0;
+  filter: blur(12px);
   transform: translateY(20px);
 }

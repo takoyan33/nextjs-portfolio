@@ -17,11 +17,11 @@ html {
 
 body {
   margin: 0;
+  scroll-behavior: smooth;
   font-family: noto-sans-cjk-jp, sans-serif;
   font-size: 16px;
   color: $black;
   letter-spacing: 0.1em;
-  scroll-behavior: smooth;
 
   &.modal-open {
     overflow: hidden;
@@ -289,9 +289,9 @@ li {
       height: 100%;
       content: "";
       background: $main-color;
-      transition: 0.2s cubic-bezier(0.45, 0, 0.55, 1);
       transform: scale(0, 1);
       transform-origin: left top;
+      transition: 0.2s cubic-bezier(0.45, 0, 0.55, 1);
     }
 
     &:hover {
@@ -1130,10 +1130,10 @@ li {
 /* 下からフェードイン */
 .fade-in {
   opacity: 0;
+  transform: translateY(20px);
   transition:
     opacity 0.5s ease-in-out,
     transform 0.5s ease-in-out;
-  transform: translateY(20px);
 }
 
 .is-visible {

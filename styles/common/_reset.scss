@@ -11,10 +11,10 @@
 }
 
 :where(html) {
+  scrollbar-gutter: stable;
   line-height: 1.5;
   tab-size: 2;
   color-scheme: light;
-  scrollbar-gutter: stable;
   -webkit-text-size-adjust: none;
   interpolate-size: allow-keywords;
 }
@@ -44,8 +44,8 @@
   font-variation-settings: inherit;
   font-feature-settings: inherit;
   color: inherit;
-  letter-spacing: inherit;
   word-spacing: inherit;
+  letter-spacing: inherit;
 }
 
 :where(textarea) {
@@ -121,8 +121,8 @@
   width: 1px !important;
   height: 1px !important;
   overflow: hidden !important;
-  clip-path: inset(50%) !important;
   white-space: nowrap !important;
   user-select: none !important;
   border: 0 !important;
+  clip-path: inset(50%) !important;
 }

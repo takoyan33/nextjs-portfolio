@@ -14,10 +14,10 @@
     right: 15px;
     width: 10px;
     height: 7px;
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
     pointer-events: none;
     content: "";
     background-color: $grey;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
   }
 
   select {
