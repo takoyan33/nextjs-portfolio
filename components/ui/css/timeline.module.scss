@@ -36,6 +36,15 @@
       text-align: left;
     }
   }
+
+  // 経歴は職歴より本文が短いため、マーカー同士の間隔を詰める
+  &.historyTimeline {
+    dl {
+      dd {
+        padding-bottom: 24px;
+      }
+    }
+  }
 }
 
 @include mixin.sp {
@@ -60,6 +69,14 @@
       }
       dt {
         padding-left: 0;
+      }
+    }
+
+    &.historyTimeline {
+      dl {
+        dd {
+          padding-bottom: rem(12);
+        }
       }
     }
   }
