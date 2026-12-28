@@ -42,7 +42,7 @@ export const Footer = () => {
           <TransitionLink href={PATH.INDEX}>
             <img
               src="/images/common/logo.svg"
-              alt="ポートフォリオ画像"
+              alt="To You Design"
               className="footer__logo"
               loading="lazy"
             />

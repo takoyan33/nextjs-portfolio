@@ -92,7 +92,7 @@ const EditDetail = ({ portfolio }: { portfolio: PortfolioType }) => {
             </div>
             <div className="form-box">
               <CommonLabel text="ポートフォリオトップ画像" id="portfolioTopImage" />
-              <img src={portfolio?.topImg} alt="Current Top" className="mb-2" />
+              <img src={portfolio?.topImg} alt="現在のトップ画像" className="mb-2" />
             </div>
             <div className="form-box">
               <CommonLabel text="ポートフォリオフロントURL" id="portfolioFront_url" required />
@@ -174,7 +174,7 @@ const EditDetail = ({ portfolio }: { portfolio: PortfolioType }) => {
             </div>
             <div className="form-box">
               <CommonLabel text="ポートフォリオ説明画像" id="aboutImg" />
-              <img src={portfolio?.aboutImg} alt="Current Feature" className="mb-2" />
+              <img src={portfolio?.aboutImg} alt="現在の概要画像" className="mb-2" />
             </div>
             <div className="form-box">
               <CommonLabel text="ポートフォリオ説明（旧形式）" id="portfolioAbout" />
@@ -196,7 +196,7 @@ const EditDetail = ({ portfolio }: { portfolio: PortfolioType }) => {
             </div>
             <div className="form-box">
               <CommonLabel text="ポートフォリオ機能画像" id="portfolioFeaturesImage" />
-              <img src={portfolio?.functionImg} alt="Current Feature" className="mb-2" />
+              <img src={portfolio?.functionImg} alt="現在の機能一覧画像" className="mb-2" />
             </div>
             <div className="form-box">
               <CommonLabel text="ポートフォリオアピール（旧形式）" id="portfolioAppeal" />
@@ -209,7 +209,7 @@ const EditDetail = ({ portfolio }: { portfolio: PortfolioType }) => {
             </div>
             <div className="form-box">
               <CommonLabel text="ポートフォリオアピール画像" id="portfolioAppealImage" />
-              <img src={portfolio?.appealImg} alt="Current Appeal" className="mb-2" />
+              <img src={portfolio?.appealImg} alt="現在のアピール画像" className="mb-2" />
             </div>
             <div className="form-box">
               <CommonLabel text="ポートフォリオフロントスキル" id="portfolioFront_skill" required />

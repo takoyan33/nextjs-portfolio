@@ -50,7 +50,7 @@ export const Header = () => {
               <TransitionLink href={PATH.INDEX}>
                 <Image
                   src="/images/common/logo.svg"
-                  alt="ポートフォリオ画像"
+                  alt="To You Design"
                   priority
                   width={180}
                   height={50}
