@@ -10,6 +10,7 @@ import { GoogleAnalytics } from "@/components/layout/GoogleAnalytics"
 import { MockProvider } from "@/components/msw/MockProvider"
 import "@/styles/globals.scss"
 import { Clarity } from "@/utils/clarity"
+import { siteJsonLd } from "@/utils/json-ld"
 import { siteConfig } from "@/utils/site"
 
 export const metadata: Metadata = {
@@ -56,6 +57,10 @@ const RootLayout = async ({ children }: { children: React.ReactNode }) => {
       <head>
         <link rel="preconnect" href="https://y.clarity.ms" />
         <link rel="preconnect" href="https://www.clarity.ms" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
+        />
         {/* <script src="https://unpkg.com/react-scan/dist/auto.global.js" /> */}
         {process.env.NEXT_PUBLIC_NODE_ENV === "production" && (
           <>

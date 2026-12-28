@@ -138,7 +138,10 @@ describe("PortfolioDetail 入稿データ", () => {
       />,
     )
 
-    expect(document.querySelector("script")).not.toBeInTheDocument()
+    // JSON-LD以外のscript要素が入稿データから生成されないこと
+    expect(
+      document.querySelector('script:not([type="application/ld+json"])'),
+    ).not.toBeInTheDocument()
     expect(screen.queryByRole("link", { name: "危険なリンク" })).not.toBeInTheDocument()
     expect(screen.getByText("危険なリンク")).toBeVisible()
   })
