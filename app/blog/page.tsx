@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import { unstable_noStore as noStore } from "next/cache"
 
 import BlogPagination from "@/app/blog/_containers/blog-pagination"
 import ZennArticleItem from "@/app/blog/_containers/zenn-article-item"
@@ -15,9 +14,6 @@ export const metadata: Metadata = {
   title: "To You Design - Blog",
 }
 
-/** リロードごとにおすすめ記事をランダム表示する */
-export const dynamic = "force-dynamic"
-
 /** 1ページあたりの記事数 */
 const ARTICLES_PER_PAGE = 9
 
@@ -29,11 +25,9 @@ interface BlogPageProps {
 }
 
 const Blog = async ({ searchParams }: BlogPageProps) => {
-  noStore()
-
   const { page: pageParam } = await searchParams
   const currentPage = Math.max(1, parseInt(String(pageParam || "1"), 10) || 1)
-  const articles = await fetchZennArticles({ cache: "no-store" })
+  const articles = await fetchZennArticles({ revalidate: 3600 })
   const recommendedArticles = pickRandomArticles(articles, RECOMMENDED_COUNT)
 
   const totalPages = Math.max(1, Math.ceil(articles.length / ARTICLES_PER_PAGE))

@@ -24,7 +24,7 @@ export const SkillElement = ({ name, rank, icon, about, tag }: SkillProps) => {
         <div className="skill__svg">
           <Image
             src={icon}
-            alt="skill画像"
+            alt={`${name}のアイコン`}
             fill
             className="skill__svg"
             sizes="(max-width: 1024px) 50px, 60px"

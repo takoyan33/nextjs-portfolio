@@ -32,7 +32,7 @@ export const HomeAboutSection = async () => {
                 <div className="about_img">
                   <Image
                     src="/images/myphoto.png"
-                    alt="プロフィール画像"
+                    alt="阿部舜平のプロフィール写真"
                     fill
                     sizes="(min-width: 768px) 50vw, 100vw"
                   />

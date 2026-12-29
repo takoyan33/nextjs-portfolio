@@ -8,14 +8,17 @@ export const ZENN_API_URL = `https://zenn.dev/api/articles?username=${ZENN_USERN
 /**
  * Zennの記事一覧を取得し、新しい順にソートして返す
  */
-export const fetchZennArticles = async (options?: { cache?: RequestCache }): Promise<Zenn[]> => {
+export const fetchZennArticles = async (options?: {
+  cache?: RequestCache
+  revalidate?: number
+}): Promise<Zenn[]> => {
   try {
     logger.info("Fetching Zenn articles")
     const response = await fetch(
       ZENN_API_URL,
       options?.cache === "no-store"
         ? { cache: "no-store" }
-        : { next: { revalidate: 60 * 60 * 24 * 30 } },
+        : { next: { revalidate: options?.revalidate ?? 60 * 60 * 24 * 30 } },
     )
 
     if (!response.ok) {

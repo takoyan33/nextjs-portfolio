@@ -94,6 +94,15 @@ describe("fetchZennArticles", () => {
     expect(fetchMock).toHaveBeenCalledWith(ZENN_API_URL, { cache: "no-store" })
   })
 
+  it("revalidateを指定するとその秒数でキャッシュする", async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(new Response(JSON.stringify({ articles: [] }), { status: 200 }))
+
+    await fetchZennArticles({ revalidate: 3600 })
+    expect(fetchMock).toHaveBeenCalledWith(ZENN_API_URL, { next: { revalidate: 3600 } })
+  })
+
   it("liked_countが欠けている記事は0にフォールバックする", async () => {
     const { liked_count: _omit, ...withoutLikes } = article(1, "2026-01-01T00:00:00.000Z")
     vi.spyOn(globalThis, "fetch").mockResolvedValue(

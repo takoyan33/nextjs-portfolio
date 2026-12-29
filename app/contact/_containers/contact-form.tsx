@@ -130,13 +130,18 @@ export const ContactForm = () => {
             type="text"
             id="name"
             placeholder="山田 太郎"
+            autoComplete="name"
+            aria-invalid={errors.name ? true : undefined}
+            aria-describedby={errors.name ? "name-error" : undefined}
             className={`form-box-textarea${errors.name ? " form-box-textarea-error" : ""}`}
             {...register("name", { required: "名前を入力してください" })}
             required
           />
           <div />
           {errors.name && typeof errors.name.message === "string" && (
-            <p className="form-box-error">{errors.name.message}</p>
+            <p className="form-box-error" id="name-error" role="alert">
+              {errors.name.message}
+            </p>
           )}
         </div>
 
@@ -146,13 +151,18 @@ export const ContactForm = () => {
             type="email"
             id="email"
             placeholder="sample@email.com"
+            autoComplete="email"
+            aria-invalid={errors.email ? true : undefined}
+            aria-describedby={errors.email ? "email-error" : undefined}
             className={`form-box-textarea${errors.email ? " form-box-textarea-error" : ""}`}
             {...register("email", { required: "emailを入力してください" })}
             required
           />
           <div />
           {errors.email && typeof errors.email.message === "string" && (
-            <p className="form-box-error">{errors.email.message}</p>
+            <p className="form-box-error" id="email-error" role="alert">
+              {errors.email.message}
+            </p>
           )}
         </div>
 
@@ -166,11 +176,15 @@ export const ContactForm = () => {
             })}
             rows={5}
             placeholder="お問い合わせ"
+            aria-invalid={errors.message ? true : undefined}
+            aria-describedby={errors.message ? "message-error" : undefined}
             required
           />
           <div />
           {errors.message && typeof errors.message.message === "string" && (
-            <p className="form-box-error">{errors.message.message}</p>
+            <p className="form-box-error" id="message-error" role="alert">
+              {errors.message.message}
+            </p>
           )}
         </div>
 

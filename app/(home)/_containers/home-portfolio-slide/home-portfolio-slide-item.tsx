@@ -39,7 +39,7 @@ const HomePortfolioSlideItem: React.FC<PortfolioItemProps> = ({
       <div className={styles.SlideItem__img}>
         <Image
           src={portfolio_topImg}
-          alt="ポートフォリオ画像"
+          alt={`${portfolio_name}のサムネイル画像`}
           fill
           sizes="(max-width: 500px) 252px, (max-width: 1024px) 192px, 250px"
           quality={60}

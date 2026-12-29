@@ -168,7 +168,7 @@ export const PortfolioDetail = ({ portfolio }: PortfolioDetailProps) => {
                   height={900}
                   sizes="(max-width: 767px) 90vw, 50vw"
                   priority
-                  alt="ポートフォリオのトップ画像"
+                  alt={`${portfolio.name}のトップ画像`}
                 />
               )}
             </button>
@@ -191,7 +191,7 @@ export const PortfolioDetail = ({ portfolio }: PortfolioDetailProps) => {
                     <Image
                       src={portfolio.aboutImg}
                       className="portfolioDetail__element-img"
-                      alt="ポートフォリオの概要画像"
+                      alt={`${portfolio.name}の概要画像`}
                       width={1600}
                       height={900}
                       sizes="(max-width: 767px) 90vw, 50vw"
@@ -216,7 +216,7 @@ export const PortfolioDetail = ({ portfolio }: PortfolioDetailProps) => {
                     <Image
                       src={portfolio.functionImg}
                       className="portfolioDetail__element-img"
-                      alt="ポートフォリオの機能一覧画像"
+                      alt={`${portfolio.name}の機能一覧画像`}
                       width={1600}
                       height={900}
                       sizes="(max-width: 767px) 90vw, 50vw"
@@ -241,7 +241,7 @@ export const PortfolioDetail = ({ portfolio }: PortfolioDetailProps) => {
                     <Image
                       src={portfolio.appealImg}
                       className="portfolioDetail__element-img"
-                      alt="ポートフォリオのアピール画像"
+                      alt={`${portfolio.name}のアピール画像`}
                       width={1600}
                       height={900}
                       sizes="(max-width: 767px) 90vw, 50vw"
