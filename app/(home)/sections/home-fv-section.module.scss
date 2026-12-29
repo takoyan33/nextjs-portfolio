@@ -14,7 +14,7 @@
 .text {
   position: relative;
   z-index: 2;
-  max-width: 52%;
+  max-width: 48%;
   padding-left: 7%;
 }
 
@@ -54,13 +54,14 @@
   background-color: $main-color;
 }
 
-// 3Dモデルは右側に大きめに配置（モデル自体は現行のまま）
+// 3Dモデルは右側に大きく配置し、テキストとの間隔を詰める
+// （枠を画面外へ少しはみ出させて拡大。fv の overflow: hidden で切れる）
 .model {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 55%;
-  height: 100%;
+  top: -8%;
+  right: -6%;
+  width: 70%;
+  height: 116%;
 
   // ThreeModel の .canvas を枠いっぱいに広げる
   > div {
@@ -74,7 +75,7 @@
   }
 
   .text {
-    max-width: 58%;
+    max-width: 50%;
     padding-left: 6%;
   }
 
@@ -87,7 +88,8 @@
   }
 
   .model {
-    width: 58%;
+    right: -8%;
+    width: 72%;
   }
 }
 
@@ -120,12 +122,14 @@
     font-size: rem(18);
   }
 
+  // SPでもモデルを大きくし、テキストとの縦の間隔を詰める
   .model {
     position: relative;
+    left: -8%;
     flex: 1;
-    width: 100%;
-    min-height: rem(300);
-    padding-bottom: rem(72);
-    margin-top: rem(8);
+    width: 116%;
+    min-height: rem(340);
+    padding-bottom: rem(24);
+    margin-top: 0;
   }
 }
