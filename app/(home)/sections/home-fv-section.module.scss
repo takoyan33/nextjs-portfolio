@@ -68,27 +68,6 @@
   }
 }
 
-.scroll {
-  position: absolute;
-  bottom: rem(24);
-  // 3Dモデル（右55%）と重ならないよう左側のテキスト開始位置に揃える
-  left: 7%;
-  z-index: 2;
-  font-size: rem(11);
-  color: $grey;
-  text-align: center;
-  letter-spacing: 0.3em;
-
-  &::after {
-    display: block;
-    width: 1px;
-    height: rem(44);
-    margin: rem(8) auto 0;
-    content: "";
-    background: linear-gradient($main-color, transparent);
-  }
-}
-
 @include mixin.tab {
   .fv {
     min-height: rem(560);
@@ -148,11 +127,5 @@
     min-height: rem(300);
     padding-bottom: rem(72);
     margin-top: rem(8);
-  }
-
-  // SPでもモデルと重ならないよう左端に置き、下部余白内に収める
-  .scroll {
-    bottom: rem(12);
-    left: 8%;
   }
 }

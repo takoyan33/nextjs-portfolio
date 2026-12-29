@@ -20,9 +20,6 @@ export const HomeFvSection = () => {
       <div className={styles.model}>
         <ThreeModel />
       </div>
-      <p className={styles.scroll} aria-hidden="true">
-        SCROLL
-      </p>
     </section>
   )
 }

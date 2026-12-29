@@ -19,6 +19,7 @@ describe("HomeFvSection（A案）", () => {
     expect(screen.getByRole("heading", { name: "Portfolio" })).toBeVisible()
     expect(screen.queryByText("阿部 舜平")).not.toBeInTheDocument()
     expect(screen.queryByText("React / Next.js / Vue / Nuxt.js")).not.toBeInTheDocument()
+    expect(screen.queryByText("SCROLL")).not.toBeInTheDocument()
     expect(screen.getByTestId("three-model")).toBeInTheDocument()
   })
 })
