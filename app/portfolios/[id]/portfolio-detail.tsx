@@ -373,7 +373,7 @@ export const PortfolioDetail = ({ portfolio }: PortfolioDetailProps) => {
           )}
           {portfolio.front_github && (
             <div className="portfolioDetail__element-text">
-              <h3 className="portfolioDetail__element-subtitle">Github</h3>
+              <h3 className="portfolioDetail__element-subtitle">GitHub</h3>
               <Link
                 href={portfolio.front_github}
                 className="portfolioDetail__element-link"
@@ -403,7 +403,7 @@ export const PortfolioDetail = ({ portfolio }: PortfolioDetailProps) => {
           )}
           {portfolio.back_github && (
             <div className="portfolioDetail__element-text">
-              <h3 className="portfolioDetail__element-subtitle">バックエンドGithub</h3>
+              <h3 className="portfolioDetail__element-subtitle">バックエンドGitHub</h3>
               <Link
                 href={portfolio.back_github}
                 className="portfolioDetail__element-link"

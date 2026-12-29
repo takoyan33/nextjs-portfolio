@@ -108,7 +108,7 @@ export default function Home() {
                 <h3 className="contact__box-title">CONTACT</h3>
                 <p className="contact__box-text">お問い合わせ</p>
                 <LinkButton
-                  text="お問い合せフォームへ"
+                  text="お問い合わせフォームへ"
                   link={PATH.CONTACT}
                   gtmEventCategory="home_contact"
                   gtmEventAction="click_more_contact"
