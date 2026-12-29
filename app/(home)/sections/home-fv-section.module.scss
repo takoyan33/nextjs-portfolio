@@ -58,10 +58,10 @@
 // （枠を画面外へ少しはみ出させて拡大。fv の overflow: hidden で切れる）
 .model {
   position: absolute;
-  top: -8%;
-  right: -6%;
-  width: 70%;
-  height: 116%;
+  top: -16%;
+  right: -10%;
+  width: 82%;
+  height: 132%;
 
   // ThreeModel の .canvas を枠いっぱいに広げる
   > div {
@@ -88,8 +88,8 @@
   }
 
   .model {
-    right: -8%;
-    width: 72%;
+    right: -12%;
+    width: 84%;
   }
 }
 
@@ -126,10 +126,10 @@
   // （canvas内の余白分、負マージンでモデルを引き上げる。テキストはz-indexで前面）
   .model {
     position: relative;
-    left: -8%;
+    left: -16%;
     flex: 1;
-    width: 116%;
-    min-height: rem(320);
+    width: 132%;
+    min-height: rem(360);
     padding-bottom: 0;
     margin-top: rem(-88);
   }
