@@ -65,16 +65,16 @@ export const ContactForm = () => {
       }
       send(emailjsConfig.serviceId, emailjsConfig.templateId, template_param)
         .then(() => {
-          window.alert("お問い合わせを送信致しました。")
+          window.alert("お問い合わせを送信しました。")
           setIsSubmitting(false)
           router.push("/")
         })
         .catch(() => {
-          window.alert("お問い合わせを送信失敗しました。")
+          window.alert("お問い合わせの送信に失敗しました。")
           setIsSubmitting(false)
         })
     } else {
-      window.alert("お問い合わせを送信失敗しました。")
+      window.alert("お問い合わせの送信に失敗しました。")
       setIsSubmitting(false)
     }
   }
@@ -121,7 +121,7 @@ export const ContactForm = () => {
       <p>
         以下のフォームに必要事項をご記入のうえ、お気軽にお問い合わせください。
         <br />
-        内容確認後、ご連絡させて頂きます。
+        内容確認後、ご連絡させていただきます。
       </p>
       <form onSubmit={handleSubmit(sendMail)}>
         <div className="form-box">
@@ -155,7 +155,7 @@ export const ContactForm = () => {
             aria-invalid={errors.email ? true : undefined}
             aria-describedby={errors.email ? "email-error" : undefined}
             className={`form-box-textarea${errors.email ? " form-box-textarea-error" : ""}`}
-            {...register("email", { required: "emailを入力してください" })}
+            {...register("email", { required: "メールアドレスを入力してください" })}
             required
           />
           <div />
