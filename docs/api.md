@@ -12,7 +12,11 @@
 
 - 認証方式: `Bearer JWT`
 - ヘッダー形式: `Authorization: Bearer <token>`
-- 保護対象: `GET /api/v1/auth/validate`
+- 保護対象: `GET /api/v1/auth/validate` と全リソースの作成（POST）・更新（PATCH/PUT）
+  - フロントは管理画面ログイン時に Cookie（`auth_token`、httpOnly）へ保存した JWT を、
+    Server Action から `Authorization: Bearer <token>` で転送する
+- `POST /api/v1/auth/register` は閉鎖予定（フロント側に呼び出し箇所はない）
+- ログインにはレート制限があり、超過時は `429` を返す
 
 ## 共通ルール
 
@@ -20,7 +24,10 @@
 - 一覧 API は基本的に `{ status, data[] }` を返却
 - 単体取得・作成・更新 API は `{ status, data }` または `{ status, message, data }` を返却
 - 認証 API は `token` と `user` を返却
-- エラー時は `error` と、必要に応じて `message` を返却
+- エラー時は HTTP ステータス（バリデーション失敗は `422`、未認証は `401`）と
+  `{ status: "ERROR", error / message }` を返却する。成功時は `{ status: "SUCCESS", ... }`
+- フロント（BFF・管理画面）は HTTP ステータスに加え本文の `status` も判定し、
+  `ERROR` の場合は成功として扱わない
 
 ## エンドポイント一覧
 

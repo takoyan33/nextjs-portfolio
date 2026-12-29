@@ -3,17 +3,14 @@ import { redirect } from "next/navigation"
 import HistoryItem from "./HistoryItem"
 
 import { Breadcrumb, LowerTitle } from "@/components/ui"
-import { validateToken } from "@/hooks/fetch"
+import { fetchHistories, validateToken } from "@/hooks/fetch"
 import type { History } from "@/types"
 import { PATH } from "@/utils/path"
 
 export const dynamic = "force-dynamic"
 
 const Admin = async () => {
-  const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}api/histories`, {
-    next: { revalidate: 3600 },
-  })
-  const json = await response.json()
+  const json = await fetchHistories()
   const histories = Array.isArray(json?.data) ? json.data : []
 
   const token = await validateToken()

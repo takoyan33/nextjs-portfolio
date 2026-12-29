@@ -123,4 +123,45 @@ describe("fetcher", () => {
       expect.objectContaining({ cache: "no-store", signal: controller.signal }),
     )
   })
+  test("HTTP 200でも本文がERRORなら422として返す", async () => {
+    vi.stubEnv("NEXT_PUBLIC_API_URL", "https://example.test/")
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(JSON.stringify({ status: "ERROR", message: "failed" }), { status: 200 }),
+    )
+
+    await expect(fetcher("api/portfolios")).rejects.toMatchObject({
+      name: "ApiRequestError",
+      status: 422,
+      path: "api/portfolios",
+    })
+  })
+
+  test("旧形式のNot updatedも失敗として返す", async () => {
+    vi.stubEnv("NEXT_PUBLIC_API_URL", "https://example.test/")
+    vi.spyOn(globalThis, "fetch").mockResolvedValue(
+      new Response(JSON.stringify({ status: "SUCCESS", message: "Not updated" }), {
+        status: 200,
+      }),
+    )
+
+    await expect(fetcher("api/histories/1")).rejects.toMatchObject({ status: 422 })
+  })
+
+  test("パスに応じたキャッシュタグとrevalidateを付ける", async () => {
+    vi.stubEnv("NEXT_PUBLIC_API_URL", "https://example.test/")
+    const fetchMock = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(
+        new Response(JSON.stringify({ status: "SUCCESS", data: {} }), { status: 200 }),
+      )
+
+    await fetcher("api/skills/front/2")
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      "https://example.test/api/skills/front/2",
+      expect.objectContaining({
+        next: { revalidate: 43200, tags: ["api:skills/front", "api:skills/front:2"] },
+      }),
+    )
+  })
 })

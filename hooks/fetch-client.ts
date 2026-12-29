@@ -1,4 +1,5 @@
 import type { ResponsePortfolios } from "../types"
+import { apiErrorStatus, isApiErrorPayload } from "../utils/api-cache"
 import { CACHE_OPTIONS } from "../utils/data"
 
 /**
@@ -7,5 +8,11 @@ import { CACHE_OPTIONS } from "../utils/data"
  */
 export const fetchPortfoliosFront = async (): Promise<ResponsePortfolios> => {
   const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}api/portfolios`, CACHE_OPTIONS)
-  return await response.json()
+  const data: unknown = await response.json().catch(() => undefined)
+  if (!response.ok || isApiErrorPayload(data)) {
+    throw new Error(
+      `API request failed with status ${response.ok ? apiErrorStatus(data) : response.status}`,
+    )
+  }
+  return data as ResponsePortfolios
 }

@@ -1,23 +1,9 @@
-import { NextResponse } from "next/server"
+import { proxyBffGet } from "@/utils/bff-proxy"
+
+// 上流 fetch の revalidate（utils/bff-proxy）と揃えた ISR 間隔。
+// force-dynamic は付けない（付けると fetch キャッシュが無効化される）。
+export const revalidate = 43200
 
 export async function GET() {
-  const url = `${process.env.BASE_API_URL}api/v1/profiles`
-
-  if (!url) {
-    return NextResponse.json({ error: "Missing API_URL environment variable" }, { status: 500 })
-  }
-
-  try {
-    const response = await fetch(url)
-
-    if (!response.ok) {
-      throw new Error(`API request failed with status ${response.status}`)
-    }
-
-    const data = await response.json()
-    return NextResponse.json(data, { status: response.status })
-  } catch (error) {
-    console.error("Error fetching data:", error)
-    return NextResponse.json({ error: "Failed to fetch data" }, { status: 500 })
-  }
+  return proxyBffGet("profiles", "api/v1/profiles")
 }

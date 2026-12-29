@@ -30,5 +30,10 @@ export const SOCIAL_LINKS: SocialLink[] = [
   },
 ] as const
 
-// 強制的にキャッシュする
-export const CACHE_OPTIONS = { cache: "force-cache" } as const
+/**
+ * BFF 経由の GET キャッシュ設定。
+ * 以前は force-cache（無期限）で編集が反映されなかったため、
+ * 12 時間（43200 秒）の revalidate + 管理画面更新時のタグ失効（utils/api-cache）に変更。
+ * タグは fetcher がパスから付与する。
+ */
+export const CACHE_OPTIONS = { next: { revalidate: 43200 } } as const

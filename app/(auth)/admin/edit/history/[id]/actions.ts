@@ -1,7 +1,8 @@
 "use server"
 
-import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
+
+import { putAdminResource, revalidateResource } from "@/utils/admin-api"
 
 export async function editPortfolio(formData: FormData, id: number) {
   const title = formData.get("historyTitle") as string
@@ -12,23 +13,31 @@ export async function editPortfolio(formData: FormData, id: number) {
     return { ok: false, error: "Invalid ID" }
   }
 
-  const res = await fetch(`${process.env.BASE_API_URL}api/v1/histories/${id}`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      id,
-      title,
-      date,
-      body,
-    }),
+  const result = await putAdminResource(`api/v1/histories/${id}`, {
+    id,
+    title,
+    date,
+    body,
   })
 
-  // ✅ エラーならデータを返す（redirectしない）
-  if (!res.ok) {
-    return { ok: false, error: "メールまたはパスワードが違います" }
+  if (!result.ok) {
+    return {
+      ok: false,
+      error:
+        result.status === 401
+          ? "ログインの有効期限が切れました。再度ログインしてください。"
+          : "更新に失敗しました。",
+    }
   }
-  revalidatePath("/admin/edit/history")
 
-  // ✅ 成功時のみリダイレクト
+  revalidateResource("histories", id, [
+    "/admin/edit/history",
+    `/admin/edit/history/${id}`,
+    "/",
+    "/about",
+    "/api/histories",
+    `/api/histories/${id}`,
+  ])
+
   redirect("/admin/edit/history")
 }

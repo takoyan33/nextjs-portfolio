@@ -55,6 +55,7 @@ describe("GET /api/portfolios", () => {
     // fetch をモック化
     mockFetch.mockResolvedValueOnce({
       ok: true,
+      status: 200,
       json: () => Promise.resolve(mockData),
     })
 
@@ -63,7 +64,10 @@ describe("GET /api/portfolios", () => {
 
     expect(response.status).toBe(200)
     expect(data).toEqual(mockData)
-    expect(mockFetch).toHaveBeenCalledWith(`${process.env.BASE_API_URL}api/v1/portfolios`)
+    expect(mockFetch).toHaveBeenCalledWith(
+      `${process.env.BASE_API_URL}api/v1/portfolios`,
+      expect.objectContaining({ next: expect.objectContaining({ revalidate: 43200 }) }),
+    )
   })
 
   // test("APIエラー時に適切なエラーレスポンスを返すこと", async () => {

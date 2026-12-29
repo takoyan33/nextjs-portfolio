@@ -4,6 +4,8 @@ import { revalidatePath } from "next/cache"
 import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
 
+import { isApiErrorPayload } from "@/utils/api-cache"
+
 export async function authenticate(formData: FormData) {
   const email = formData.get("email") as string
   const password = formData.get("password") as string
@@ -18,14 +20,25 @@ export async function authenticate(formData: FormData) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ email, password }),
+      cache: "no-store",
     })
 
+    const resJson = await res.json().catch(() => undefined)
+
+    // レート制限（429）は再試行までの案内を出す
+    if (res.status === 429) {
+      return {
+        ok: false,
+        error: "ログイン試行が多すぎます。時間をおいて再度お試しください。",
+      }
+    }
+
     // エラー時はメッセージを返却（アカウント存在有無を特定させない曖昧な文言）
-    if (!res.ok) {
+    // HTTP ステータスに加え、本文の status: "ERROR" も失敗として扱う
+    if (!res.ok || isApiErrorPayload(resJson) || !resJson?.token) {
       return { ok: false, error: "メールアドレスまたはパスワードが正しくありません。" }
     }
 
-    const resJson = await res.json()
     const { token, user } = resJson
 
     const cookieStore = await cookies()
