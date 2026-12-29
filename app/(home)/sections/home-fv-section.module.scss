@@ -123,14 +123,15 @@
   }
 
   // SPでもモデルを大きくし、タイトルとモデルの縦間隔を半分ほどに詰める
-  // （canvas内の余白分、負マージンでモデルを引き上げる。テキストはz-indexで前面）
+  // （canvas枠を高くしてモデル全体が収まる余白を確保し、負マージンで
+  //   タイトルとの間隔は維持する。テキストはz-indexで前面）
   .model {
     position: relative;
     left: -16%;
     flex: 1;
     width: 132%;
-    min-height: rem(400);
+    min-height: rem(520);
     padding-bottom: 0;
-    margin-top: rem(-88);
+    margin-top: rem(-104);
   }
 }
