@@ -73,10 +73,10 @@ const ThreeModel = () => {
         {/* ポイントライト（強めの照明） */}
         <pointLight position={[10, 20, 0]} intensity={21} />
         {/* 3Dモデルの配置。canvasの枠を広げても縦FOV固定で見かけはほぼ変わらないため、
-            SPではモデル自体のscaleを上げて大きく見せる（8.5→11、約29%拡大） */}
+            SPではモデル自体のscaleを上げて大きく見せる（8.5→10、約18%拡大。11では上下が見切れたため10に調整） */}
         <Model
           url="/models/scene.gltf"
-          scale={isSp ? 11 : 8.5}
+          scale={isSp ? 10 : 8.5}
           position={[0, 0, 0]}
           rotation={[0, 0, Math.PI / 40]}
           color="#4485ff"
