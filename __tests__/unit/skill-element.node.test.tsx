@@ -37,3 +37,37 @@ test("SkillElementのアコーディオンが表示される", async () => {
 
   expect(screen.getByText("JavaScriptdescription")).toBeVisible()
 })
+
+test("実務・個人開発の両方あるスキルは経験年数の下に両方表示される", async () => {
+  render(
+    <SkillElement
+      name="React/Next.js"
+      rank="★★★★"
+      tag="経験年数：3年"
+      icon="/images/skill/front/react.svg"
+      about="説明"
+    />,
+  )
+  const summary = screen.getByText("React/Next.js").closest("summary")
+  if (!summary) throw new Error("summary not found")
+  await userEvent.click(summary)
+  expect(screen.getByText("経験年数：3年")).toBeVisible()
+  expect(screen.getByText("実務経験有・個人開発経験有")).toBeVisible()
+})
+
+test("個人開発のみのスキルは個人開発経験有だけ表示される", async () => {
+  render(
+    <SkillElement
+      name="Hono"
+      rank="★★"
+      tag="経験年数：半年"
+      icon="/images/skill/back/hono.svg"
+      about="説明"
+    />,
+  )
+  const summary = screen.getByText("Hono").closest("summary")
+  if (!summary) throw new Error("summary not found")
+  await userEvent.click(summary)
+  expect(screen.getByText("個人開発経験有")).toBeVisible()
+  expect(screen.queryByText(/実務経験有/)).not.toBeInTheDocument()
+})

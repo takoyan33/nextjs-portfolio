@@ -749,6 +749,13 @@ li {
     line-height: 1.4;
     text-align: left;
   }
+  &__experience {
+    margin: 4px 0 8px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    line-height: 1.4;
+    text-align: left;
+  }
 
   &__svg {
     position: relative;
@@ -763,7 +770,7 @@ li {
     }
 
     .skill__accordion {
-      max-height: 200px;
+      max-height: 280px;
     }
   }
 }
@@ -808,7 +815,7 @@ li {
     &__accordion {
       margin-top: 10px;
       &.is-open {
-        max-height: 200px;
+        max-height: 280px;
       }
     }
     &__svg {
