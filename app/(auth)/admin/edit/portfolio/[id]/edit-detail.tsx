@@ -207,7 +207,11 @@ const EditDetail = ({
                   onChange={(event) => {
                     const url = event.target.value
                     if (!url) return
-                    const alt = url.split("/").pop()?.replace(/\.[^.]+$/, "") || "画像"
+                    const alt =
+                      url
+                        .split("/")
+                        .pop()
+                        ?.replace(/\.[^.]+$/, "") || "画像"
                     insertImageMarkdown(url, alt)
                     event.target.value = ""
                   }}
