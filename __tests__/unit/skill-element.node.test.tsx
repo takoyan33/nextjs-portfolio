@@ -46,6 +46,8 @@ test("実務・個人開発の両方あるスキルは経験年数の下に両�
       tag="経験年数：3年"
       icon="/images/skill/front/react.svg"
       about="説明"
+      work_experience
+      personal_experience
     />,
   )
   const summary = screen.getByText("React/Next.js").closest("summary")
@@ -64,6 +66,7 @@ test("個人開発のみのスキルは個人開発経験有だけ表示され�
       tag="経験年数：半年"
       icon="/images/skill/back/hono.svg"
       about="説明"
+      personal_experience
     />,
   )
   const summary = screen.getByText("Hono").closest("summary")

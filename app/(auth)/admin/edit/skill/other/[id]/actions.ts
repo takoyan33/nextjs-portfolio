@@ -8,6 +8,9 @@ export async function ediSkill(formData: FormData, id: number, icon: string) {
   const name = formData.get("skillName") as string
   const rank = formData.get("skillRank") as string
   const about = formData.get("skillAbout") as string
+  const tag = formData.get("skillTag") as string
+  const work_experience = formData.get("skillWorkExperience") === "on"
+  const personal_experience = formData.get("skillPersonalExperience") === "on"
 
   if (isNaN(Number(id))) {
     return { ok: false, error: "Invalid ID" }
@@ -17,8 +20,11 @@ export async function ediSkill(formData: FormData, id: number, icon: string) {
     id,
     name,
     rank,
+    tag,
     about,
     icon,
+    work_experience,
+    personal_experience,
   })
 
   if (!result.ok) {

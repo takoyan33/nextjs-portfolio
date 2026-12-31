@@ -38,6 +38,8 @@ export type Skill = {
   tag: string
   about: string
   icon: string
+  work_experience?: boolean
+  personal_experience?: boolean
 }
 
 export type ResponseSkill = BaseResponse<Skill[]>

@@ -1,14 +1,14 @@
 import { ChevronUp } from "lucide-react"
 import Image from "next/image"
 
-import { getSkillExperienceLabels } from "@/utils/skill-experience"
-
 interface SkillProps {
   name: string
   rank: string
   tag?: string
   icon: string
   about: string
+  work_experience?: boolean
+  personal_experience?: boolean
 }
 
 /**
@@ -19,8 +19,18 @@ interface SkillProps {
  * @param icon スキルアイコン
  * @param about スキルの説明
  */
-export const SkillElement = ({ name, rank, icon, about, tag }: SkillProps) => {
-  const experienceLabels = getSkillExperienceLabels(name)
+export const SkillElement = ({
+  name,
+  rank,
+  icon,
+  about,
+  tag,
+  work_experience,
+  personal_experience,
+}: SkillProps) => {
+  const experienceLabels: string[] = []
+  if (work_experience) experienceLabels.push("実務経験有")
+  if (personal_experience) experienceLabels.push("個人開発経験有")
   return (
     <details className="skill__element-wrapper">
       <summary className="skill__element">
@@ -43,7 +53,7 @@ export const SkillElement = ({ name, rank, icon, about, tag }: SkillProps) => {
       </summary>
       <div className="skill__accordion">
         <div className="skill__accordion-inner">
-          <p className="skill__about">{tag}</p>
+          <p className="skill__tag">{tag}</p>
           {experienceLabels.length > 0 && (
             <p className="skill__experience">
               {experienceLabels.map((label) => (
