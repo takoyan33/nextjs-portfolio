@@ -730,45 +730,75 @@ li {
 
   &__accordion-inner {
     position: relative;
-    padding: 30px 20px;
-    background-color: rgb(213, 213, 213);
+    padding: 20px;
+    background-color: #fff;
+    border: 1px solid $portfolio-bg-tag;
+    border-radius: 12px;
 
     &::before {
       position: absolute;
-      top: -10px;
+      top: -8px;
       left: 50%;
+      width: 14px;
+      height: 14px;
       content: "";
-      border-color: transparent transparent rgba(0, 0, 0, 0.9) transparent;
-      border-style: solid;
-      border-width: 0 10px 10px 10px;
-      transform: translateX(-50%);
+      background-color: #fff;
+      border-top: 1px solid $portfolio-bg-tag;
+      border-left: 1px solid $portfolio-bg-tag;
+      transform: translateX(-50%) rotate(45deg);
     }
   }
-  &__about {
-    font-size: 0.9rem;
+  &__tag {
+    font-size: 0.85rem;
+    font-weight: bold;
     line-height: 1.4;
+    color: $tag-color-blue;
+    letter-spacing: 0.04em;
     text-align: left;
+  }
+  &__about {
+    padding-top: 12px;
+    margin-top: 12px;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    text-align: left;
+    border-top: 1px solid $portfolio-bg-tag;
   }
   &__experience {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin: 6px 0 10px;
+    margin-top: 10px;
   }
   &__experience-label {
-    padding: 2px 10px;
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    padding: 3px 12px;
     font-size: 0.75rem;
     font-weight: bold;
     line-height: 1.6;
-    color: $main-color;
-    background-color: #fff;
-    border: 1px solid $main-color;
+    color: $tag-color-blue;
+    letter-spacing: 0.04em;
+    background-color: $portfolio-bg-tag;
     border-radius: 999px;
 
-    // 実務経験は塗り、個人開発経験は枠のみで見分ける
+    &::before {
+      width: 6px;
+      height: 6px;
+      content: "";
+      background-color: $main-color;
+      border-radius: 50%;
+    }
+
+    // 実務経験は塗り、個人開発経験は薄い青で見分ける
     &--work {
       color: #fff;
       background-color: $main-color;
+
+      &::before {
+        background-color: #fff;
+      }
     }
   }
 

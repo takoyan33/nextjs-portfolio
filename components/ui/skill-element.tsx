@@ -53,7 +53,7 @@ export const SkillElement = ({
       </summary>
       <div className="skill__accordion">
         <div className="skill__accordion-inner">
-          <p className="skill__about">{tag}</p>
+          <p className="skill__tag">{tag}</p>
           {experienceLabels.length > 0 && (
             <p className="skill__experience">
               {experienceLabels.map((label) => (
