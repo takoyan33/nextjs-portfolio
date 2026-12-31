@@ -764,6 +764,12 @@ li {
     background-color: #fff;
     border: 1px solid $main-color;
     border-radius: 999px;
+
+    // 実務経験は塗り、個人開発経験は枠のみで見分ける
+    &--work {
+      color: #fff;
+      background-color: $main-color;
+    }
   }
 
   &__svg {
