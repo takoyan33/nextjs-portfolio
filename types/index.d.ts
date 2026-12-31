@@ -124,6 +124,10 @@ export interface Skill {
   tag: string
   about: string
   icon: string
+  /** 実務経験があるか（DB: work_experience） */
+  work_experience?: boolean
+  /** 個人開発経験があるか（DB: personal_experience） */
+  personal_experience?: boolean
 }
 
 /**

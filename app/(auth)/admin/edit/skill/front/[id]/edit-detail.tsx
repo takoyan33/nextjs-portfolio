@@ -68,6 +68,25 @@ const EditDetail = ({ skill }: Props) => {
               <CommonLabel text="スキルタグ" id="skillTag" required />
               <input type="text" name="skillTag" required defaultValue={skill?.tag} />
             </div>
+            <div className="form-box">
+              <CommonLabel text="経験区分" id="skillExperience" />
+              <label>
+                <input
+                  type="checkbox"
+                  name="skillWorkExperience"
+                  defaultChecked={skill?.work_experience}
+                />
+                実務経験有
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  name="skillPersonalExperience"
+                  defaultChecked={skill?.personal_experience}
+                />
+                個人開発経験有
+              </label>
+            </div>
             <div>
               <HistoryBackButton>キャンセル</HistoryBackButton>
               <button type="submit" disabled={loading} className="flex-1">

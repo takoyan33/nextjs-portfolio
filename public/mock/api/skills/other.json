@@ -5,7 +5,9 @@
     "rank": "★★★",
     "tag": "経験年数：3年",
     "about": "個人開発や業務でUIデザインの作成・確認に使用。Figma MCPを活用し、デザイン情報の取得や実装への連携を通じて、開発効率の向上にも取り組んでいる。",
-    "icon": "/images/skill/other/figma.svg"
+    "icon": "/images/skill/other/figma.svg",
+    "work_experience": true,
+    "personal_experience": true
   },
   {
     "id": 2,
@@ -13,7 +15,9 @@
     "rank": "★★★★",
     "tag": "経験年数：4年",
     "about": "個人開発や業務でのソースコード管理に使用。Gitを用いたブランチ管理やコミット、プルリクエストによるコードレビューなどを経験。",
-    "icon": "/images/skill/other/github.svg"
+    "icon": "/images/skill/other/github.svg",
+    "work_experience": true,
+    "personal_experience": true
   },
   {
     "id": 3,
@@ -21,7 +25,9 @@
     "rank": "★★★",
     "tag": "経験年数：1年",
     "about": "業務での開発支援に使用。コードの実装やレビューに活用するほか、Skillsの作成・調整を通じて、開発ワークフローの効率化に取り組んでいる。",
-    "icon": "/images/skill/other/claude.svg"
+    "icon": "/images/skill/other/claude.svg",
+    "work_experience": true,
+    "personal_experience": false
   },
   {
     "id": 4,
@@ -29,7 +35,9 @@
     "rank": "★★★",
     "tag": "経験年数：2年",
     "about": "Dockerを利用したコンテナベースの開発環境構築を経験。個人開発や業務で、アプリケーションの実行環境の構築・管理に使用。",
-    "icon": "/images/skill/other/docker.svg"
+    "icon": "/images/skill/other/docker.svg",
+    "work_experience": true,
+    "personal_experience": true
   },
   {
     "id": 5,
@@ -37,7 +45,9 @@
     "rank": "★★",
     "tag": "経験年数：2年",
     "about": "業務でJira・Confluenceを使用。Jiraによるタスク・進捗管理や、Confluenceを利用したドキュメント・ナレッジ管理を経験。",
-    "icon": "/images/skill/other/atlassian.svg"
+    "icon": "/images/skill/other/atlassian.svg",
+    "work_experience": true,
+    "personal_experience": false
   },
   {
     "id": 6,
@@ -45,7 +55,9 @@
     "rank": "★★",
     "tag": "経験年数：半年",
     "about": "個人契約で利用。ポートフォリオ開発において、AIエージェントによるコードの実装や修正、開発作業の効率化に活用。",
-    "icon": "/images/skill/other/openai.svg"
+    "icon": "/images/skill/other/openai.svg",
+    "work_experience": false,
+    "personal_experience": true
   },
   {
     "id": 7,
@@ -53,7 +65,9 @@
     "rank": "★★★",
     "tag": "経験年数：半年",
     "about": "個人開発におけるメインエディタとして使用。AIによるコード補完や編集支援を活用した開発を経験。",
-    "icon": "/images/skill/other/cursor.svg"
+    "icon": "/images/skill/other/cursor.svg",
+    "work_experience": false,
+    "personal_experience": true
   },
   {
     "id": 8,
@@ -61,7 +75,9 @@
     "rank": "★★★",
     "tag": "経験年数：1年半",
     "about": "Photoshop・Illustratorを用いた画像編集やWebデザイン素材の制作などで使用。",
-    "icon": "/images/skill/other/adobe.svg"
+    "icon": "/images/skill/other/adobe.svg",
+    "work_experience": true,
+    "personal_experience": true
   },
   {
     "id": 9,
@@ -69,6 +85,8 @@
     "rank": "★★",
     "tag": "経験年数：1年半",
     "about": "業務でのソースコード管理に使用。Gitを用いたブランチ管理やチームでの開発運用を経験。",
-    "icon": "/images/skill/other/bitbucket.svg"
+    "icon": "/images/skill/other/bitbucket.svg",
+    "work_experience": true,
+    "personal_experience": false
   }
 ]
