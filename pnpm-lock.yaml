@@ -16,10 +16,10 @@ overrides:
   esbuild@>=0.27.3 <0.28.1: 0.28.1
   fflate@>=0.6.0 <0.6.11: 0.6.11
   immutable@>=5.0.0-beta.1 <5.1.8: 5.1.8
-  js-yaml@>=4.0.0 <4.3.2: 4.3.2
+  js-yaml@>=4.0.0 <4.3.3: 4.3.3
   source-map-js@>=1.0.0 <1.2.2: 1.2.2
   vue@>=3.5.0 <3.5.42: 3.5.42
-  ws@>=8.0.0 <8.23.0: 8.23.0
+  ws@>=8.0.0 <8.23.4: 8.23.4
   zod@>=4.0.0 <4.6.6: 4.6.6
 
 importers:
@@ -6837,8 +6837,8 @@ packages:
     resolution: {integrity: sha512-PMSmkqxr106Xa156c2M265Z+FTrPl+oxd/rgOQy2tijQeK5TxQ43psO1ZCwhVOSdnn+RzkzlRz/eY4BgJBYVpg==}
     hasBin: true
 
-  js-yaml@4.3.2:
-    resolution: {integrity: sha512-SFNOvSJ+Dgf/9An904Yx+CgSlIPCkIpao4qo51lpee25TIRejdH3rhR4EZMGoNx3/TP3O+wzWuiTFl4sqbltzA==}
+  js-yaml@4.3.3:
+    resolution: {integrity: sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==}
     hasBin: true
 
   js-yaml@5.6.1:
@@ -9761,17 +9761,6 @@ packages:
       utf-8-validate:
         optional: true
 
-  ws@8.23.0:
-    resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
-    engines: {node: '>=10.0.0'}
-    peerDependencies:
-      bufferutil: ^4.0.1
-      utf-8-validate: '>=5.0.2'
-    peerDependenciesMeta:
-      bufferutil:
-        optional: true
-      utf-8-validate:
-        optional: true
 
   ws@8.23.4:
     resolution: {integrity: sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==}
@@ -11349,7 +11338,7 @@ snapshots:
       globals: 14.0.0
       ignore: 5.3.2
       import-fresh: 3.3.1
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       minimatch: 3.1.5
       strip-json-comments: 3.1.1
     transitivePeerDependencies:
@@ -11889,7 +11878,7 @@ snapshots:
       undici: 7.30.1
       unescape: 1.0.1
       unescape-js: 1.1.4
-      ws: 8.23.0
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - supports-color
@@ -14436,7 +14425,7 @@ snapshots:
       ufo: 1.6.4
       ultrahtml: 1.7.0
       unctx: 3.0.1(magic-string@1.5.3)(oxc-parser@0.162.0)(unplugin@3.8.0(esbuild@0.28.1)(rollup@4.67.4)(vite@7.3.3(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.109.0)(tsx@4.22.0)(yaml@2.9.1)))
-      ws: 8.23.0
+      ws: 8.23.4
     optionalDependencies:
       puppeteer: 25.0.2(typescript@7.1.2)
     transitivePeerDependencies:
@@ -14709,7 +14698,7 @@ snapshots:
       sirv: 3.0.2
       tinyrainbow: 3.2.1
       vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-playwright@5.1.2)(@vitest/coverage-v8@5.1.2)(@vitest/ui@5.1.2)(happy-dom@21.0.4)(jsdom@25.0.1)(msw@3.0.13(@types/node@26.6.12)(graphql@16.14.0)(typescript@7.1.2)(vite@7.3.3(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.109.0)(tsx@4.22.0)(yaml@2.9.1)))(vite@7.3.3(@types/node@26.6.12)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.109.0)(tsx@4.22.0)(yaml@2.9.1))
-      ws: 8.23.0
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - msw
@@ -15667,7 +15656,7 @@ snapshots:
     dependencies:
       env-paths: 2.2.1
       import-fresh: 3.3.1
-      js-yaml: 4.3.2
+      js-yaml: 4.3.3
       parse-json: 5.2.0
     optionalDependencies:
       typescript: 7.1.2
@@ -16071,7 +16060,7 @@ snapshots:
       '@socket.io/component-emitter': 3.1.2
       debug: 4.4.3(supports-color@8.1.1)
       engine.io-parser: 5.2.3
-      ws: 8.23.0
+      ws: 8.23.4
       xmlhttprequest-ssl: 2.1.2
     transitivePeerDependencies:
       - bufferutil
@@ -16830,7 +16819,7 @@ snapshots:
       buffer-image-size: 0.6.4
       entities: 7.0.1
       whatwg-mimetype: 3.0.0
-      ws: 8.23.0
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -17299,7 +17288,7 @@ snapshots:
       argparse: 1.0.10
       esprima: 4.0.1
 
-  js-yaml@4.3.2:
+  js-yaml@4.3.3:
     dependencies:
       argparse: 2.0.1
 
@@ -17328,7 +17317,7 @@ snapshots:
       whatwg-encoding: 3.1.1
       whatwg-mimetype: 4.0.0
       whatwg-url: 14.2.0
-      ws: 8.23.0
+      ws: 8.23.4
       xml-name-validator: 5.0.0
     transitivePeerDependencies:
       - bufferutil
@@ -19138,7 +19127,7 @@ snapshots:
       devtools-protocol: 0.0.1608973
       typed-query-selector: 2.12.3
       webdriver-bidi-protocol: 0.4.1
-      ws: 8.23.0
+      ws: 8.23.4
     transitivePeerDependencies:
       - bare-abort-controller
       - bare-buffer
@@ -19155,7 +19144,7 @@ snapshots:
       devtools-protocol: 0.0.1717327
       typed-query-selector: 2.12.3
       webdriver-bidi-protocol: 1.0.2
-      ws: 8.23.0
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - proxy-agent
@@ -19169,7 +19158,7 @@ snapshots:
       devtools-protocol: 0.0.1724436
       typed-query-selector: 2.12.3
       webdriver-bidi-protocol: 1.0.2
-      ws: 8.23.0
+      ws: 8.23.4
     transitivePeerDependencies:
       - bufferutil
       - proxy-agent
@@ -21007,7 +20996,6 @@ snapshots:
 
   ws@7.5.13: {}
 
-  ws@8.23.0: {}
 
   ws@8.23.4: {}
 
