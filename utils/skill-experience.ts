@@ -34,7 +34,7 @@ export const SKILL_EXPERIENCE: Record<string, SkillExperience> = {
   Prisma: PERSONAL_ONLY,
   Neon: PERSONAL_ONLY,
   // Infra
-  AWS: PERSONAL_ONLY,
+  AWS: WORK_ONLY,
   Vercel: PERSONAL_ONLY,
   Render: PERSONAL_ONLY,
   Cloudflare: PERSONAL_ONLY,
