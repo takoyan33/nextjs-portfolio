@@ -6,6 +6,7 @@
 // [id]ページ
 .portfolioDetail {
   margin: 50px auto;
+  text-align: left;
   border-radius: rem(20);
   &_btn {
     position: relative;
@@ -191,6 +192,11 @@
     text-align: left;
     overflow-wrap: anywhere;
 
+    p,
+    li {
+      text-align: left;
+    }
+
     h1,
     h2,
     h3 {
@@ -206,6 +212,13 @@
     }
 
     p,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    li,
     ul,
     ol,
     pre,

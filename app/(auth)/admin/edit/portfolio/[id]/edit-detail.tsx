@@ -1,20 +1,51 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 
 import { editPortfolio, preparePortfolioImage } from "./actions"
 
+import {
+  clearPendingAdminToast,
+  setPendingAdminToast,
+  showAdminToast,
+} from "@/components/admin/admin-toast"
 import { PortfolioMarkdownBody } from "@/components/portfolio/markdown-body"
 import { Breadcrumb, CommonLabel, LowerTitle } from "@/components/ui"
 import { HistoryBackButton } from "@/components/ui/button/history-back-button"
 import type { PortfolioType } from "@/types"
 import { PATH } from "@/utils/path"
 
-const EditDetail = ({ portfolio }: { portfolio: PortfolioType }) => {
+const EditDetail = ({
+  portfolio,
+  publicImages = [],
+}: {
+  portfolio: PortfolioType
+  publicImages?: string[]
+}) => {
   const [loading, setLoading] = useState(false)
   const [uploading, setUploading] = useState(false)
   const [error, setError] = useState("")
   const [bodyMarkdown, setBodyMarkdown] = useState(portfolio.body_markdown ?? "")
+  const bodyMarkdownRef = useRef<HTMLTextAreaElement>(null)
+
+  // カーソル位置（選択範囲があれば置き換え）に Markdown 画像を挿入する
+  const insertImageMarkdown = (url: string, alt: string) => {
+    const textarea = bodyMarkdownRef.current
+    const markdown = `![${alt}](${url})`
+    if (!textarea) {
+      setBodyMarkdown((current) => `${current.trimEnd()}\n\n${markdown}\n`)
+      return
+    }
+    const start = textarea.selectionStart ?? bodyMarkdown.length
+    const end = textarea.selectionEnd ?? start
+    const next = `${bodyMarkdown.slice(0, start)}${markdown}${bodyMarkdown.slice(end)}`
+    setBodyMarkdown(next)
+    requestAnimationFrame(() => {
+      textarea.focus()
+      const cursor = start + markdown.length
+      textarea.setSelectionRange(cursor, cursor)
+    })
+  }
 
   const uploadImage = async (file: File) => {
     setUploading(true)
@@ -31,7 +62,7 @@ const EditDetail = ({ portfolio }: { portfolio: PortfolioType }) => {
         if (!response.ok) throw new Error("画像のアップロードに失敗しました")
       }
       const alt = file.name.replace(/\.[^.]+$/, "") || "画像"
-      setBodyMarkdown((current) => `${current.trimEnd()}\n\n![${alt}](${prepared.url})\n`)
+      insertImageMarkdown(prepared.url, alt)
     } catch (uploadError) {
       setError(
         uploadError instanceof Error ? uploadError.message : "画像のアップロードに失敗しました",
@@ -45,6 +76,7 @@ const EditDetail = ({ portfolio }: { portfolio: PortfolioType }) => {
     setLoading(true)
     setError("")
 
+    setPendingAdminToast("保存しました")
     const result = await editPortfolio(
       formData,
       portfolio?.id,
@@ -56,7 +88,8 @@ const EditDetail = ({ portfolio }: { portfolio: PortfolioType }) => {
     if (result?.error) {
       setLoading(false)
       setError(result.error)
-      alert(result.error)
+      clearPendingAdminToast()
+      showAdminToast(result.error, "error")
       return
     }
   }
@@ -144,6 +177,7 @@ const EditDetail = ({ portfolio }: { portfolio: PortfolioType }) => {
               <CommonLabel text="自由形式本文 (Markdown)" id="body_markdown" />
               <p>入力すると、下の「説明・機能・アピール」の代わりにこの本文が表示されます。</p>
               <textarea
+                ref={bodyMarkdownRef}
                 id="body_markdown"
                 name="body_markdown"
                 placeholder={"### タイトル\n\n本文\n\n![画像の説明](https://...)"}
@@ -166,6 +200,30 @@ const EditDetail = ({ portfolio }: { portfolio: PortfolioType }) => {
                   ? "画像をアップロード中..."
                   : "画像を選ぶと Markdown を本文に挿入します。"}
               </p>
+              {publicImages.length > 0 && (
+                <select
+                  aria-label="登録済み画像から選んで本文に挿入"
+                  defaultValue=""
+                  onChange={(event) => {
+                    const url = event.target.value
+                    if (!url) return
+                    const alt =
+                      url
+                        .split("/")
+                        .pop()
+                        ?.replace(/\.[^.]+$/, "") || "画像"
+                    insertImageMarkdown(url, alt)
+                    event.target.value = ""
+                  }}
+                >
+                  <option value="">登録済み画像から選んでカーソル位置に挿入</option>
+                  {publicImages.map((url) => (
+                    <option key={url} value={url}>
+                      {url}
+                    </option>
+                  ))}
+                </select>
+              )}
               {bodyMarkdown.trim() && (
                 <div aria-label="Markdownプレビュー">
                   <PortfolioMarkdownBody body={bodyMarkdown} />
