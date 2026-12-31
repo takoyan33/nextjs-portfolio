@@ -43,7 +43,7 @@ export const SKILL_EXPERIENCE: Record<string, SkillExperience> = {
   Codex: PERSONAL_ONLY,
   Figma: BOTH,
   GitHub: BOTH,
-  Adobe: WORK_ONLY,
+  Adobe: BOTH,
   Bitbucket: WORK_ONLY,
   Docker: BOTH,
   "Claude Code": WORK_ONLY,
