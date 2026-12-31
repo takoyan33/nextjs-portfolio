@@ -1,3 +1,6 @@
+import { readdir } from "node:fs/promises"
+import path from "node:path"
+
 import { notFound } from "next/navigation"
 
 import EditDetail from "./edit-detail"
@@ -13,5 +16,12 @@ export default async function Portfolio({ params }: { params: Promise<{ id: stri
     notFound()
   }
 
-  return <EditDetail portfolio={portfolio.data} />
+  const imageDir = path.join(process.cwd(), "public/images/portfolio")
+  const imageFiles = await readdir(imageDir).catch(() => [] as string[])
+  const publicImages = imageFiles
+    .filter((file) => /\.(png|jpe?g|webp|gif|svg)$/i.test(file))
+    .sort()
+    .map((file) => `/images/portfolio/${file}`)
+
+  return <EditDetail portfolio={portfolio.data} publicImages={publicImages} />
 }

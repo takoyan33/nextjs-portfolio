@@ -4,6 +4,11 @@ import { useState } from "react"
 
 import { ediSkill } from "./actions"
 
+import {
+  clearPendingAdminToast,
+  setPendingAdminToast,
+  showAdminToast,
+} from "@/components/admin/admin-toast"
 import { Breadcrumb, CommonLabel, LowerTitle } from "@/components/ui"
 import { HistoryBackButton } from "@/components/ui/button/history-back-button"
 import { Skill } from "@/types"
@@ -21,12 +26,14 @@ const EditDetail = ({ skill }: Props) => {
     setLoading(true)
     setError("")
 
+    setPendingAdminToast("保存しました")
     const result = await ediSkill(formData, skill?.id, skill?.icon)
 
     if (result?.error) {
       setLoading(false)
       setError(result.error)
-      alert(result.error)
+      clearPendingAdminToast()
+      showAdminToast(result.error, "error")
       return
     }
   }

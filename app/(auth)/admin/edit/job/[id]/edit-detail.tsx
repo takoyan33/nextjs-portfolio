@@ -4,6 +4,11 @@ import { useState } from "react"
 
 import { editPortfolio } from "./actions"
 
+import {
+  clearPendingAdminToast,
+  setPendingAdminToast,
+  showAdminToast,
+} from "@/components/admin/admin-toast"
 import { Breadcrumb, CommonLabel, LowerTitle } from "@/components/ui"
 import { HistoryBackButton } from "@/components/ui/button/history-back-button"
 import { Job } from "@/types"
@@ -17,12 +22,14 @@ const EditDetail = ({ history }: { history: Job }) => {
     setLoading(true)
     setError("")
 
+    setPendingAdminToast("保存しました")
     const result = await editPortfolio(formData, history.id)
 
     if (result?.error) {
       setLoading(false)
       setError(result.error)
-      alert(result.error)
+      clearPendingAdminToast()
+      showAdminToast(result.error, "error")
       return
     }
   }
