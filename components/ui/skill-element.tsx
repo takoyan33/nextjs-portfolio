@@ -47,7 +47,12 @@ export const SkillElement = ({ name, rank, icon, about, tag }: SkillProps) => {
           {experienceLabels.length > 0 && (
             <p className="skill__experience">
               {experienceLabels.map((label) => (
-                <span key={label} className={`skill__experience-label${label === "実務経験有" ? " skill__experience-label--work" : ""}`}>
+                <span
+                  key={label}
+                  className={`skill__experience-label${
+                    label === "実務経験有" ? " skill__experience-label--work" : ""
+                  }`}
+                >
                   {label}
                 </span>
               ))}
