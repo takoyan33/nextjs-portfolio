@@ -24,8 +24,8 @@ export const SKILL_EXPERIENCE: Record<string, SkillExperience> = {
   JavaScript: BOTH,
   TypeScript: BOTH,
   "React/Next.js": BOTH,
-  "Vue.js/Nuxt.js": WORK_ONLY,
-  WordPress: WORK_ONLY,
+  "Vue.js/Nuxt.js": BOTH,
+  WordPress: BOTH,
   // Backend
   Firebase: PERSONAL_ONLY,
   Ruby: PERSONAL_ONLY,
@@ -34,7 +34,7 @@ export const SKILL_EXPERIENCE: Record<string, SkillExperience> = {
   Prisma: PERSONAL_ONLY,
   Neon: PERSONAL_ONLY,
   // Infra
-  AWS: WORK_ONLY,
+  AWS: BOTH,
   Vercel: PERSONAL_ONLY,
   Render: PERSONAL_ONLY,
   Cloudflare: PERSONAL_ONLY,

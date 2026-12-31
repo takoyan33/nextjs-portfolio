@@ -45,7 +45,13 @@ export const SkillElement = ({ name, rank, icon, about, tag }: SkillProps) => {
         <div className="skill__accordion-inner">
           <p className="skill__about">{tag}</p>
           {experienceLabels.length > 0 && (
-            <p className="skill__experience">{experienceLabels.join("・")}</p>
+            <p className="skill__experience">
+              {experienceLabels.map((label) => (
+                <span key={label} className="skill__experience-label">
+                  {label}
+                </span>
+              ))}
+            </p>
           )}
           <p className="skill__about">{about}</p>
         </div>

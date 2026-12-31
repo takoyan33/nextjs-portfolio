@@ -52,7 +52,8 @@ test("実務・個人開発の両方あるスキルは経験年数の下に両�
   if (!summary) throw new Error("summary not found")
   await userEvent.click(summary)
   expect(screen.getByText("経験年数：3年")).toBeVisible()
-  expect(screen.getByText("実務経験有・個人開発経験有")).toBeVisible()
+  expect(screen.getByText("実務経験有")).toBeVisible()
+  expect(screen.getByText("個人開発経験有")).toBeVisible()
 })
 
 test("個人開発のみのスキルは個人開発経験有だけ表示される", async () => {

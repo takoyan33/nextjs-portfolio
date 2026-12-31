@@ -750,11 +750,20 @@ li {
     text-align: left;
   }
   &__experience {
-    margin: 4px 0 8px;
-    font-size: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 6px 0 10px;
+  }
+  &__experience-label {
+    padding: 2px 10px;
+    font-size: 0.75rem;
     font-weight: bold;
-    line-height: 1.4;
-    text-align: left;
+    line-height: 1.6;
+    color: $main-color;
+    background-color: #fff;
+    border: 1px solid $main-color;
+    border-radius: 999px;
   }
 
   &__svg {
