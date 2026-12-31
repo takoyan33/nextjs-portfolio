@@ -1,0 +1,140 @@
+@use "@/styles/common/variables" as *;
+@use "@/styles/common/mixin";
+
+// ファーストビュー A案（左テキスト・右3Dモデルの非対称レイアウト）
+.fv {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 92vh;
+  min-height: rem(560);
+  overflow: hidden;
+}
+
+.text {
+  position: relative;
+  z-index: 2;
+  max-width: 48%;
+  padding-left: 7%;
+}
+
+.eyebrow {
+  font-size: rem(13);
+  font-weight: 700;
+  color: $main-color;
+  letter-spacing: 0.25em;
+}
+
+.title {
+  margin-top: rem(8);
+  font-family: futura-pt-bold, sans-serif;
+  font-size: clamp(rem(56), 7vw, rem(96));
+  line-height: 1.05;
+  color: $main-color;
+  letter-spacing: 2px;
+
+  // PCでは「To You」「Design」の2行表示
+  span {
+    display: block;
+  }
+}
+
+.subtitle {
+  margin-top: rem(10);
+  font-family: futura-pt-bold, sans-serif;
+  font-size: rem(26);
+  color: $black;
+  letter-spacing: 0.45em;
+}
+
+.line {
+  width: rem(64);
+  height: 3px;
+  margin-top: rem(18);
+  background-color: $main-color;
+}
+
+// 3Dモデルは右側に大きく配置し、テキストとの間隔を詰める
+// （枠を画面外へ少しはみ出させて拡大。fv の overflow: hidden で切れる）
+.model {
+  position: absolute;
+  top: -16%;
+  right: -10%;
+  width: 82%;
+  height: 132%;
+
+  // ThreeModel の .canvas を枠いっぱいに広げる
+  > div {
+    height: 100%;
+  }
+}
+
+@include mixin.tab {
+  .fv {
+    min-height: rem(500);
+  }
+
+  .text {
+    max-width: 50%;
+    padding-left: 6%;
+  }
+
+  .title {
+    font-size: clamp(rem(44), 8vw, rem(64));
+  }
+
+  .subtitle {
+    font-size: rem(20);
+  }
+
+  .model {
+    right: -12%;
+    width: 84%;
+  }
+}
+
+@include mixin.sp {
+  .fv {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    min-height: rem(540);
+    padding-top: rem(64);
+  }
+
+  .text {
+    max-width: 100%;
+    padding: 0 8%;
+  }
+
+  // SPでは「To You Design」を改行させず1行に収める
+  .title {
+    font-size: clamp(rem(24), 9.5vw, rem(40));
+    letter-spacing: 1px;
+    white-space: nowrap;
+
+    span {
+      display: inline;
+    }
+  }
+
+  .subtitle {
+    font-size: rem(18);
+  }
+
+  // SPではモデルの見かけの横幅がタイトル幅くらいになるよう調整する。
+  // 見かけ幅はcanvasの高さで決まる（高さ×scale 8.5×モデル直径5.12÷
+  // カメラ縦表示範囲46.6≒高さ×0.93）ため、枠の高さをvw指定にして
+  // 画面幅に比例させる。78vwなら見かけ幅は約73vwでタイトル幅とほぼ揃い、
+  // 上下移動アニメーション込みでも枠内に収まって見切れない
+  .model {
+    position: relative;
+    left: 0;
+    flex: none;
+    width: 100%;
+    height: 78vw;
+    min-height: 0;
+    padding-bottom: 0;
+    margin-top: rem(-8);
+  }
+}

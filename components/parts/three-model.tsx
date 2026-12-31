@@ -72,7 +72,9 @@ const ThreeModel = () => {
         <ambientLight intensity={1.5} />
         {/* ポイントライト（強めの照明） */}
         <pointLight position={[10, 20, 0]} intensity={21} />
-        {/* 3Dモデルの配置 */}
+        {/* 3Dモデルの配置。scale 10ではモデル直径（約51）がカメラの縦表示範囲
+            （約46.6）を超えて上下が見切れるため、scaleは8.5のまま。
+            SPの見かけの大きさはcanvas枠の高さ（home-fv-section.module.scss）で調整する */}
         <Model
           url="/models/scene.gltf"
           scale={8.5}
