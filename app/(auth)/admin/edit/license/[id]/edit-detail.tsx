@@ -47,8 +47,8 @@ const EditDetail = ({ license }: { license: License }) => {
 
       <LowerTitle title="資格修正" enTitle="Edit" />
       <div className="max_width">
-        <div className="form">
-          <form action={onSubmit} className="mt-8 flex flex-col gap-4 max-w-sm">
+        <div className="form form--left">
+          <form action={onSubmit} className="mt-8 flex w-full flex-col gap-4 text-left">
             <div className="form-box">
               <CommonLabel text="資格名" id="historyTitle" required />
               <input
