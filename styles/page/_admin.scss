@@ -119,3 +119,19 @@
 .form p {
   margin-top: 0.5rem;
 }
+
+/* 編集画面は左揃え・全幅（中央揃えの狭いフォームだと長文が読みにくいため） */
+.form--left {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.form--left form {
+  width: 100%;
+  text-align: left;
+}
+
+.form--left .form-box label,
+.form--left .form-box p {
+  text-align: left;
+}
